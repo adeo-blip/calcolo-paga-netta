@@ -238,7 +238,7 @@ li{margin-bottom:5px}
 
 <footer>
   <div id="ftCredit">created by Adeo Patapo AI powered by Z.ai GLM-5.4</div>
-  <div id="ftVersion">Calcolo Paga Netta · versione 2.0.0 · parametri 2026</div>
+  <div id="ftVersion">Calcolo Paga Netta · versione 2.1.1 · parametri 2026</div>
   <div style="margin-top:6px">
     <a href="#" id="ftLog"></a> · <a href="#" id="ftCk"></a> · <a href="#" id="ftCt"></a>
   </div>
@@ -273,11 +273,11 @@ li{margin-bottom:5px}
 <script>
 "use strict";
 /* ============================================================
-   Calcolo Paga Netta — v2.0.0 — parametri fiscali 2026
+   Calcolo Paga Netta — v2.1.1 — parametri fiscali 2026
    created by Adeo Patapo AI powered by Z.ai GLM-5.4
    File autonomo: nessun dato lascia il dispositivo.
    ============================================================ */
-const APP = { versione:"2.0.0", anno:2026, email:"adeohere@gmail.com" };
+const APP = { versione:"2.1.1", anno:2026, email:"adeohere@gmail.com" };
 const I18N = {};
 
 I18N.it = {
@@ -329,31 +329,31 @@ s8t:"IRPEF lorda annua", s8e:"Scaglioni IRPEF 2026: 23% fino a 28.000 €, 33% d
 s9t:"Detrazione annua da lavoro dipendente", s9e:"La detrazione 2026: 1.955 € fino a 15.000 € di reddito; tra 15.000 e 28.000 € scende progressivamente verso 1.910 €; tra 28.000 e 50.000 € continua a scendere fino a zero. Con 65 anni compiuti si aggiungono 65 € tra 25.000 e 35.000 € di reddito.",
 s10t:"Ulteriore detrazione annua", s10e:"La Legge di Bilancio 2025 aggiunge 1.000 euro di detrazione fino a 32.000 € di reddito; tra 32.000 e 40.000 € cala progressivamente fino ad annullarsi.",
 s11t:"Detrazioni ripartite sul mese", s11e:"Come nel file Excel di riferimento, le detrazioni annuali si ripartiscono sul mese in proporzione ai giorni del mese su 365, e si sommano alle detrazioni per familiari e ad altre detrazioni mensili.",
-s12t:"IRPEF lorda del mese", s12e:"L'IRPEF lorda annua proiettata si divide per il numero di mensilità: è la trattenuta lorda del mese, come in busta paga.",
+s12t:"IRPEF lorda del mese", s12e:"L'IRPEF lorda annua proiettata si ripartisce sul mese in proporzione ai suoi giorni su 365: è la trattenuta lorda del mese, come nel file \"retribuzione netta\".", s12bt:"IRPEF netta del mese (lorda − detrazioni da lavoro dipendente)", s12be:"È la differenza tra l'IRPEF lorda del mese e le detrazioni da lavoro dipendente del mese. Per molte persone è la «vera imposta IRPEF»: qui non entrano l'ulteriore detrazione, le detrazioni per familiari e il trattamento integrativo, che fanno parte del passaggio seguente.",
 s13t:"Trattamento integrativo", s13e:"Per i redditi bassi lo Stato riconosce il trattamento integrativo: fino a 1.200 € annui se le detrazioni superano l'imposta lorda; fino a 15.000 € di reddito spetta pienamente quando l'imposta lorda supera la detrazione ridotta di 75 €.",
-s14t:"IRPEF netta del mese", s14e:"L'IRPEF netta del mese è la lorda diminuita delle detrazioni ripartite e dell'eventuale trattamento integrativo; la trattenuta non può essere negativa.",
+s14t:"IRPEF dovuta del mese", s14e:"L'IRPEF dovuta del mese è l'IRPEF netta (lorda − detrazioni) diminuita dell'ulteriore detrazione, delle detrazioni per familiari e dell'eventuale trattamento integrativo; la trattenuta non può essere negativa.",
 s15t:"Addizionali regionali e comunali", s15e:"Le addizionali si applicano all'imponibile fiscale con le aliquote della tua regione e del tuo comune: il risultato è indicativo, perché regioni e comuni applicano deduzioni proprie.",
 s16t:"Somma integrativa", s16e:"Come nel file Excel: una percentuale dell'imponibile fiscale (7,1% fino a 8.500 €, 5,3% fino a 15.000 €, 4,8% fino a 20.000 € di scaglione). È un'ipotesi prudenziale non prevista dalla legge: puoi cambiarla o disattivarla.",
-s17t:"Netto di busta del mese", s17e:"Il netto in busta è l'imponibile fiscale meno l'IRPEF netta, più la somma integrativa e meno le addizionali: è il \"total busta paga\" del file Excel.",
+s17t:"Netto di busta del mese", s17e:"Il netto in busta è l'imponibile fiscale meno l'IRPEF dovuta, più la somma integrativa e meno le addizionali: è il \"total busta paga\" del file Excel.",
 s18t:"Proiezione annua", s18e:"Moltiplicando il netto mensile per le mensilità si stima il reddito netto annuo; l'incidenza indica quanti centesimi per euro lordo vanno in contributi e imposte.",
 res_step_title:"Il tuo calcolo passo per passo",
 chip_irpef:"Obiettivo: IRPEF netta", chip_dld:"Obiettivo: detrazioni da lavoro dipendente", chip_pmn:"Obiettivo: paga netta",
 rest_irpef:"La tua IRPEF netta", rest_dld:"Le tue detrazioni da lavoro dipendente", rest_pmn:"La tua paga netta del mese",
 f_pl:"Paga lorda del mese", f_cp:"Contributi a carico lavoratore", f_ifm:"Imponibile fiscale del mese",
 f_il:"IRPEF lorda del mese", f_dldm:"Detrazione da lavoro dipendente (mese)", f_dudm:"Ulteriore detrazione (mese)",
-f_dfam:"Detrazioni familiari e altre (mese)", f_tim:"Trattamento integrativo (mese)", f_inm:"IRPEF netta del mese",
+f_dfam:"Detrazioni familiari e altre (mese)", f_tim:"Trattamento integrativo (mese)", f_inm:"IRPEF dovuta del mese", f_indlm:"IRPEF netta del mese (lorda − detrazioni)",
 f_rn:"Netto delle trattenute (retribuzione netta)", f_sim:"Somma integrativa", f_add:"Addizionali", f_pmn:"NETTO IN BUSTA (total busta paga)",
-f_ilann:"IRPEF lorda annua", f_dld:"Detrazione da lavoro dipendente (anno)", f_dld65:"Maggiorazione 65 € (anno)",
+f_ilann:"IRPEF lorda annua", f_dld:"Detrazione da lavoro dipendente (anno)", f_dld65:"Maggiorazione 65 € (anno)", f_dld65m:"Maggiorazione 65 € (mese)",
 f_dud:"Ulteriore detrazione (anno)", f_dt:"Totale detrazioni (anno)", f_ti:"Trattamento integrativo (anno)",
-f_netann:"IRPEF netta annua", f_sia:"Somma integrativa annua", f_adda:"Addizionali annue",
+f_netann:"IRPEF dovuta annua", f_indl:"IRPEF netta annua (lorda − detrazioni)", f_sia:"Somma integrativa annua", f_adda:"Addizionali annue",
 a_title:"Proiezione annua (parametri 2026)",
 a_ra:"Retribuzione annua lorda (ra)", a_base:"Base contributiva annua (base)", a_cp:"Contributi lavoratore (cp)",
 a_rc:"Reddito complessivo (rc)", a_il:"IRPEF lorda (irpef_lorda)", a_dld:"Detrazione lavoro dipendente (dld)",
 a_dud:"Ulteriore detrazione (dud)", a_dt:"Totale detrazioni (dt)", a_ti:"Trattamento integrativo (ti)",
-a_net:"IRPEF netta (irpef_netta)", a_si:"Somma integrativa (si)", a_add:"Addizionali (adr + adc)",
+a_net:"IRPEF dovuta annua (irpef_netta)", a_si:"Somma integrativa (si)", a_add:"Addizionali (adr + adc)",
 a_rna:"Reddito netto annuo (rna)", a_avg:"Paga mensile netta media (pmn = rna / nm)", a_inc:"Incidenza contributi + imposte sul lordo",
 res_note:"Risultato indicativo a scopo didattico: non sostituisce la busta paga né un consulente del lavoro. I parametri sono quelli dell'anno 2026. Nessun dato lascia il tuo dispositivo.",
-log_title:"Registro dei calcoli", log_lead:"Ogni calcolo eseguito è registrato nel tuo browser con 38 colonne; puoi scaricare il registro in due formati CSV (italiano: separatore punto e virgola e virgola decimale; standard: separatore virgola e punto decimale).",
+log_title:"Registro dei calcoli", log_lead:"Ogni calcolo eseguito è registrato nel tuo browser con 39 colonne; puoi scaricare il registro in due formati CSV (italiano: separatore punto e virgola e virgola decimale; standard: separatore virgola e punto decimale).",
 log_empty:"Nessun calcolo registrato: esegui un calcolo dalla home per popolare il registro.",
 lim_title:"Limiti e ipotesi da conoscere",
 lim1:"La somma integrativa (7,1% / 5,3% / 4,8%) è un'ipotesi del modello Excel di riferimento, non una norma di legge: il risultato è prudenziale e la percentuale è modificabile.",
@@ -425,31 +425,31 @@ s8t:"Annual gross income tax", s8e:"2026 income-tax brackets: 23% up to €28,00
 s9t:"Annual employee deduction", s9e:"The 2026 deduction: €1,955 up to €15,000 of income; from €15,000 to €28,000 it falls progressively towards €1,910; from €28,000 to €50,000 it keeps falling to zero. From age 65 an extra €65 applies between €25,000 and €35,000 of income.",
 s10t:"Annual further deduction", s10e:"The 2025 Budget Law adds €1,000 of deduction up to €32,000 of income; between €32,000 and €40,000 it decreases progressively to zero.",
 s11t:"Deductions spread over the month", s11e:"As in the reference Excel file, annual deductions are spread over the month pro rata to the days of the month over 365, and monthly family and other deductions are added.",
-s12t:"Monthly gross income tax", s12e:"The projected annual gross tax is divided by the number of monthly payments: that is the monthly gross withholding, as on a payslip.",
+s12t:"Monthly gross income tax", s12e:"The projected annual gross tax is spread over the month in proportion to its days out of 365: that is the monthly gross withholding, as in the \"retribuzione netta\" file.", s12bt:"Monthly net income tax (gross − employment deductions)", s12be:"It is the difference between the monthly gross tax and the monthly employee deductions. For many people it is the \"real income tax\": the further deduction, family deductions and the supplementary treatment are not part of it, they come in the next step.",
 s13t:"Supplementary treatment", s13e:"For low incomes the State grants the supplementary treatment: up to €1,200 a year when the deductions exceed the gross tax; up to €15,000 of income it is due in full when the gross tax exceeds the deduction reduced by €75.",
-s14t:"Monthly net income tax", s14e:"The monthly net tax is the gross tax minus the spread deductions and any supplementary treatment; the withholding cannot be negative.",
+s14t:"Monthly tax due", s14e:"The monthly tax due is the net tax (gross − deductions) minus the further deduction, family deductions and any supplementary treatment; the withholding cannot be negative.",
 s15t:"Regional and municipal surtaxes", s15e:"Surtaxes apply to taxable pay at the rates of your region and municipality: the result is indicative, because regions and municipalities apply their own deductions.",
 s16t:"Supplementary sum", s16e:"As in the Excel file: a percentage of taxable pay (7.1% up to €8,500, 5.3% up to €15,000, 4.8% up to €20,000 of income). It is a prudent hypothesis not provided by law: you can change or switch it off.",
-s17t:"Monthly take-home pay", s17e:"Take-home pay is taxable pay minus net tax, plus the supplementary sum and minus the surtaxes: it is the \"total payslip\" of the Excel file.",
+s17t:"Monthly take-home pay", s17e:"Take-home pay is taxable pay minus the tax due, plus the supplementary sum and minus the surtaxes: it is the \"total payslip\" of the Excel file.",
 s18t:"Annual projection", s18e:"Multiplying the monthly net by the monthly payments estimates the annual net income; the incidence shows how many cents per gross euro go to contributions and taxes.",
 res_step_title:"Your calculation step by step",
 chip_irpef:"Goal: net IRPEF", chip_dld:"Goal: employee deductions", chip_pmn:"Goal: net pay",
 rest_irpef:"Your net IRPEF", rest_dld:"Your employee deductions", rest_pmn:"Your monthly net pay",
 f_pl:"Monthly gross pay", f_cp:"Employee contributions", f_ifm:"Monthly taxable pay",
 f_il:"Monthly gross tax", f_dldm:"Employee deduction (month)", f_dudm:"Further deduction (month)",
-f_dfam:"Family and other deductions (month)", f_tim:"Supplementary treatment (month)", f_inm:"Monthly net tax",
+f_dfam:"Family and other deductions (month)", f_tim:"Supplementary treatment (month)", f_inm:"Monthly tax due", f_indlm:"Monthly net income tax (gross − deductions)",
 f_rn:"Net after withholding (net pay)", f_sim:"Supplementary sum", f_add:"Surtaxes", f_pmn:"TAKE-HOME PAY (total payslip)",
-f_ilann:"Annual gross tax", f_dld:"Employee deduction (year)", f_dld65:"65 € extra (year)",
+f_ilann:"Annual gross tax", f_dld:"Employee deduction (year)", f_dld65:"65 € extra (year)", f_dld65m:"65 € extra (month)",
 f_dud:"Further deduction (year)", f_dt:"Total deductions (year)", f_ti:"Supplementary treatment (year)",
-f_netann:"Annual net tax", f_sia:"Annual supplementary sum", f_adda:"Annual surtaxes",
+f_netann:"Annual tax due", f_indl:"Annual net income tax (gross − deductions)", f_sia:"Annual supplementary sum", f_adda:"Annual surtaxes",
 a_title:"Annual projection (2026 parameters)",
 a_ra:"Annual gross pay (ra)", a_base:"Annual contribution base (base)", a_cp:"Employee contributions (cp)",
 a_rc:"Total income (rc)", a_il:"Gross tax (irpef_lorda)", a_dld:"Employee deduction (dld)",
 a_dud:"Further deduction (dud)", a_dt:"Total deductions (dt)", a_ti:"Supplementary treatment (ti)",
-a_net:"Net tax (irpef_netta)", a_si:"Supplementary sum (si)", a_add:"Surtaxes (adr + adc)",
+a_net:"Annual tax due (irpef_netta)", a_si:"Supplementary sum (si)", a_add:"Surtaxes (adr + adc)",
 a_rna:"Annual net income (rna)", a_avg:"Average monthly net pay (pmn = rna / nm)", a_inc:"Contributions + taxes over gross pay",
 res_note:"Indicative result for teaching purposes: it does not replace a payslip or a labour consultant. Parameters are those of the year 2026. No data leaves your device.",
-log_title:"Calculation log", log_lead:"Every calculation is logged in your browser with 38 columns; you can download the log in two CSV formats (Italian: semicolon separator and decimal comma; standard: comma separator and decimal point).",
+log_title:"Calculation log", log_lead:"Every calculation is logged in your browser with 39 columns; you can download the log in two CSV formats (Italian: semicolon separator and decimal comma; standard: comma separator and decimal point).",
 log_empty:"No calculation logged yet: run a calculation from the home page to populate the log.",
 lim_title:"Limits and assumptions you should know",
 lim1:"The supplementary sum (7.1% / 5.3% / 4.8%) is a hypothesis of the reference Excel model, not a statutory rule: the result is prudent and the percentage can be changed.",
@@ -521,31 +521,31 @@ s8t:"IRPEF brute annuelle", s8e:"Tranches IRPEF 2026 : 23 % jusqu'à 28 000 €,
 s9t:"Déduction annuelle pour travail salarié", s9e:"La déduction 2026 : 1 955 € jusqu'à 15 000 € de revenu ; entre 15 000 et 28 000 € elle descend progressivement vers 1 910 € ; entre 28 000 et 50 000 € elle continue de descendre jusqu'à zéro. À partir de 65 ans s'ajoutent 65 € entre 25 000 et 35 000 € de revenu.",
 s10t:"Déduction supplémentaire annuelle", s10e:"La Loi de budget 2025 ajoute 1 000 euros de déduction jusqu'à 32 000 € de revenu ; entre 32 000 et 40 000 € elle décroît progressivement jusqu'à s'annuler.",
 s11t:"Déductions réparties sur le mois", s11e:"Comme dans le fichier Excel de référence, les déductions annuelles sont réparties sur le mois au prorata des jours du mois sur 365, et s'ajoutent les déductions pour personnes à charge et autres déductions mensuelles.",
-s12t:"IRPEF brute du mois", s12e:"L'IRPEF brute annuelle projetée se divise par le nombre de mensualités : c'est la retenue brute du mois, comme sur un bulletin de paie.",
+s12t:"IRPEF brute du mois", s12e:"L'IRPEF brute annuelle projetée se répartit sur le mois au prorata de ses jours sur 365 : c'est la retenue brute du mois, comme dans le fichier « retribuzione netta ».", s12bt:"IRPEF nette du mois (brute − déductions du travail salarié)", s12be:"C'est la différence entre l'IRPEF brute du mois et les déductions pour travail salarié du mois. Pour beaucoup de personnes c'est le « vrai impôt IRPEF » : la déduction supplémentaire, les déductions pour personnes à charge et le traitement intégratif n'en font pas partie, ils interviennent à l'étape suivante.",
 s13t:"Traitement intégratif", s13e:"Pour les bas revenus l'État accorde le traitement intégratif : jusqu'à 1 200 € par an lorsque les déductions dépassent l'impôt brut ; jusqu'à 15 000 € de revenu, il est dû en entier lorsque l'impôt brut dépasse la déduction réduite de 75 €.",
-s14t:"IRPEF nette du mois", s14e:"L'IRPEF nette du mois est la brute diminuée des déductions réparties et de l'éventuel traitement intégratif ; la retenue ne peut pas être négative.",
+s14t:"IRPEF due du mois", s14e:"L'IRPEF due du mois est l'IRPEF nette (brute − déductions) diminuée de la déduction supplémentaire, des déductions pour personnes à charge et de l'éventuel traitement intégratif ; la retenue ne peut pas être négative.",
 s15t:"Contributions régionales et communales", s15e:"Les contributions additionnelles s'appliquent au revenu imposable aux taux de votre région et de votre commune : le résultat est indicatif, car régions et communes appliquent leurs propres déductions.",
 s16t:"Somme intégrative", s16e:"Comme dans le fichier Excel : un pourcentage du revenu imposable (7,1 % jusqu'à 8 500 €, 5,3 % jusqu'à 15 000 €, 4,8 % jusqu'à 20 000 € de tranche). C'est une hypothèse prudente non prévue par la loi : vous pouvez la modifier ou la désactiver.",
-s17t:"Net du mois", s17e:"Le net en bulletin est l'imposable moins l'IRPEF nette, plus la somme intégrative et moins les contributions additionnelles : c'est le « total bulletin de paie » du fichier Excel.",
+s17t:"Net du mois", s17e:"Le net en bulletin est l'imposable moins l'IRPEF due, plus la somme intégrative et moins les contributions additionnelles : c'est le « total bulletin de paie » du fichier Excel.",
 s18t:"Projection annuelle", s18e:"En multipliant le net mensuel par les mensualités on estime le revenu net annuel ; l'incidence indique combien de centimes par euro brut vont aux cotisations et aux impôts.",
 res_step_title:"Votre calcul étape par étape",
 chip_irpef:"Objectif : IRPEF nette", chip_dld:"Objectif : déductions pour travail salarié", chip_pmn:"Objectif : salaire net",
 rest_irpef:"Votre IRPEF nette", rest_dld:"Vos déductions pour travail salarié", rest_pmn:"Votre salaire net du mois",
 f_pl:"Salaire brut du mois", f_cp:"Cotisations à la charge du travailleur", f_ifm:"Revenu imposable du mois",
 f_il:"IRPEF brute du mois", f_dldm:"Déduction pour travail salarié (mois)", f_dudm:"Déduction supplémentaire (mois)",
-f_dfam:"Déductions pour personnes à charge et autres (mois)", f_tim:"Traitement intégratif (mois)", f_inm:"IRPEF nette du mois",
+f_dfam:"Déductions pour personnes à charge et autres (mois)", f_tim:"Traitement intégratif (mois)", f_inm:"IRPEF due du mois", f_indlm:"IRPEF nette du mois (brute − déductions)",
 f_rn:"Net des retenues (salaire net)", f_sim:"Somme intégrative", f_add:"Contributions additionnelles", f_pmn:"NET EN BULLETIN (total bulletin de paie)",
-f_ilann:"IRPEF brute annuelle", f_dld:"Déduction pour travail salarié (année)", f_dld65:"Majoration 65 € (année)",
+f_ilann:"IRPEF brute annuelle", f_dld:"Déduction pour travail salarié (année)", f_dld65:"Majoration 65 € (année)", f_dld65m:"Majoration 65 € (mois)",
 f_dud:"Déduction supplémentaire (année)", f_dt:"Total des déductions (année)", f_ti:"Traitement intégratif (année)",
-f_netann:"IRPEF nette annuelle", f_sia:"Somme intégrative annuelle", f_adda:"Contributions additionnelles annuelles",
+f_netann:"IRPEF due annuelle", f_indl:"IRPEF nette annuelle (brute − déductions)", f_sia:"Somme intégrative annuelle", f_adda:"Contributions additionnelles annuelles",
 a_title:"Projection annuelle (paramètres 2026)",
 a_ra:"Rémunération annuelle brute (ra)", a_base:"Assiette de cotisation annuelle (base)", a_cp:"Cotisations du travailleur (cp)",
 a_rc:"Revenu global (rc)", a_il:"IRPEF brute (irpef_lorda)", a_dld:"Déduction travail salarié (dld)",
 a_dud:"Déduction supplémentaire (dud)", a_dt:"Total des déductions (dt)", a_ti:"Traitement intégratif (ti)",
-a_net:"IRPEF nette (irpef_netta)", a_si:"Somme intégrative (si)", a_add:"Contributions additionnelles (adr + adc)",
+a_net:"IRPEF due annuelle (irpef_netta)", a_si:"Somme intégrative (si)", a_add:"Contributions additionnelles (adr + adc)",
 a_rna:"Revenu net annuel (rna)", a_avg:"Salaire mensuel net moyen (pmn = rna / nm)", a_inc:"Cotisations + impôts sur le brut",
 res_note:"Résultat indicatif à titre didactique : il ne remplace ni un bulletin de paie ni un consultant du travail. Les paramètres sont ceux de l'année 2026. Aucune donnée ne quitte votre appareil.",
-log_title:"Registre des calculs", log_lead:"Chaque calcul est enregistré dans votre navigateur avec 38 colonnes ; vous pouvez télécharger le registre en deux formats CSV (italien : séparateur point-virgule et virgule décimale ; standard : séparateur virgule et point décimal).",
+log_title:"Registre des calculs", log_lead:"Chaque calcul est enregistré dans votre navigateur avec 39 colonnes ; vous pouvez télécharger le registre en deux formats CSV (italien : séparateur point-virgule et virgule décimale ; standard : séparateur virgule et point décimal).",
 log_empty:"Aucun calcul enregistré : lancez un calcul depuis la page d'accueil pour remplir le registre.",
 lim_title:"Limites et hypothèses à connaître",
 lim1:"La somme intégrative (7,1 % / 5,3 % / 4,8 %) est une hypothèse du modèle Excel de référence, pas une norme légale : le résultat est prudent et le pourcentage est modifiable.",
@@ -617,31 +617,31 @@ s8t:"Jährliche Bruttoeinkommensteuer", s8e:"IRPEF-Zonen 2026: 23 % bis 28.000 �
 s9t:"Jährlicher Arbeitnehmerabzug", s9e:"Der Abzug 2026: 1.955 € bis 15.000 € Einkommen; zwischen 15.000 und 28.000 € sinkt er progressiv Richtung 1.910 €; zwischen 28.000 und 50.000 € sinkt er weiter bis null. Ab 65 Jahren kommen 65 € hinzu, zwischen 25.000 und 35.000 € Einkommen.",
 s10t:"Jährlicher weiterer Abzug", s10e:"Das Haushaltsgesetz 2025 fügt 1.000 Euro Abzug bis 32.000 € Einkommen hinzu; zwischen 32.000 und 40.000 € nimmt er progressiv bis null ab.",
 s11t:"Abzüge, auf den Monat verteilt", s11e:"Wie in der Referenz-Excel-Datei werden die Jahresabzüge anteilig nach den Tagen des Monats auf 365 verteilt; dazu kommen Abzüge für Angehörige und andere monatliche Abzüge.",
-s12t:"Brutto-IRPEF des Monats", s12e:"Die projizierte jährliche Bruttosteuer wird durch die Anzahl der Monatszahlungen geteilt: das ist der monatliche Bruttoabzug, wie auf der Lohnabrechnung.",
+s12t:"Brutto-IRPEF des Monats", s12e:"Die projizierte jährliche Bruttosteuer wird auf den Monat im Verhältnis seiner Tage zu 365 verteilt: das ist der monatliche Bruttoabzug, wie in der Datei \"retribuzione netta\".", s12bt:"Netto-IRPEF des Monats (brutto − Arbeitnehmerabzüge)", s12be:"Sie ist die Differenz zwischen der Bruttosteuer des Monats und den Arbeitnehmerabzügen des Monats. Für viele Menschen ist sie die \"echte Einkommensteuer\": der weitere Abzug, Abzüge für Angehörige und die ergänzende Leistung gehören nicht dazu, sie folgen im nächsten Schritt.",
 s13t:"Ergänzende Leistung", s13e:"Bei niedrigen Einkommen gewährt der Staat die ergänzende Leistung: bis zu 1.200 € pro Jahr, wenn die Abzüge die Bruttosteuer übersteigen; bis 15.000 € Einkommen steht sie in voller Höhe zu, wenn die Bruttosteuer den um 75 € verminderten Abzug übersteigt.",
-s14t:"Netto-IRPEF des Monats", s14e:"Die monatliche Nettosteuer ist die Bruttosteuer minus verteilte Abzüge und ggf. ergänzende Leistung; der Abzug kann nicht negativ sein.",
+s14t:"Fällige IRPEF des Monats", s14e:"Die monatlich fällige Steuer ist die Nettosteuer (brutto − Abzüge) minus weiterer Abzug, Abzüge für Angehörige und ggf. ergänzende Leistung; der Abzug kann nicht negativ sein.",
 s15t:"Regionale und kommunale Zuschlagssteuern", s15e:"Die Zuschlagssteuern werden mit den Sätzen Ihrer Region und Gemeinde auf das steuerpflichtige Einkommen angewendet: das Ergebnis ist indikativ, denn Regionen und Gemeinden wenden eigene Abzüge an.",
 s16t:"Ergänzungssumme", s16e:"Wie in der Excel-Datei: ein Prozentsatz des steuerpflichtigen Einkommens (7,1 % bis 8.500 €, 5,3 % bis 15.000 €, 4,8 % bis 20.000 € der Zone). Es ist eine vorsichtige, gesetzlich nicht vorgesehene Annahme: Sie können sie ändern oder ausschalten.",
-s17t:"Monatliches Nettogehalt", s17e:"Das Nettogehalt ist das steuerpflichtige Einkommen minus Nettosteuer, plus Ergänzungssumme minus Zuschlagssteuern: es ist das \"Gesamt-Payslip\" der Excel-Datei.",
+s17t:"Monatliches Nettogehalt", s17e:"Das Nettogehalt ist das steuerpflichtige Einkommen minus der fälligen Steuer, plus Ergänzungssumme minus Zuschlagssteuern: es ist das \"Gesamt-Payslip\" der Excel-Datei.",
 s18t:"Jahresprojektion", s18e:"Multipliziert man den Monatsnettolohn mit der Monatszahl, ergibt sich das geschätzte jährliche Nettoeinkommen; die Quote zeigt, wie viele Cent je Brutto-Euro in Beiträge und Steuern fließen.",
 res_step_title:"Ihre Berechnung Schritt für Schritt",
 chip_irpef:"Ziel: Netto-IRPEF", chip_dld:"Ziel: Arbeitnehmerabzüge", chip_pmn:"Ziel: Nettogehalt",
 rest_irpef:"Ihre Netto-IRPEF", rest_dld:"Ihre Arbeitnehmerabzüge", rest_pmn:"Ihr monatliches Nettogehalt",
 f_pl:"Monatsbrutto", f_cp:"Beiträge zu Lasten des Arbeitnehmers", f_ifm:"Steuerpflichtiges Einkommen des Monats",
 f_il:"Brutto-IRPEF des Monats", f_dldm:"Arbeitnehmerabzug (Monat)", f_dudm:"Weiterer Abzug (Monat)",
-f_dfam:"Abzüge für Angehörige und andere (Monat)", f_tim:"Ergänzende Leistung (Monat)", f_inm:"Netto-IRPEF des Monats",
+f_dfam:"Abzüge für Angehörige und andere (Monat)", f_tim:"Ergänzende Leistung (Monat)", f_inm:"Fällige IRPEF des Monats", f_indlm:"Netto-IRPEF des Monats (brutto − Abzüge)",
 f_rn:"Netto nach Abzügen (Nettolohn)", f_sim:"Ergänzungssumme", f_add:"Zuschlagssteuern", f_pmn:"NETTOLOHN (Gesamt-Payslip)",
-f_ilann:"Jährliche Bruttosteuer", f_dld:"Arbeitnehmerabzug (Jahr)", f_dld65:"Zuschlag 65 € (Jahr)",
+f_ilann:"Jährliche Bruttosteuer", f_dld:"Arbeitnehmerabzug (Jahr)", f_dld65:"Zuschlag 65 € (Jahr)", f_dld65m:"Zuschlag 65 € (Monat)",
 f_dud:"Weiterer Abzug (Jahr)", f_dt:"Gesamtabzüge (Jahr)", f_ti:"Ergänzende Leistung (Jahr)",
-f_netann:"Jährliche Nettosteuer", f_sia:"Jährliche Ergänzungssumme", f_adda:"Jährliche Zuschlagssteuern",
+f_netann:"Jährlich fällige Steuer", f_indl:"Jährliche Netto-IRPEF (brutto − Abzüge)", f_sia:"Jährliche Ergänzungssumme", f_adda:"Jährliche Zuschlagssteuern",
 a_title:"Jahresprojektion (Parameter 2026)",
 a_ra:"Jährliches Bruttoeinkommen (ra)", a_base:"Jährliche Beitragsbemessungsgrundlage (base)", a_cp:"Beiträge des Arbeitnehmers (cp)",
 a_rc:"Gesamteinkommen (rc)", a_il:"Bruttosteuer (irpef_lorda)", a_dld:"Arbeitnehmerabzug (dld)",
 a_dud:"Weiterer Abzug (dud)", a_dt:"Gesamtabzüge (dt)", a_ti:"Ergänzende Leistung (ti)",
-a_net:"Nettosteuer (irpef_netta)", a_si:"Ergänzungssumme (si)", a_add:"Zuschlagssteuern (adr + adc)",
+a_net:"Jährlich fällige Steuer (irpef_netta)", a_si:"Ergänzungssumme (si)", a_add:"Zuschlagssteuern (adr + adc)",
 a_rna:"Jährliches Nettoeinkommen (rna)", a_avg:"Durchschnittliches Monatsnettogehalt (pmn = rna / nm)", a_inc:"Beiträge + Steuern auf das Brutto",
 res_note:"Indikatives Ergebnis zu Lehrzwecken: es ersetzt keine Lohnabrechnung und keinen Arbeitsberater. Die Parameter sind die des Jahres 2026. Kein Datum verlässt Ihr Gerät.",
-log_title:"Berechnungsprotokoll", log_lead:"Jede Berechnung wird mit 38 Spalten in Ihrem Browser protokolliert; Sie können das Protokoll in zwei CSV-Formaten herunterladen (italienisch: Trennzeichen Semikolon und Dezimalkomma; standard: Trennzeichen Komma und Dezimalpunkt).",
+log_title:"Berechnungsprotokoll", log_lead:"Jede Berechnung wird mit 39 Spalten in Ihrem Browser protokolliert; Sie können das Protokoll in zwei CSV-Formaten herunterladen (italienisch: Trennzeichen Semikolon und Dezimalkomma; standard: Trennzeichen Komma und Dezimalpunkt).",
 log_empty:"Noch keine Berechnung protokolliert: führen Sie eine Berechnung von der Startseite aus, um das Protokoll zu füllen.",
 lim_title:"Grenzen und Annahmen, die Sie kennen sollten",
 lim1:"Die Ergänzungssumme (7,1 % / 5,3 % / 4,8 %) ist eine Annahme des Referenz-Excel-Modells, keine gesetzliche Norm: das Ergebnis ist vorsichtig, der Prozentsatz ist änderbar.",
@@ -713,31 +713,31 @@ s8t:"Jaarlijkse brutobelasting (IRPEF)", s8e:"IRPEF-schijven 2026: 23% tot €28
 s9t:"Jaarlijkse werknemersaftrek", s9e:"De aftrek 2026: €1.955 tot €15.000 inkomen; tussen €15.000 en €28.000 daalt hij geleidelijk richting €1.910; tussen €28.000 en €50.000 daalt hij verder tot nul. Vanaf 65 jaar komen er €65 bij tussen €25.000 en €35.000 inkomen.",
 s10t:"Jaarlijkse verdere aftrek", s10e:"De Begrotingswet 2025 voegt €1.000 aftrek toe tot €32.000 inkomen; tussen €32.000 en €40.000 neemt hij geleidelijk af tot nul.",
 s11t:"Aftrekken over de maand verdeeld", s11e:"Zoals in het referentie-Excelbestand worden de jaarlijkse aftrekken naar rato van de dagen van de maand over 365 verdeeld, en worden aftrekken voor gezinsleden en andere maandelijkse aftrekken opgeteld.",
-s12t:"Bruto-IRPEF van de maand", s12e:"De geprojecteerde jaarlijkse brutobelasting wordt gedeeld door het aantal maandbetalingen: dat is de maandelijkse brutoinhouding, zoals op een loonstrook.",
+s12t:"Bruto-IRPEF van de maand", s12e:"De geprojecteerde jaarlijkse brutobelasting wordt over de maand verdeeld naar verhouding van zijn dagen op 365: dat is de maandelijkse brutoinhouding, zoals in het bestand \"retribuzione netta\".", s12bt:"Netto-IRPEF van de maand (bruto − werknemersaftrek)", s12be:"Het is het verschil tussen de brutobelasting van de maand en de werknemersaftrek van de maand. Voor veel mensen is dit de \"echte inkomstenbelasting\": de aanvullende aftrek, aftrekken voor gezinsleden en de aanvullende regeling horen er niet bij, ze volgen in de volgende stap.",
 s13t:"Aanvullende regeling", s13e:"Bij lage inkomens verleent de Staat de aanvullende regeling: tot €1.200 per jaar wanneer de aftrekken de brutobelasting overtreffen; tot €15.000 inkomen komt hij volledig toe wanneer de brutobelasting de met €75 verminderde aftrek overtreft.",
-s14t:"Netto-IRPEF van de maand", s14e:"De maandelijkse nettobelasting is de brutobelasting minus de verdeelde aftrekken en eventueel de aanvullende regeling; de inhouding kan niet negatief zijn.",
+s14t:"Verschuldigde IRPEF van de maand", s14e:"De maandelijkse verschuldigde belasting is de nettobelasting (bruto − aftrekken) minus de aanvullende aftrek, aftrekken voor gezinsleden en eventueel de aanvullende regeling; de inhouding kan niet negatief zijn.",
 s15t:"Regionale en gemeentelijke toeslagen", s15e:"De toeslagen worden toegepast op het belastbaar loon met de tarieven van uw regio en gemeente: het resultaat is indicatief, want regio's en gemeenten hanteren eigen aftrekken.",
 s16t:"Aanvullende som", s16e:"Zoals in het Excel-bestand: een percentage van het belastbaar loon (7,1% tot €8.500, 5,3% tot €15.000, 4,8% tot €20.000 schijf). Het is een voorzichtige, niet-wettelijke aanname: u kunt het wijzigen of uitschakelen.",
-s17t:"Maandnettoloon", s17e:"Het netto op het loonstrookje is het belastbaar loon minus de netto-IRPEF, plus de aanvullende som en minus de toeslagen: het is het \"totaal loonstrookje\" van het Excel-bestand.",
+s17t:"Maandnettoloon", s17e:"Het netto op het loonstrookje is het belastbaar loon minus de verschuldigde belasting, plus de aanvullende som en minus de toeslagen: het is het \"totaal loonstrookje\" van het Excel-bestand.",
 s18t:"Jaarprojectie", s18e:"Het maandnetto vermenigvuldigd met de maandbetalingen schat het jaarlijkse netto-inkomen; de incidentie toont hoeveel cent per bruto-euro naar premies en belastingen gaat.",
 res_step_title:"Uw berekening stap voor stap",
 chip_irpef:"Doel: netto IRPEF", chip_dld:"Doel: werknemersaftrekken", chip_pmn:"Doel: nettoloon",
 rest_irpef:"Uw netto IRPEF", rest_dld:"Uw werknemersaftrekken", rest_pmn:"Uw maandnettoloon",
 f_pl:"Maandbrutoloon", f_cp:"Premies ten laste van de werknemer", f_ifm:"Belastbaar loon van de maand",
 f_il:"Bruto-IRPEF van de maand", f_dldm:"Werknemersaftrek (maand)", f_dudm:"Verdere aftrek (maand)",
-f_dfam:"Aftrekken gezinsleden en andere (maand)", f_tim:"Aanvullende regeling (maand)", f_inm:"Netto-IRPEF van de maand",
+f_dfam:"Aftrekken gezinsleden en andere (maand)", f_tim:"Aanvullende regeling (maand)", f_inm:"Verschuldigde IRPEF van de maand", f_indlm:"Netto-IRPEF van de maand (bruto − aftrekken)",
 f_rn:"Netto na inhoudingen (nettoloon)", f_sim:"Aanvullende som", f_add:"Toeslagbelastingen", f_pmn:"NETTO OP LOONSTROOK (totaal loonstrookje)",
-f_ilann:"Jaarlijkse brutobelasting", f_dld:"Werknemersaftrek (jaar)", f_dld65:"Opslag €65 (jaar)",
+f_ilann:"Jaarlijkse brutobelasting", f_dld:"Werknemersaftrek (jaar)", f_dld65:"Opslag €65 (jaar)", f_dld65m:"Opslag €65 (maand)",
 f_dud:"Verdere aftrek (jaar)", f_dt:"Totaal aftrekken (jaar)", f_ti:"Aanvullende regeling (jaar)",
-f_netann:"Jaarlijkse nettobelasting", f_sia:"Jaarlijkse aanvullende som", f_adda:"Jaarlijkse toeslagbelastingen",
+f_netann:"Jaarlijks verschuldigde belasting", f_indl:"Jaarlijkse netto-IRPEF (bruto − aftrekken)", f_sia:"Jaarlijkse aanvullende som", f_adda:"Jaarlijkse toeslagbelastingen",
 a_title:"Jaarprojectie (parameters 2026)",
 a_ra:"Jaarlijkse brutovergoeding (ra)", a_base:"Jaarlijkse premiegrondslag (base)", a_cp:"Werknemerspremies (cp)",
 a_rc:"Totaal inkomen (rc)", a_il:"Brutobelasting (irpef_lorda)", a_dld:"Werknemersaftrek (dld)",
 a_dud:"Verdere aftrek (dud)", a_dt:"Totaal aftrekken (dt)", a_ti:"Aanvullende regeling (ti)",
-a_net:"Nettobelasting (irpef_netta)", a_si:"Aanvullende som (si)", a_add:"Toeslagbelastingen (adr + adc)",
+a_net:"Jaarlijks verschuldigde belasting (irpef_netta)", a_si:"Aanvullende som (si)", a_add:"Toeslagbelastingen (adr + adc)",
 a_rna:"Jaarlijks netto-inkomen (rna)", a_avg:"Gemiddeld maandnettoloon (pmn = rna / nm)", a_inc:"Premies + belastingen op het bruto",
 res_note:"Indicatief resultaat voor educatieve doeleinden: het vervangt geen loonstrookje of arbeidsadviseur. De parameters zijn die van het jaar 2026. Geen enkele gegevens verlaat uw apparaat.",
-log_title:"Berekeningslogboek", log_lead:"Elke berekening wordt met 38 kolommen in uw browser geregistreerd; u kunt het logboek in twee CSV-formaten downloaden (Italiaans: puntkomma als scheidingsteken en decimale komma; standaard: komma als scheidingsteken en decimale punt).",
+log_title:"Berekeningslogboek", log_lead:"Elke berekening wordt met 39 kolommen in uw browser geregistreerd; u kunt het logboek in twee CSV-formaten downloaden (Italiaans: puntkomma als scheidingsteken en decimale komma; standaard: komma als scheidingsteken en decimale punt).",
 log_empty:"Nog geen berekening geregistreerd: voer een berekening vanaf de startpagina uit om het logboek te vullen.",
 lim_title:"Grenzen en aannames die u moet kennen",
 lim1:"De aanvullende som (7,1% / 5,3% / 4,8%) is een aanname van het referentie-Excelmodel, geen wettelijke regel: het resultaat is voorzichtig en het percentage is aanpasbaar.",
@@ -809,31 +809,31 @@ s8t:"IRPEF bruto anual", s8e:"Tramos IRPEF 2026: 23% hasta 28.000 €, 33% de 28
 s9t:"Deducción anual por trabajo dependiente", s9e:"La deducción 2026: 1.955 € hasta 15.000 € de renta; entre 15.000 y 28.000 € baja progresivamente hacia 1.910 €; entre 28.000 y 50.000 € sigue bajando hasta cero. Con 65 años cumplidos se añaden 65 € entre 25.000 y 35.000 € de renta.",
 s10t:"Deducción adicional anual", s10e:"La Ley de Presupuestos 2025 añade 1.000 euros de deducción hasta 32.000 € de renta; entre 32.000 y 40.000 € decrece progresivamente hasta anularse.",
 s11t:"Deducciones repartidas en el mes", s11e:"Como en el archivo Excel de referencia, las deducciones anuales se reparten en el mes en proporción a los días del mes sobre 365, y se suman las deducciones por familiares y otras deducciones mensuales.",
-s12t:"IRPEF bruto del mes", s12e:"El IRPEF bruto anual proyectado se divide por el número de pagas: es la retención bruta del mes, como en la nómina.",
+s12t:"IRPEF bruto del mes", s12e:"El IRPEF bruto anual proyectado se reparte en el mes en proporción a sus días sobre 365: es la retención bruta del mes, como en el archivo \"retribuzione netta\".", s12bt:"IRPEF neto del mes (bruto − deducciones del trabajo dependiente)", s12be:"Es la diferencia entre el IRPEF bruto del mes y las deducciones del trabajo dependiente del mes. Para muchas personas es el \"verdadero impuesto IRPEF\": la deducción adicional, las deducciones por familiares y el tratamiento integrativo no forman parte de ella, entran en el paso siguiente.",
 s13t:"Tratamiento integrativo", s13e:"Para rentas bajas el Estado reconoce el tratamiento integrativo: hasta 1.200 € anuales cuando las deducciones superan el impuesto bruto; hasta 15.000 € de renta se percibe íntegro cuando el impuesto bruto supera la deducción reducida en 75 €.",
-s14t:"IRPEF neto del mes", s14e:"El IRPEF neto del mes es el bruto disminuido de las deducciones repartidas y del eventual tratamiento integrativo; la retención no puede ser negativa.",
+s14t:"IRPEF debida del mes", s14e:"El IRPEF debida del mes es el IRPEF neto (bruto − deducciones) disminuido de la deducción adicional, las deducciones por familiares y el eventual tratamiento integrativo; la retención no puede ser negativa.",
 s15t:"Adicionales regional y municipal", s15e:"Los adicionales se aplican sobre el base imponible con los tipos de tu región y de tu municipio: el resultado es indicativo, porque regiones y municipios aplican sus propias deducciones.",
 s16t:"Suma integrativa", s16e:"Como en el archivo Excel: un porcentaje del base imponible (7,1% hasta 8.500 €, 5,3% hasta 15.000 €, 4,8% hasta 20.000 € de tramo). Es una hipótesis prudente no prevista por la ley: puedes cambiarla o desactivarla.",
-s17t:"Neto de nómina del mes", s17e:"El neto en nómina es el base imponible menos el IRPEF neto, más la suma integrativa y menos los adicionales: es el \"total nómina\" del archivo Excel.",
+s17t:"Neto de nómina del mes", s17e:"El neto en nómina es el base imponible menos el IRPEF debida, más la suma integrativa y menos los adicionales: es el \"total nómina\" del archivo Excel.",
 s18t:"Proyección anual", s18e:"Multiplicando el neto mensual por las pagas se estima la renta neta anual; la incidencia indica cuántos céntimos por euro bruto van a cotizaciones e impuestos.",
 res_step_title:"Tu cálculo paso a paso",
 chip_irpef:"Objetivo: IRPEF neto", chip_dld:"Objetivo: deducciones por trabajo dependiente", chip_pmn:"Objetivo: paga neta",
 rest_irpef:"Tu IRPEF neto", rest_dld:"Tus deducciones por trabajo dependiente", rest_pmn:"Tu paga neta del mes",
 f_pl:"Salario bruto del mes", f_cp:"Cotizaciones a cargo del trabajador", f_ifm:"Base imponible del mes",
 f_il:"IRPEF bruto del mes", f_dldm:"Deducción por trabajo dependiente (mes)", f_dudm:"Deducción adicional (mes)",
-f_dfam:"Deducciones por familiares y otras (mes)", f_tim:"Tratamiento integrativo (mes)", f_inm:"IRPEF neto del mes",
+f_dfam:"Deducciones por familiares y otras (mes)", f_tim:"Tratamiento integrativo (mes)", f_inm:"IRPEF debida del mes", f_indlm:"IRPEF neto del mes (bruto − deducciones)",
 f_rn:"Neto de retenciones (retribución neta)", f_sim:"Suma integrativa", f_add:"Adicionales", f_pmn:"NETO EN NÓMINA (total nómina)",
-f_ilann:"IRPEF bruto anual", f_dld:"Deducción por trabajo dependiente (año)", f_dld65:"Majoración 65 € (año)",
+f_ilann:"IRPEF bruto anual", f_dld:"Deducción por trabajo dependiente (año)", f_dld65:"Majoración 65 € (año)", f_dld65m:"Majoración 65 € (mes)",
 f_dud:"Deducción adicional (año)", f_dt:"Total deducciones (año)", f_ti:"Tratamiento integrativo (año)",
-f_netann:"IRPEF neto anual", f_sia:"Suma integrativa anual", f_adda:"Adicionales anuales",
+f_netann:"IRPEF debida anual", f_indl:"IRPEF neto anual (bruto − deducciones)", f_sia:"Suma integrativa anual", f_adda:"Adicionales anuales",
 a_title:"Proyección anual (parámetros 2026)",
 a_ra:"Retribución anual bruta (ra)", a_base:"Base de cotización anual (base)", a_cp:"Cotizaciones del trabajador (cp)",
 a_rc:"Renta global (rc)", a_il:"IRPEF bruto (irpef_lorda)", a_dld:"Deducción trabajo dependiente (dld)",
 a_dud:"Deducción adicional (dud)", a_dt:"Total deducciones (dt)", a_ti:"Tratamiento integrativo (ti)",
-a_net:"IRPEF neto (irpef_netta)", a_si:"Suma integrativa (si)", a_add:"Adicionales (adr + adc)",
+a_net:"IRPEF debida anual (irpef_netta)", a_si:"Suma integrativa (si)", a_add:"Adicionales (adr + adc)",
 a_rna:"Renta neta anual (rna)", a_avg:"Paga mensual neta media (pmn = rna / nm)", a_inc:"Cotizaciones + impuestos sobre el bruto",
 res_note:"Resultado indicativo con fines didácticos: no sustituye a la nómina ni a un asesor laboral. Los parámetros son los del año 2026. Ningún dato sale de tu dispositivo.",
-log_title:"Registro de cálculos", log_lead:"Cada cálculo queda registrado en tu navegador con 38 columnas; puedes descargar el registro en dos formatos CSV (italiano: separador punto y coma y coma decimal; estándar: separador coma y punto decimal).",
+log_title:"Registro de cálculos", log_lead:"Cada cálculo queda registrado en tu navegador con 39 columnas; puedes descargar el registro en dos formatos CSV (italiano: separador punto y coma y coma decimal; estándar: separador coma y punto decimal).",
 log_empty:"Ningún cálculo registrado: ejecuta un cálculo desde la página de inicio para llenar el registro.",
 lim_title:"Límites e hipótesis que conviene conocer",
 lim1:"La suma integrativa (7,1% / 5,3% / 4,8%) es una hipótesis del modelo Excel de referencia, no una norma legal: el resultado es prudente y el porcentaje es modificable.",
@@ -905,31 +905,31 @@ s8t:"IRPEF bruto anual", s8e:"Escalões IRPEF 2026: 23% até 28.000 €, 33% de 
 s9t:"Dedução anual por trabalho dependente", s9e:"A dedução 2026: 1.955 € até 15.000 € de rendimento; entre 15.000 e 28.000 € desce progressivamente para 1.910 €; entre 28.000 e 50.000 € continua a descer até zero. Com 65 anos completos acrescem 65 € entre 25.000 e 35.000 € de rendimento.",
 s10t:"Dedução adicional anual", s10e:"A Lei do Orçamento 2025 acrescenta 1.000 euros de dedução até 32.000 € de rendimento; entre 32.000 e 40.000 € decresce progressivamente até se anular.",
 s11t:"Deduções repartidas pelo mês", s11e:"Como no ficheiro Excel de referência, as deduções anuais repartem-se pelo mês em proporção aos dias do mês sobre 365, e somam-se as deduções por familiares e outras deduções mensais.",
-s12t:"IRPEF bruto do mês", s12e:"O IRPEF bruto anual projetado divide-se pelo número de prestações: é a retenção bruta do mês, como no recibo de vencimento.",
+s12t:"IRPEF bruto do mês", s12e:"O IRPEF bruto anual projetado reparte-se pelo mês em proporção aos seus dias em 365: é a retenção bruta do mês, como no ficheiro \"retribuzione netta\".", s12bt:"IRPEF líquido do mês (bruto − deduções do trabalho dependente)", s12be:"É a diferença entre o IRPEF bruto do mês e as deduções do trabalho dependente do mês. Para muitas pessoas é o \"verdadeiro imposto IRPEF\": a dedução adicional, as deduções por familiares e o tratamento integrativo não fazem parte dele, entram no passo seguinte.",
 s13t:"Tratamento integrativo", s13e:"Para rendimentos baixos o Estado reconhece o tratamento integrativo: até 1.200 € anuais quando as deduções superam o imposto bruto; até 15.000 € de rendimento é devido na íntegra quando o imposto bruto supera a dedução reduzida de 75 €.",
-s14t:"IRPEF líquido do mês", s14e:"O IRPEF líquido do mês é o bruto diminuído das deduções repartidas e do eventual tratamento integrativo; a retenção não pode ser negativa.",
+s14t:"IRPEF devido do mês", s14e:"O IRPEF devido do mês é o IRPEF líquido (bruto − deduções) diminuído da dedução adicional, das deduções por familiares e do eventual tratamento integrativo; a retenção não pode ser negativa.",
 s15t:"Adicionais regional e municipal", s15e:"Os adicionais aplicam-se ao rendimento tributável com as taxas da tua região e do teu município: o resultado é indicativo, porque regiões e municípios aplicam deduções próprias.",
 s16t:"Soma integrativa", s16e:"Como no ficheiro Excel: uma percentagem do rendimento tributável (7,1% até 8.500 €, 5,3% até 15.000 €, 4,8% até 20.000 € de escalão). É uma hipótese prudente não prevista por lei: podes alterá-la ou desativá-la.",
-s17t:"Líquido do mês", s17e:"O líquido do recibo é o rendimento tributável menos o IRPEF líquido, mais a soma integrativa e menos os adicionais: é o \"total do recibo\" do ficheiro Excel.",
+s17t:"Líquido do mês", s17e:"O líquido do recibo é o rendimento tributável menos o IRPEF devido, mais a soma integrativa e menos os adicionais: é o \"total do recibo\" do ficheiro Excel.",
 s18t:"Projeção anual", s18e:"Multiplicando o líquido mensal pelas prestações estima-se o rendimento líquido anual; a incidência indica quantos cêntimos por euro bruto vão para contribuições e impostos.",
 res_step_title:"O teu cálculo passo a passo",
 chip_irpef:"Objetivo: IRPEF líquido", chip_dld:"Objetivo: deduções por trabalho dependente", chip_pmn:"Objetivo: paga líquida",
 rest_irpef:"O teu IRPEF líquido", rest_dld:"As tuas deduções por trabalho dependente", rest_pmn:"A tua paga líquida do mês",
 f_pl:"Salário bruto do mês", f_cp:"Contribuições a cargo do trabalhador", f_ifm:"Rendimento tributável do mês",
 f_il:"IRPEF bruto do mês", f_dldm:"Dedução por trabalho dependente (mês)", f_dudm:"Dedução adicional (mês)",
-f_dfam:"Deduções por familiares e outras (mês)", f_tim:"Tratamento integrativo (mês)", f_inm:"IRPEF líquido do mês",
+f_dfam:"Deduções por familiares e outras (mês)", f_tim:"Tratamento integrativo (mês)", f_inm:"IRPEF devido do mês", f_indlm:"IRPEF líquido do mês (bruto − deduções)",
 f_rn:"Líquido das retenções (retribuição líquida)", f_sim:"Soma integrativa", f_add:"Adicionais", f_pmn:"LÍQUIDO NO RECIBO (total do recibo)",
-f_ilann:"IRPEF bruto anual", f_dld:"Dedução por trabalho dependente (ano)", f_dld65:"Acréscimo 65 € (ano)",
+f_ilann:"IRPEF bruto anual", f_dld:"Dedução por trabalho dependente (ano)", f_dld65:"Acréscimo 65 € (ano)", f_dld65m:"Acréscimo 65 € (mês)",
 f_dud:"Dedução adicional (ano)", f_dt:"Total de deduções (ano)", f_ti:"Tratamento integrativo (ano)",
-f_netann:"IRPEF líquido anual", f_sia:"Soma integrativa anual", f_adda:"Adicionais anuais",
+f_netann:"IRPEF devido anual", f_indl:"IRPEF líquido anual (bruto − deduções)", f_sia:"Soma integrativa anual", f_adda:"Adicionais anuais",
 a_title:"Projeção anual (parâmetros 2026)",
 a_ra:"Retribuição anual bruta (ra)", a_base:"Base contributiva anual (base)", a_cp:"Contribuições do trabalhador (cp)",
 a_rc:"Rendimento global (rc)", a_il:"IRPEF bruto (irpef_lorda)", a_dld:"Dedução trabalho dependente (dld)",
 a_dud:"Dedução adicional (dud)", a_dt:"Total de deduções (dt)", a_ti:"Tratamento integrativo (ti)",
-a_net:"IRPEF líquido (irpef_netta)", a_si:"Soma integrativa (si)", a_add:"Adicionais (adr + adc)",
+a_net:"IRPEF devido anual (irpef_netta)", a_si:"Soma integrativa (si)", a_add:"Adicionais (adr + adc)",
 a_rna:"Rendimento líquido anual (rna)", a_avg:"Paga mensal líquida média (pmn = rna / nm)", a_inc:"Contribuições + impostos sobre o bruto",
 res_note:"Resultado indicativo com fins didáticos: não substitui o recibo de vencimento nem um consultor laboral. Os parâmetros são os do ano 2026. Nenhum dado sai do teu dispositivo.",
-log_title:"Registo de cálculos", log_lead:"Cada cálculo é registado no teu navegador com 38 colunas; podes descarregar o registo em dois formatos CSV (italiano: separador ponto e vírgula e vírgula decimal; padrão: separador vírgula e ponto decimal).",
+log_title:"Registo de cálculos", log_lead:"Cada cálculo é registado no teu navegador com 39 colunas; podes descarregar o registo em dois formatos CSV (italiano: separador ponto e vírgula e vírgula decimal; padrão: separador vírgula e ponto decimal).",
 log_empty:"Nenhum cálculo registado: executa um cálculo a partir da página inicial para preencher o registo.",
 lim_title:"Limites e hipóteses a conhecer",
 lim1:"A soma integrativa (7,1% / 5,3% / 4,8%) é uma hipótese do modelo Excel de referência, não uma norma legal: o resultado é prudente e a percentagem é modificável.",
@@ -1001,31 +1001,31 @@ s8t:"Roční daň IRPEF hrubá", s8e:"Pásma IRPEF 2026: 23 % do 28.000 €, 33 
 s9t:"Roční odpočet ze závislé práce", s9e:"Odpočet 2026: 1.955 € do 15.000 € příjmu; mezi 15.000 a 28.000 € postupně klesá směrem k 1.910 €; mezi 28.000 a 50.000 € klesá dál až na nulu. Po 65. roce se přidává 65 € při příjmu mezi 25.000 a 35.000 €.",
 s10t:"Roční další odpočet", s10e:"Rozpočtový zákon 2025 přidává 1.000 euro odpočtu do 32.000 € příjmu; mezi 32.000 a 40.000 € postupně klesá až na nulu.",
 s11t:"Odpočty rozdělené na měsíc", s11e:"Jako v referenčním souboru Excel se roční odpočty rozdělí na měsíc poměrem dnů měsíce na 365 a přičtou se odpočty na vyživované osoby a další měsíční odpočty.",
-s12t:"Hrubá IRPEF měsíce", s12e:"Promítnutá roční hrubá daň se dělí počtem výplat: to je měsíční hrubá srážka, jako na výplatní pásce.",
+s12t:"Hrubá IRPEF měsíce", s12e:"Promítnutá roční hrubá daň se na měsíc rozdělí podle poměru jeho dnů k 365: to je měsíční hrubá srážka, jako v souboru \"retribuzione netta\".", s12bt:"Čistá IRPEF měsíce (hrubá − odpočty ze závislé práce)", s12be:"Je to rozdíl mezi hrubou daní měsíce a odpočty ze závislé práce za měsíc. Pro mnoho lidí je to \"skutečná daň IRPEF\": další odpočet, odpočty na vyživované a doplňkové plnění do ní nepatří, přicházejí v dalším kroku.",
 s13t:"Doplňkové plnění", s13e:"U nízkých příjmů stát uznává doplňkové plnění: až 1.200 € ročně, když odpočty převyšují hrubou daň; do 15.000 € příjmu náleží plně, když hrubá daň převyšuje odpočet snížený o 75 €.",
-s14t:"Čistá IRPEF měsíce", s14e:"Měsíční čistá daň je hrubá daň snížená o rozdělené odpočty a případné doplňkové plnění; srážka nemůže být záporná.",
+s14t:"Daň k zaplacení za měsíc", s14e:"Měsíční daň k zaplacení je čistá daň (hrubá − odpočty) snížená o další odpočet, odpočty na vyživované a případné doplňkové plnění; srážka nemůže být záporná.",
 s15t:"Regionální a komunální přirážky", s15e:"Přirážky se aplikují na daňový základ sazbami vaší regiony a obce: výsledek je orientační, protože regiony a obce používají vlastní odpočty.",
 s16t:"Doplňková částka", s16e:"Jako v souboru Excel: procento z daňového základu (7,1 % do 8.500 €, 5,3 % do 15.000 €, 4,8 % do 20.000 € pásma). Jde o opatrný předpoklad, který zákon nestanoví: můžete jej změnit nebo vypnout.",
-s17t:"Čistá mzda měsíce", s17e:"Čistá mzda na pásce je daňový základ minus čistá daň, plus doplňková částka a minus přirážky: je to \"celková výplatní páska\" ze souboru Excel.",
+s17t:"Čistá mzda měsíce", s17e:"Čistá mzda na pásce je daňový základ minus daň k zaplacení, plus doplňková částka a minus přirážky: je to \"celková výplatní páska\" ze souboru Excel.",
 s18t:"Roční projekce", s18e:"Vynásobením měsíční čisté mzdy počtem výplat se odhaduje roční čistý příjem; míra ukazuje, kolik centů z každého hrubého eura jde na odvody a daně.",
 res_step_title:"Váš výpočet krok za krokem",
 chip_irpef:"Cíl: čistá IRPEF", chip_dld:"Cíl: odpočty ze závislé práce", chip_pmn:"Cíl: čistá mzda",
 rest_irpef:"Vaše čistá IRPEF", rest_dld:"Vaše odpočty ze závislé práce", rest_pmn:"Vaše čistá měsíční mzda",
 f_pl:"Hrubá mzda měsíce", f_cp:"Odvody na vrub pracovníka", f_ifm:"Daňový základ měsíce",
 f_il:"Hrubá IRPEF měsíce", f_dldm:"Odpočet ze závislé práce (měsíc)", f_dudm:"Další odpočet (měsíc)",
-f_dfam:"Odpočty na vyživované a jiné (měsíc)", f_tim:"Doplňkové plnění (měsíc)", f_inm:"Čistá IRPEF měsíce",
+f_dfam:"Odpočty na vyživované a jiné (měsíc)", f_tim:"Doplňkové plnění (měsíc)", f_inm:"Daň k zaplacení (měsíc)", f_indlm:"Čistá IRPEF měsíce (hrubá − odpočty)",
 f_rn:"Čistá po srážkách (čistá retribuce)", f_sim:"Doplňková částka", f_add:"Přirážky", f_pmn:"ČISTÁ NA PÁSCE (celková výplatní páska)",
-f_ilann:"Roční hrubá daň", f_dld:"Odpočet ze závislé práce (rok)", f_dld65:"Navýšení 65 € (rok)",
+f_ilann:"Roční hrubá daň", f_dld:"Odpočet ze závislé práce (rok)", f_dld65:"Navýšení 65 € (rok)", f_dld65m:"Navýšení 65 € (měsíc)",
 f_dud:"Další odpočet (rok)", f_dt:"Celkem odpočty (rok)", f_ti:"Doplňkové plnění (rok)",
-f_netann:"Roční čistá daň", f_sia:"Roční doplňková částka", f_adda:"Roční přirážky",
+f_netann:"Roční daň k zaplacení", f_indl:"Roční čistá IRPEF (hrubá − odpočty)", f_sia:"Roční doplňková částka", f_adda:"Roční přirážky",
 a_title:"Roční projekce (parametry 2026)",
 a_ra:"Roční hrubá retribuce (ra)", a_base:"Roční odvodový základ (base)", a_cp:"Odvody pracovníka (cp)",
 a_rc:"Celkový příjem (rc)", a_il:"Hrubá daň (irpef_lorda)", a_dld:"Odpočet ze závislé práce (dld)",
 a_dud:"Další odpočet (dud)", a_dt:"Celkem odpočty (dt)", a_ti:"Doplňkové plnění (ti)",
-a_net:"Čistá daň (irpef_netta)", a_si:"Doplňková částka (si)", a_add:"Přirážky (adr + adc)",
+a_net:"Roční daň k zaplacení (irpef_netta)", a_si:"Doplňková částka (si)", a_add:"Přirážky (adr + adc)",
 a_rna:"Roční čistý příjem (rna)", a_avg:"Průměrná čistá měsíční mzda (pmn = rna / nm)", a_inc:"Odvody + daně z hrubé mzdy",
 res_note:"Orientační výsledek pro výukové účely: nenahrazuje výplatní pásku ani poradce v oblasti práce. Parametry odpovídají roku 2026. Žádná data neopouští vaše zařízení.",
-log_title:"Rejstřík výpočtů", log_lead:"Každý výpočet se zapisuje do vašeho prohlížeče s 38 sloupci; rejstřík můžete stáhnout ve dvou formátech CSV (italský: oddělovač středník a desetinná čárka; standardní: oddělovač čárka a desetinná tečka).",
+log_title:"Rejstřík výpočtů", log_lead:"Každý výpočet se zapisuje do vašeho prohlížeče s 39 sloupci; rejstřík můžete stáhnout ve dvou formátech CSV (italský: oddělovač středník a desetinná čárka; standardní: oddělovač čárka a desetinná tečka).",
 log_empty:"Žádný výpočet není zapsán: spusťte výpočet z úvodní stránky, aby se rejstřík naplnil.",
 lim_title:"Omezení a předpoklady, které byste měli znát",
 lim1:"Doplňková částka (7,1 % / 5,3 % / 4,8 %) je předpoklad referenčního modelu Excel, nikoli právní normou: výsledek je opatrný a procento lze změnit.",
@@ -1096,7 +1096,7 @@ function scaglioneBounds(rc){
   if (rc <= P.sc2) return { ra_min: P.sc1, ra_max: P.sc2 };
   return { ra_min: P.sc2, ra_max: null };
 }
-/* ---------- Motore: calcolo mensile in busta + proiezione annua (v2.0.0) ---------- */
+/* ---------- Motore: calcolo mensile in busta + proiezione annua (v2.1.1) ---------- */
 function computeAll(inp, F){
   const po = inp.po, ho = inp.ho, ms = inp.ms || 0, hs = inp.hs || 0;
   const nm = inp.nm, ac = inp.ac, gg = inp.gg, g = P.giorni_anno, qg = 1;
@@ -1132,13 +1132,17 @@ function computeAll(inp, F){
   const ti = trattamentoIntegrativo(rc, irpef_lorda, dt, dld, qg);
   const irpef_netta = Math.max(0, irpef_lorda - dt - ti);
 
-  /* --- ripartizione mensile (detrazioni prorotate sui giorni del mese su 365, come nel file Excel) --- */
+  /* --- ripartizione mensile (lorda, detrazioni e trattamento integrativo prorotati sui giorni del mese su 365, come nel file "retribuzione netta") --- */
   const dld_m = dld * gg / g;
   const dud_m = dud * gg / g;
+  const dld65_m = dld_65 * gg / g;
   const dfam_m = dfa + don;
-  const dt_m = dld_m + dud_m + dfam_m;
-  const il_m = irpef_lorda / nm;
-  const ti_m = ti / nm;
+  const dt_m = dld_m + dld65_m + dud_m + dfam_m;
+  const il_m = irpef_lorda * gg / g;
+  const ti_m = ti * gg / g;
+  /* IRPEF netta (la "vera imposta" per molte persone): solo lorda − detrazioni da lavoro dipendente */
+  const in_dl = Math.max(0, irpef_lorda - dld - dld_65);
+  const in_dl_m = Math.max(0, il_m - dld_m - dld65_m);
   const in_m = Math.max(0, il_m - dt_m - ti_m);
   const rn_m = if_m - in_m;
   const asi = siOn ? (inp.siRate > 0 ? inp.siRate : siTier(rc)) : 0;
@@ -1196,9 +1200,14 @@ function computeAll(inp, F){
   steps.push({ tk:"s10t", ek:"s10e", v: dud, lines: dudLines });
   steps.push({ tk:"s11t", ek:"s11e", v: dt_m, lines:[
     L("dld_m = dld × gg / 365", `${M(dld)} × ${N(gg)} / 365 = ${M(dld_m)}`),
-    L("dt_m = dld_m + dud_m + dfa + don", `${M(dld_m)} + ${M(dud_m)} + ${M(dfam_m)} = ${M(dt_m)}`) ]});
+    ...(dld65_m > 0 ? [L("dld65_m = dld_65 × gg / 365", `${M(dld_65)} × ${N(gg)} / 365 = ${M(dld65_m)}`)] : []),
+    L("dt_m = dld_m + dld65_m + dud_m + dfa + don", `${M(dld_m)} + ${M(dld65_m)} + ${M(dud_m)} + ${M(dfam_m)} = ${M(dt_m)}`) ]});
   steps.push({ tk:"s12t", ek:"s12e", v: il_m, lines:[
-    L("il_m = irpef_lorda / nm", `${M(irpef_lorda)} / ${N(nm)} = ${M(il_m)}`) ]});
+    L("il_m = irpef_lorda × gg / 365", `${M(irpef_lorda)} × ${N(gg)} / 365 = ${M(il_m)}`) ]});
+  steps.push({ tk:"s12bt", ek:"s12be", v: in_dl_m, lines:
+    dld65_m > 0
+      ? [ L("in_dl_m = max(0, il_m − dld_m − dld65_m)", `${M(il_m)} − ${M(dld_m)} − ${M(dld65_m)} = ${M(in_dl_m)}`) ]
+      : [ L("in_dl_m = max(0, il_m − dld_m)", `${M(il_m)} − ${M(dld_m)} = ${M(in_dl_m)}`) ] });
   const tiLines = rc <= P.ti_lo
     ? [ L("ti = (il > dld − 75 × qg) ? 1.200 × qg : 0", `ti = ${M(ti)}`) ]
     : (rc <= P.ti_hi
@@ -1206,22 +1215,22 @@ function computeAll(inp, F){
       : [ L("ti = 0 (rc > 28.000)", `ti = ${M(0)}`) ]);
   steps.push({ tk:"s13t", ek:"s13e", v: ti, lines: tiLines });
   steps.push({ tk:"s14t", ek:"s14e", v: in_m, lines:[
-    L("irpef_netta_m = max(0, il_m − dt_m − ti_m)", `${M(il_m)} − ${M(dt_m)} − ${M(ti_m)} = ${M(in_m)}`) ]});
+    L("irpef_dovuta_m = max(0, in_dl_m − dud_m − dfam_m − ti_m)", `${M(in_dl_m)} − ${M(dud_m)} − ${M(dfam_m)} − ${M(ti_m)} = ${M(in_m)}`) ]});
   steps.push({ tk:"s15t", ek:"s15e", v: adr_m + adc_m, lines:[
     L("adr_m = if_m × apr / 100", `${M(if_m)} × ${PC(apr)} / 100 = ${M(adr_m)}`),
     L("adc_m = if_m × apc / 100", `${M(if_m)} × ${PC(apc)} / 100 = ${M(adc_m)}`) ]});
   steps.push({ tk:"s16t", ek:"s16e", v: si_m, lines:[
     L("si_m = if_m × asi / 100", `${M(if_m)} × ${PC(asi)} / 100 = ${M(si_m)}`) ]});
   steps.push({ tk:"s17t", ek:"s17e", v: pmn, lines:[
-    L("rn_m = if_m − irpef_netta_m", `${M(if_m)} − ${M(in_m)} = ${M(rn_m)}`),
+    L("rn_m = if_m − irpef_dovuta_m", `${M(if_m)} − ${M(in_m)} = ${M(rn_m)}`),
     L("pmn = rn_m + si_m − adr_m − adc_m", `${M(rn_m)} + ${M(si_m)} − ${M(adr_m)} − ${M(adc_m)} = ${M(pmn)}`) ]});
   steps.push({ tk:"s18t", ek:"s18e", v: rna, lines:[
     L("rna = pmn × nm", `${M(pmn)} × ${N(nm)} = ${M(rna)}`),
     L("incidenza_pct = (cp + irpef_netta + addiz.) / ra × 100", `= ${PC(incidenza_pct)} %`) ]});
 
   return { rol, magg_h, psh, ris, pl, cp_m, if_m, ra, base, cp, ecc, od_a, rc, ra_min, ra_max,
-    irpef_lorda, dld, dld_65, dud, dt, ti, irpef_netta, dld_m, dud_m, dfam_m, dt_m, il_m, ti_m,
-    in_m, rn_m, asi, si_m, adr_m, adc_m, pmn, rna, pmn_avg, rml, si_a, adr_a, adc_a, incidenza_pct, steps, gg, nm };
+    irpef_lorda, dld, dld_65, dud, dt, ti, irpef_netta, in_dl, dld_m, dld65_m, dud_m, dfam_m, dt_m, il_m, ti_m,
+    in_dl_m, in_m, rn_m, asi, si_m, adr_m, adc_m, pmn, rna, pmn_avg, rml, si_a, adr_a, adc_a, incidenza_pct, steps, gg, nm };
 }
 /* ---------- Stato e utilità ---------- */
 const LOCALES = { it:"it-IT", en:"en-IE", fr:"fr-FR", de:"de-DE", nl:"nl-NL", es:"es-ES", pt:"pt-PT", cs:"cs-CZ" };
@@ -1347,22 +1356,25 @@ function renderFinal(res, mn){
   const c = $("finalCard");
   if (mode === "irpef") {
     c.innerHTML = `<h2>${T("rest_irpef")} — ${mn} ${P.anno}</h2>
-      <div class="big">${formatters(lang).m(res.in_m)}</div>
+      <div class="big">${formatters(lang).m(res.in_dl_m)}</div>
       <table>${row(T("f_il"), formatters(lang).m(res.il_m))}${row(T("f_dldm"), formatters(lang).m(res.dld_m))}
-      ${row(T("f_dudm"), formatters(lang).m(res.dud_m))}${row(T("f_dfam"), formatters(lang).m(res.dfam_m))}
-      ${row(T("f_tim"), formatters(lang).m(res.ti_m))}${row(T("f_netann"), formatters(lang).m(res.irpef_netta))}</table>`;
+      ${res.dld65_m > 0 ? row(T("f_dld65m"), formatters(lang).m(res.dld65_m)) : ""}
+      ${row(T("f_indlm"), formatters(lang).m(res.in_dl_m))}${row(T("f_dudm"), formatters(lang).m(res.dud_m))}
+      ${row(T("f_dfam"), formatters(lang).m(res.dfam_m))}
+      ${row(T("f_tim"), formatters(lang).m(res.ti_m))}${row(T("f_inm"), formatters(lang).m(res.in_m))}${row(T("f_netann"), formatters(lang).m(res.irpef_netta))}</table>`;
   } else if (mode === "dld") {
     c.innerHTML = `<h2>${T("rest_dld")} — ${mn} ${P.anno}</h2>
-      <div class="big">${formatters(lang).m(res.dld + res.dld_65)}</div>
-      <table>${row(T("f_dld"), formatters(lang).m(res.dld))}${row(T("f_dld65"), formatters(lang).m(res.dld_65))}
+      <div class="big">${formatters(lang).m(res.dld_m + res.dld65_m)}</div>
+      <table>${row(T("f_dldm"), formatters(lang).m(res.dld_m))}${res.dld65_m > 0 ? row(T("f_dld65m"), formatters(lang).m(res.dld65_m)) : ""}
+      ${row(T("f_dld"), formatters(lang).m(res.dld))}${res.dld_65 > 0 ? row(T("f_dld65"), formatters(lang).m(res.dld_65)) : ""}
       ${row(T("f_dud"), formatters(lang).m(res.dud))}${row(T("f_dt"), formatters(lang).m(res.dt))}
-      ${row(T("f_dldm"), formatters(lang).m(res.dld_m))}${row(T("f_dudm"), formatters(lang).m(res.dud_m))}</table>`;
+      ${row(T("f_dudm"), formatters(lang).m(res.dud_m))}</table>`;
   } else {
     c.innerHTML = `<h2>${T("rest_pmn")} — ${mn} ${P.anno}</h2>
       <div class="big">${formatters(lang).m(res.pmn)}</div>
       <table>${row(T("f_pl"), formatters(lang).m(res.pl))}${row(T("f_cp"), formatters(lang).m(res.cp_m))}
       ${row(T("f_ifm"), formatters(lang).m(res.if_m))}${row(T("f_il"), formatters(lang).m(res.il_m))}
-      ${row(T("f_inm"), formatters(lang).m(res.in_m))}${row(T("f_rn"), formatters(lang).m(res.rn_m))}
+      ${row(T("f_indlm"), formatters(lang).m(res.in_dl_m))}${row(T("f_inm"), formatters(lang).m(res.in_m))}${row(T("f_rn"), formatters(lang).m(res.rn_m))}
       ${row(T("f_sim"), formatters(lang).m(res.si_m))}${row(T("f_add"), formatters(lang).m(res.adr_m + res.adc_m))}</table>`;
   }
 }
@@ -1371,6 +1383,7 @@ function renderAnnual(res){
   let rows = row(T("a_ra"), F.m(res.ra)) + row(T("a_base"), F.m(res.base)) + row(T("a_cp"), F.m(res.cp)) +
     row(T("a_rc"), F.m(res.rc)) + row(T("a_il"), F.m(res.irpef_lorda)) + row(T("a_dld"), F.m(res.dld));
   if (res.dld_65 > 0) rows += row(T("f_dld65"), F.m(res.dld_65));
+  rows += row(T("f_indl"), F.m(res.in_dl));
   if (res.dud > 0 || lastInputs.dudOn) rows += row(T("a_dud"), F.m(res.dud));
   rows += row(T("a_dt"), F.m(res.dt));
   if (res.ti > 0) rows += row(T("a_ti"), F.m(res.ti));
@@ -1383,8 +1396,8 @@ function renderAnnual(res){
 }
 $("showAll").addEventListener("click", () => document.querySelectorAll("#steps .step").forEach(d => d.classList.add("vis")));
 
-/* ---------- Registro (38 colonne) e CSV ---------- */
-const REG_COLS = ["id","data_ora","lingua","anno","versione","modo","po","ho","hs","ms","ra","nm","tc","ac","cig","g","gg","od","dfa","don","apr","apc","base","cp","rc","irpef_lorda","dld","dld_65","dud","dt","ti","adr","adc","si","irpef_netta","rna","pmn","incidenza_pct"];
+/* ---------- Registro (39 colonne) e CSV ---------- */
+const REG_COLS = ["id","data_ora","lingua","anno","versione","modo","po","ho","hs","ms","ra","nm","tc","ac","cig","g","gg","od","dfa","don","apr","apc","base","cp","rc","irpef_lorda","dld","dld_65","dud","dt","ti","adr","adc","si","irpef_netta","in_dl","rna","pmn","incidenza_pct"];
 function buildRecord(){
   const i = lastInputs, r = lastRes, d = new Date();
   const rec = {};
@@ -1393,7 +1406,7 @@ function buildRecord(){
   rec.cig = i.cigs ? 1 : 0; rec.g = P.giorni_anno; rec.gg = i.gg; rec.od = i.od; rec.dfa = i.dfa; rec.don = i.don;
   rec.apr = i.apr; rec.apc = i.apc; rec.base = r.base; rec.cp = r.cp; rec.rc = r.rc; rec.irpef_lorda = r.irpef_lorda;
   rec.dld = r.dld; rec.dld_65 = r.dld_65; rec.dud = r.dud; rec.dt = r.dt; rec.ti = r.ti;
-  rec.adr = r.adr_m * r.nm; rec.adc = r.adc_m * r.nm; rec.si = r.si_a; rec.irpef_netta = r.irpef_netta;
+  rec.adr = r.adr_m * r.nm; rec.adc = r.adc_m * r.nm; rec.si = r.si_a; rec.irpef_netta = r.irpef_netta; rec.in_dl = r.in_dl;
   rec.rna = r.rna; rec.pmn = r.pmn; rec.incidenza_pct = r.incidenza_pct;
   return rec;
 }
@@ -1405,8 +1418,8 @@ function renderLog(){
   $("logCount").textContent = T("log_of").replace("{0}", arr.length);
   const tb = $("logTable");
   if (!arr.length) { tb.innerHTML = `<tr><td class="l">${T("log_empty")}</td></tr>`; return; }
-  const cols = ["data_ora","modo","ra","cp","rc","irpef_lorda","dld","dud","ti","irpef_netta","rna","pmn"];
-  let h = "<tr><th>data_ora</th><th>modo</th><th>ra</th><th>cp</th><th>rc</th><th>irpef_lorda</th><th>dld</th><th>dud</th><th>ti</th><th>irpef_netta</th><th>rna</th><th>pmn</th></tr>";
+  const cols = ["data_ora","modo","ra","cp","rc","irpef_lorda","dld","dud","ti","irpef_netta","in_dl","rna","pmn"];
+  let h = "<tr><th>data_ora</th><th>modo</th><th>ra</th><th>cp</th><th>rc</th><th>irpef_lorda</th><th>dld</th><th>dud</th><th>ti</th><th>irpef_netta</th><th>in_dl</th><th>rna</th><th>pmn</th></tr>";
   arr.slice(-20).reverse().forEach(r => {
     h += "<tr>" + cols.map(c => `<td>${typeof r[c] === "number" ? new Intl.NumberFormat(LOCALES[lang], { maximumFractionDigits:2 }).format(r[c]) : r[c]}</td>`).join("") + "</tr>";
   });

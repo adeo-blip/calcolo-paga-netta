@@ -1,6 +1,6 @@
 # 🧮 Calcolo Paga Netta · 2026
 
-**Versione 2.0.0 · parametri fiscali 2026 · file HTML unico · 8 lingue · creato da Adeo Patapo (AI powered by Z.ai GLM-5.4)**
+**Versione 2.1.1 · parametri fiscali 2026 · file HTML unico · 8 lingue · creato da Adeo Patapo (AI powered by Z.ai GLM-5.4)**
 
 Applicazione web che calcola la **paga mensile netta** di un lavoratore dipendente italiano,
 l'**IRPEF netta** e le **detrazioni da lavoro dipendente**, mostrando **a ogni passaggio la formula
@@ -19,16 +19,27 @@ il dispositivo**, nessuna chiamata di rete, nessuna dipendenza da installare.
 - **Dati indispensabili comuni** — paga oraria/h, ore ordinarie, % maggiorazione straordinario,
   ore di straordinario, mese, giorni del mese, mensilità (12/13/14), % di tassazione
   (aliquota contributiva: 9,19% standard, 5,84% apprendistato, +0,30% con CIGS)
-- **18 passaggi di calcolo** con formula simbolica, formula con i tuoi numeri e spiegazione
+- **19 passaggi di calcolo** con formula simbolica, formula con i tuoi numeri e spiegazione
+- **🆕 v2.1.0 — IRPEF netta esplicita**: nuova grandezza «IRPEF netta» = IRPEF lorda − detrazioni da
+  lavoro dipendente (mensile e annua), mostrata in evidenza in ogni modalità: per molte persone è la
+  «vera imposta IRPEF»; la netta dopo ulteriore detrazione, familiari e trattamento integrativo è ora
+  etichettata «IRPEF dovuta»
+- **🆕 v2.1.1 — detrazioni mensili in evidenza**: nella modalità «detrazioni da lavoro dipendente» la
+  scheda finale mostra come numero principale la **detrazione del mese** (detrazione ripartita +
+  maggiorazione 65 € mensile), come nelle altre due modalità; le righe mensili precedono quelle annue
+  e le righe della maggiorazione a zero non vengono più mostrate
+- **🆕 v2.1.0 — ripartizione sui giorni**: IRPEF lorda e trattamento integrativo mensili si ripartiscono
+  sui giorni del mese su 365 (modello del file «retribuzione netta.xlsx»), in coerenza con detrazioni e
+  ulteriore detrazione; la maggiorazione di 65 € è ripartita anche sul mese
 - **8 lingue complete** — italiano, inglese, francese, tedesco, olandese, spagnolo, portoghese, ceco
   (numeri e valute formattati per ogni locale con `Intl.NumberFormat`)
 - **Proiezione annua** — scaglione di reddito, contributi, IRPEF lorda/netta, reddito netto annuo,
   paga mensile media e incidenza di contributi e imposte
-- **Registro dei calcoli** a **38 colonne** con esportazione CSV in due formati
+- **Registro dei calcoli** a **39 colonne** con esportazione CSV in due formati
   (italiano: punto e virgola e virgola decimale · standard: virgola e punto decimale)
 - **Banner memoria locale** al primo accesso (accetta / rifiuta / preferenze, validità 180 giorni,
   revoca dal piè di pagina)
-- **Esempio predefinito** con i dati del file «total busta paga.xlsx», riprodotto al centesimo
+- **Esempio predefinito** con i dati del file «total busta paga.xlsx»
 - **Responsive** — computer, tablet e telefono (verificata a 375 px senza scorrimento orizzontale)
 - **Stampa** dei risultati e **modulo di contatto** (adeohere@gmail.com)
 
@@ -36,7 +47,7 @@ il dispositivo**, nessuna chiamata di rete, nessuna dipendenza da installare.
 
 | Obiettivo | Cosa ottieni |
 |---|---|
-| **Calcolare l'IRPEF netta** | IRPEF lorda e netta del mese e dell'anno, con scaglioni, detrazioni e trattamento integrativo |
+| **Calcolare l'IRPEF netta** | IRPEF lorda, **IRPEF netta (lorda − detrazioni da lavoro dipendente)** e IRPEF dovuta, del mese e dell'anno, con scaglioni, detrazioni e trattamento integrativo |
 | **Calcolare le detrazioni da lavoro dipendente** | Detrazione annua per fascia di reddito, maggiorazione 65 € per gli over 65, ulteriore detrazione, ripartizione mensile |
 | **Calcolare la paga netta** | Il percorso completo fino al **total busta paga** del mese, come nel file Excel di riferimento |
 
@@ -66,12 +77,19 @@ Elenco completo con collegamenti nella documentazione (capitolo 7).
 
 ## ✅ Verifiche
 
-Il motore di calcolo è verificato con uno script automatico: **46 asserzioni su 46 superate**.
+Il motore di calcolo è verificato con uno script automatico: **69 asserzioni su 69 superate**.
 
-- **File Excel «total busta paga.xlsx»** riprodotto **al centesimo**:
-  total busta paga **1.253,24 €** · IRPEF netta 72,03 € · detrazione annua 2.852,48 €
+- **File Excel «retribuzione netta.xlsx»** (gennaio 2026, v2.1.0): imponibile, contributi, detrazioni e
+  ulteriore detrazione identici al centesimo; **IRPEF netta mensile (lorda − detrazioni) 409,56 €**
+  contro 403,60 € dell'Excel — la differenza è interamente spiegata dagli scaglioni di legge (l'Excel
+  applica il 23% a tutto il reddito, ma oltre 28.000 € spetta il 33%: +70,10 €/anno) e dal troncamento
+  ufficiale del rapporto della detrazione alla quarta cifra (0,07 €/anno)
+- **File Excel «total busta paga.xlsx»** (aprile): paga, contributi e detrazioni identici al centesimo;
+  con la ripartizione sui giorni della v2.1.0 il total busta paga è **1.231,72 €** (era 1.253,24 € con la
+  divisione per mensilità della v2.0.0, modello superato dal nuovo file del committente)
 - **Esempio guidato della specifica** (30.000 € in 13 mensilità, over 65):
-  IRPEF netta annua **3.221,63 €** · reddito netto annuo **24.021,37 €** · paga mensile media **1.847,80 €**
+  IRPEF netta annua (lorda − detrazioni) **4.221,63 €** · IRPEF dovuta **3.221,63 €** ·
+  reddito netto annuo **24.021,37 €** · paga mensile media **1.847,80 €**
 - Bordi degli scaglioni (28.000 €, 50.000 €), soglie delle detrazioni (15.000/32.000/40.000 €),
   regole del trattamento integrativo e opzione minimale INPS
 
@@ -81,22 +99,18 @@ Il motore di calcolo è verificato con uno script automatico: **46 asserzioni su
 node test/test_engine.js
 ```
 
-Lo script estrae il motore di calcolo da `index.html` ed esegue le 46 asserzioni (casi di riferimento,
-bordi degli scaglioni, trattamento integrativo, minimale INPS, assenza di valori anomali).
+Lo script estrae il motore di calcolo da `index.html` ed esegue le 69 asserzioni (casi dei due file
+Excel, esempio della specifica, bordi degli scaglioni, trattamento integrativo, minimale INPS, assenza
+di valori anomali).
 
-## 🚀 Abilitare GitHub Pages (link pubblico per gli amici)
+## 🚀 GitHub Pages (già attivo — come aggiornare il sito)
 
-1. Entra nel repository e premi **Add file → Upload files**
-2. Trascina **il contenuto di questa cartella**: `index.html`, `README.md` e le cartelle `docs/` e `test/`
-   (il trascinamento delle cartelle conserva la struttura)
-3. Scrivi un messaggio di commit (es. «v2.0.0») e premi **Commit changes**
-4. Apri **Settings → Pages**; alla voce *Build and deployment → Source* scegli **Deploy from a branch**,
-   poi *Branch: `main` · Folder: `/ (root)`* e premi **Save**
-5. Dopo circa un minuto il sito risponde all'indirizzo:
-   **<https://adeo-blip.github.io/calcolo-paga-netta/>**
-
-Per **aggiornare** l'app: ricarica i file aggiornati nel repository (Add file → Upload files → sovrascrivi)
-e il sito si aggiorna da solo.
+1. Il sito pubblico è già online: **<https://adeo-blip.github.io/calcolo-paga-netta/>**
+2. Per **pubblicare un aggiornamento**: entra nel repository, premi **Add file → Upload files**
+3. Trascina i file aggiornati (`index.html`, `README.md`, i PDF in `docs/`, il test in `test/`)
+   sovrascrivendo gli esistenti (il trascinamento conserva la struttura delle cartelle)
+4. Messaggio di commit (es. «v2.1.0») → **Commit changes**
+5. Dopo uno o due minuti il sito si aggiorna da solo
 
 ## 📁 Struttura del repository
 
@@ -105,10 +119,10 @@ calcolo-paga-netta/
 ├── index.html                                    # l'applicazione (file unico, nessuna dipendenza)
 ├── README.md                                     # questo documento
 ├── docs/
-│   ├── Documentazione_Calcolo_Paga_Netta_v2.0.0.pdf   # documentazione completa del progetto (14 pagine)
+│   ├── Documentazione_Calcolo_Paga_Netta_v2.1.0.pdf   # documentazione completa del progetto (16 pagine)
 │   └── specifica_v1.0.0.pdf                      # specifica originale del progetto
 └── test/
-    └── test_engine.js                            # verifica automatica del motore (46 asserzioni)
+    └── test_engine.js                            # verifica automatica del motore (69 asserzioni)
 ```
 
 ## ⚠️ Limiti e ipotesi
@@ -132,4 +146,4 @@ Osservazioni, errori e proposte: **adeohere@gmail.com** (modulo dedicato dentro 
 
 ---
 
-*created by Adeo Patapo AI powered by Z.ai GLM-5.4 · specifica v1.0.0 riscritta e realizzata in v2.0.0*
+*created by Adeo Patapo AI powered by Z.ai GLM-5.4 · specifica v1.0.0 realizzata in v2.0.0 · aggiornata in v2.1.0*
