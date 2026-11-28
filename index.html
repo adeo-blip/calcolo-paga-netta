@@ -42,6 +42,7 @@ label{display:block;font-weight:600;font-size:.92rem;margin-bottom:4px}
 .btn-s:hover{background:var(--blu3)}
 .btn-g{background:var(--verde);color:#fff}
 .btn-mini{padding:7px 12px;font-size:.85rem}
+.topnav{display:flex;gap:8px;margin-bottom:12px}
 .err{color:#b3261e;font-size:.85rem;margin-top:4px;display:none}
 details{border:1px solid var(--bordo);border-radius:9px;padding:10px 14px;margin:10px 0;background:#fbfdfe}
 summary{cursor:pointer;font-weight:600;color:var(--blu)}
@@ -128,6 +129,7 @@ li{margin-bottom:5px}
           <option value="irpef"></option>
           <option value="dld"></option>
           <option value="pmn"></option>
+          <option value="inail"></option>
         </select>
         <span class="hint" id="t_mode_hint"></span>
       </div>
@@ -139,9 +141,11 @@ li{margin-bottom:5px}
 
   <!-- PAGINA 2: dati -->
   <section id="page-form" class="card hidden">
+    <div class="topnav noprint"><button class="btn btn-s btn-mini" id="backTop1"></button></div>
     <span class="chip" id="modeChip"></span>
     <h1 id="t_form_title"></h1>
     <p class="lead" id="t_form_lead"></p>
+    <div id="wrapPaga">
     <h2 id="t_sec_core"></h2>
     <div class="grid">
       <div class="field"><label for="po" id="l_po"></label><input type="number" id="po" min="0" step="0.01" inputmode="decimal" placeholder="6.80"><span class="unit" id="u_po"></span></div>
@@ -157,7 +161,6 @@ li{margin-bottom:5px}
         <button class="btn btn-s btn-mini" type="button" id="acApp"></button>
       </div>
     </div>
-    <span class="err" id="errForm"></span>
     <h2 id="t_sec_opt" style="margin-top:18px"></h2>
     <p class="lead" id="t_opt_lead"></p>
     <div class="grid opt">
@@ -174,6 +177,29 @@ li{margin-bottom:5px}
     <div class="check"><input type="checkbox" id="dudOn" checked><label for="dudOn"><span id="l_dud"></span><span class="hint" id="h_dud"></span></label></div>
     <div class="check"><input type="checkbox" id="siOn" checked><label for="siOn"><span id="l_si"></span><span class="hint" id="h_si"></span></label></div>
     <div class="field" style="max-width:280px;margin-top:6px"><label for="siRate" id="l_sirate"></label><input type="number" id="siRate" min="0" max="100" step="0.1" placeholder="4.8"><span class="unit" id="u_sirate"></span></div>
+    </div>
+    <div id="wrapInail" class="hidden">
+      <h2 id="t_sec_inail"></h2>
+      <p class="hint" id="t_inail_hint"></p>
+      <div class="grid">
+        <div class="field"><label for="ianns" id="l_ianns"></label><input type="number" id="ianns" min="2000" max="2100" step="1" inputmode="numeric" value="2026"><span class="unit" id="u_ianns"></span></div>
+        <div class="field"><label for="iannc" id="l_iannc"></label><input type="number" id="iannc" min="2001" max="2100" step="1" inputmode="numeric" value="2027"><span class="unit" id="u_iannc"></span></div>
+        <div class="field"><label for="ir1" id="l_ir1"></label><input type="number" id="ir1" min="0" step="0.01" inputmode="decimal" placeholder="46072"><span class="unit" id="u_ir1"></span></div>
+        <div class="field"><label for="its1" id="l_its1"></label><input type="number" id="its1" min="0" step="0.01" inputmode="decimal" placeholder="7.30"><span class="unit" id="u_it1"></span></div>
+        <div class="field"><label for="ir2" id="l_ir2"></label><input type="number" id="ir2" min="0" step="0.01" inputmode="decimal" placeholder="0"><span class="unit" id="u_ir2"></span></div>
+        <div class="field"><label for="its2" id="l_its2"></label><input type="number" id="its2" min="0" step="0.01" inputmode="decimal" placeholder="7.30"><span class="unit" id="u_it2"></span></div>
+        <div class="field"><label for="ir3" id="l_ir3"></label><input type="number" id="ir3" min="0" step="0.01" inputmode="decimal" placeholder="0"><span class="unit" id="u_ir3"></span></div>
+        <div class="field"><label for="its3" id="l_its3"></label><input type="number" id="its3" min="0" step="0.01" inputmode="decimal" placeholder="7.30"><span class="unit" id="u_it3"></span></div>
+        <div class="field"><label for="ir4" id="l_ir4"></label><input type="number" id="ir4" min="0" step="0.01" inputmode="decimal" placeholder="0"><span class="unit" id="u_ir4"></span></div>
+        <div class="field"><label for="its4" id="l_its4"></label><input type="number" id="its4" min="0" step="0.01" inputmode="decimal" placeholder="7.30"><span class="unit" id="u_it4"></span></div>
+        <div class="field"><label for="itc1" id="l_itc1"></label><input type="number" id="itc1" min="0" step="0.01" inputmode="decimal" placeholder="6.94"><span class="unit" id="u_it5"></span></div>
+        <div class="field"><label for="itc2" id="l_itc2"></label><input type="number" id="itc2" min="0" step="0.01" inputmode="decimal" placeholder="6.94"><span class="unit" id="u_it6"></span></div>
+        <div class="field"><label for="itc3" id="l_itc3"></label><input type="number" id="itc3" min="0" step="0.01" inputmode="decimal" placeholder="6.94"><span class="unit" id="u_it7"></span></div>
+        <div class="field"><label for="itc4" id="l_itc4"></label><input type="number" id="itc4" min="0" step="0.01" inputmode="decimal" placeholder="6.94"><span class="unit" id="u_it8"></span></div>
+        <div class="field"><label for="irprec" id="l_irprec"></label><input type="number" id="irprec" min="0" step="0.01" inputmode="decimal" placeholder="269.43"><span class="unit" id="u_irprec"></span></div>
+      </div>
+    </div>
+    <span class="err" id="errForm"></span>
     <div style="margin-top:16px">
       <button class="btn btn-p" id="goCalc"></button>
       <button class="btn btn-s" id="goExample"></button>
@@ -185,6 +211,7 @@ li{margin-bottom:5px}
   <!-- PAGINA 3: risultati -->
   <section id="page-results" class="hidden">
     <div class="card">
+      <div class="topnav noprint"><button class="btn btn-s btn-mini" id="backTop2"></button></div>
       <span class="chip" id="modeChip2"></span>
       <h1 id="t_res_title"></h1>
       <p class="steps-meta" id="resMeta"></p>
@@ -207,6 +234,7 @@ li{margin-bottom:5px}
 
   <!-- PAGINA 4: registro, info, contatti -->
   <section id="page-log" class="card hidden">
+    <div class="topnav noprint"><button class="btn btn-s btn-mini" id="backTop3"></button></div>
     <h1 id="t_log_title"></h1>
     <p class="lead" id="t_log_lead"></p>
     <p id="logCount" style="font-weight:600"></p>
@@ -238,7 +266,7 @@ li{margin-bottom:5px}
 
 <footer>
   <div id="ftCredit">created by Adeo Patapo AI powered by Z.ai GLM-5.4</div>
-  <div id="ftVersion">Calcolo Paga Netta · versione 2.1.1 · parametri 2026</div>
+  <div id="ftVersion">Calcolo Paga Netta · versione 2.2.0 · parametri 2026</div>
   <div style="margin-top:6px">
     <a href="#" id="ftLog"></a> · <a href="#" id="ftCk"></a> · <a href="#" id="ftCt"></a>
   </div>
@@ -273,11 +301,11 @@ li{margin-bottom:5px}
 <script>
 "use strict";
 /* ============================================================
-   Calcolo Paga Netta — v2.1.1 — parametri fiscali 2026
+   Calcolo Paga Netta — v2.2.0 — parametri fiscali 2026
    created by Adeo Patapo AI powered by Z.ai GLM-5.4
    File autonomo: nessun dato lascia il dispositivo.
    ============================================================ */
-const APP = { versione:"2.1.1", anno:2026, email:"adeohere@gmail.com" };
+const APP = { versione:"2.2.0", anno:2026, email:"adeohere@gmail.com" };
 const I18N = {};
 
 I18N.it = {
@@ -374,7 +402,29 @@ ckP2L:"Cronologia dei calcoli (registro)", ckP2H:"conserva i calcoli nel registr
 ckSave:"Salva", ck_note:"Preferenze salvate: valide 180 giorni, revocabili in ogni momento da qui o dai footer.",
 ck_saved:"Preferenze salvate.", ck_revoked:"Memoria locale cancellata: nessun dato resta sul dispositivo.",
 ft_log:"Registro", ft_ck:"Preferenze memoria", ft_ct:"Contatti",
-log_of:"{0} calcoli registrati", logged:"Calcolo registrato nel registro."
+log_of:"{0} calcoli registrati", logged:"Calcolo registrato nel registro.",
+opt_inail:"Calcolare la rata INAIL netta anticipata anno corrente", chip_inail:"Obiettivo: rata INAIL netta anticipata anno corrente",
+sec_inail:"Dati INAIL — rata anticipata dell'anno corrente", form_lead_inail:"Inserisci le retribuzioni imponibili INAIL dei quattro trimestri dell'anno scorso, i tassi INAIL in per mille (pmm) di ciascun trimestre dell'anno scorso e dell'anno corrente, e la rata anticipata versata l'anno scorso. Ogni passaggio mostra la formula utilizzata e una breve spiegazione.",
+h_inail:"Le retribuzioni sono gli imponibili INAIL di ciascun trimestre dell'anno scorso (in euro); i tassi sono quelli comunicati dall'INAIL, espressi in per mille (pmm). L'anticipo dell'anno corrente usa le retribuzioni dell'anno scorso con i tassi dell'anno corrente.",
+l_ianns:"Anno scorso", u_ianns:"anno", l_iannc:"Anno corrente", u_iannc:"anno", u_ir:"€", u_it:"pmm",
+l_ir1:"Retribuzione 1° trimestre anno scorso", l_ir2:"Retribuzione 2° trimestre anno scorso", l_ir3:"Retribuzione 3° trimestre anno scorso", l_ir4:"Retribuzione 4° trimestre anno scorso",
+l_its1:"Tasso INAIL 1° trimestre anno scorso", l_its2:"Tasso INAIL 2° trimestre anno scorso", l_its3:"Tasso INAIL 3° trimestre anno scorso", l_its4:"Tasso INAIL 4° trimestre anno scorso",
+l_itc1:"Tasso INAIL 1° trimestre anno corrente", l_itc2:"Tasso INAIL 2° trimestre anno corrente", l_itc3:"Tasso INAIL 3° trimestre anno corrente", l_itc4:"Tasso INAIL 4° trimestre anno corrente",
+l_irprec:"Rata anticipata anno scorso",
+btn_example_inail:"Carica esempio (file Excel «rata INAIL»)",
+err_inail_anni:"Inserisci l'anno scorso e l'anno corrente; l'anno corrente deve essere successivo all'anno scorso (es. 2026 → 2027).",
+err_inail_retr:"Inserisci almeno una retribuzione dell'anno scorso: senza retribuzione non c'è premio INAIL.",
+si1t:"Rata lorda per trimestre dell'anno scorso", si1e:"Il premio INAIL si calcola applicando il tasso del trimestre, espresso in per mille (pmm), alla retribuzione imponibile del trimestre: rata lorda = retribuzione × tasso / 1000. Si usano le retribuzioni e i tassi dell'anno scorso, trimestre per trimestre.",
+si2t:"Addizionale dell'1% per trimestre", si2e:"Sul premio di ciascun trimestre INAIL applica l'addizionale dell'1%: addizionale = rata lorda × 1%.",
+si3t:"Premio INAIL dell'anno scorso", si3e:"Il premio INAIL dell'anno scorso è la somma delle quattro rate lorde trimestrali e delle quattro addizionali dell'1%.",
+si4t:"Saldo INAIL dell'anno scorso", si4e:"Il saldo dell'anno scorso conguaglia il premio dovuto con la rata anticipata già versata a febbraio dell'anno scorso: saldo = premio dell'anno scorso − rata anticipata anno scorso.",
+si5t:"Rata anticipo lordo dell'anno corrente, per trimestre", si5e:"L'anticipo dell'anno corrente si calcola applicando i tassi INAIL dell'anno corrente alle stesse retribuzioni dell'anno scorso: rata anticipo = retribuzione (anno scorso) × tasso (anno corrente) / 1000, trimestre per trimestre.",
+si6t:"Maggiorazione dell'1% dell'anno corrente", si6e:"Anche sull'anticipo dell'anno corrente INAIL applica la maggiorazione dell'1%: maggiorazione = rata anticipo × 1%.",
+si7t:"Rata anticipo lorda dell'anno corrente", si7e:"La rata anticipo lorda dell'anno corrente è la somma dei quattro anticipi trimestrali e delle quattro maggiorazioni dell'1%.",
+si8t:"Rata INAIL netta anticipata a febbraio dell'anno corrente", si8e:"La rata INAIL netta da versare a febbraio dell'anno corrente è la somma del saldo dell'anno scorso (conguaglio dei trimestri) e della rata anticipo lorda dell'anno corrente: è l'importo finale del calcolo.",
+rest_inail:"La tua rata INAIL netta anticipata", res_meta_inail:"{0} · Anno scorso {1} → anno corrente {2} · Ogni passaggio mostra la formula e i tuoi numeri.",
+f_in_alc:"Rata anticipo lordo anno corrente (con maggiorazione 1%)", f_in_saldo:"Saldo INAIL anno scorso", f_in_premio:"Premio INAIL anno scorso", f_in_rprec:"Rata anticipata anno scorso",
+log_hdr_pmn:"Calcoli busta paga / IRPEF", log_hdr_inail:"Calcoli rata INAIL netta anticipata"
 };
 I18N.en = {
 btn_continue:"Continue", btn_back:"Back", btn_calc:"Calculate", btn_example:"Load example (Excel file \"total busta paga\")",
@@ -470,7 +520,29 @@ ckP2L:"Calculation history (log)", ckP2H:"keeps calculations in the log and enab
 ckSave:"Save", ck_note:"Preferences saved: valid 180 days, revocable at any time from here or from the footer.",
 ck_saved:"Preferences saved.", ck_revoked:"Local storage cleared: nothing is left on the device.",
 ft_log:"Log", ft_ck:"Storage preferences", ft_ct:"Contact",
-log_of:"{0} calculations logged", logged:"Calculation added to the log."
+log_of:"{0} calculations logged", logged:"Calculation added to the log.",
+opt_inail:"Calculate the current year's net advance INAIL instalment", chip_inail:"Goal: net advance INAIL instalment for the current year",
+sec_inail:"INAIL data — advance instalment", form_lead_inail:"Enter the INAIL taxable earnings of the four quarters of last year, the INAIL rates in per mille (pmm) for each quarter of last year and of the current year, and the advance instalment paid last year. Every step shows the formula used and a short explanation.",
+h_inail:"Earnings are the INAIL taxable amounts of each quarter of last year (in euro); rates are the ones communicated by INAIL, expressed in per mille (pmm). The current year's advance uses last year's earnings with the current year's rates.",
+l_ianns:"Last year", u_ianns:"year", l_iannc:"Current year", u_iannc:"year", u_ir:"€", u_it:"pmm",
+l_ir1:"Earnings 1st quarter last year", l_ir2:"Earnings 2nd quarter last year", l_ir3:"Earnings 3rd quarter last year", l_ir4:"Earnings 4th quarter last year",
+l_its1:"INAIL rate 1st quarter last year", l_its2:"INAIL rate 2nd quarter last year", l_its3:"INAIL rate 3rd quarter last year", l_its4:"INAIL rate 4th quarter last year",
+l_itc1:"INAIL rate 1st quarter current year", l_itc2:"INAIL rate 2nd quarter current year", l_itc3:"INAIL rate 3rd quarter current year", l_itc4:"INAIL rate 4th quarter current year",
+l_irprec:"Advance instalment last year",
+btn_example_inail:"Load example (Excel file «INAIL instalment»)",
+err_inail_anni:"Enter last year and the current year; the current year must come after last year (e.g. 2026 → 2027).",
+err_inail_retr:"Enter at least one quarter's earnings of last year: without earnings there is no INAIL premium.",
+si1t:"Gross instalment per quarter of last year", si1e:"The INAIL premium is calculated by applying the quarter's rate, expressed in per mille (pmm), to the taxable earnings of the quarter: gross instalment = earnings × rate / 1000. Last year's earnings and rates are used, quarter by quarter.",
+si2t:"1% surcharge per quarter", si2e:"INAIL applies a 1% surcharge on the premium of each quarter: surcharge = gross instalment × 1%.",
+si3t:"INAIL premium of last year", si3e:"Last year's INAIL premium is the sum of the four quarterly gross instalments and of the four 1% surcharges.",
+si4t:"INAIL balance of last year", si4e:"Last year's balance settles the premium due against the advance instalment already paid in February of last year: balance = last year's premium − advance instalment.",
+si5t:"Gross advance instalment of the current year, per quarter", si5e:"The current year's advance is calculated by applying the current year's INAIL rates to the same earnings of last year: advance = earnings (last year) × rate (current year) / 1000, quarter by quarter.",
+si6t:"1% surcharge of the current year", si6e:"INAIL applies a 1% surcharge on the current year's advance too: surcharge = advance instalment × 1%.",
+si7t:"Gross advance instalment of the current year", si7e:"The current year's gross advance instalment is the sum of the four quarterly advances and of the four 1% surcharges.",
+si8t:"Net advance INAIL instalment due in February of the current year", si8e:"The net INAIL instalment to be paid in February of the current year is the sum of last year's balance (settlement of the quarters) and of the current year's gross advance instalment: it is the final amount of the calculation.",
+rest_inail:"Your net advance INAIL instalment", res_meta_inail:"{0} · Last year {1} → current year {2} · Every step shows the formula and your own numbers.",
+f_in_alc:"Gross advance instalment current year (incl. 1% surcharge)", f_in_saldo:"INAIL balance last year", f_in_premio:"INAIL premium last year", f_in_rprec:"Advance instalment last year",
+log_hdr_pmn:"Payslip / IRPEF calculations", log_hdr_inail:"Net advance INAIL instalment calculations"
 };
 I18N.fr = {
 btn_continue:"Continuer", btn_back:"Retour", btn_calc:"Calculer", btn_example:"Charger l'exemple (fichier Excel \"total busta paga\")",
@@ -566,7 +638,29 @@ ckP2L:"Historique des calculs (registre)", ckP2H:"conserve les calculs dans le r
 ckSave:"Enregistrer", ck_note:"Préférences enregistrées : valables 180 jours, révocables à tout moment d'ici ou du pied de page.",
 ck_saved:"Préférences enregistrées.", ck_revoked:"Mémoire locale effacée : aucune donnée ne reste sur l'appareil.",
 ft_log:"Registre", ft_ck:"Préférences mémoire", ft_ct:"Contact",
-log_of:"{0} calculs enregistrés", logged:"Calcul ajouté au registre."
+log_of:"{0} calculs enregistrés", logged:"Calcul ajouté au registre.",
+opt_inail:"Calculer l'acompte INAIL net anticipé de l'année en cours", chip_inail:"Objectif : acompte INAIL net anticipé de l'année en cours",
+sec_inail:"Données INAIL — acompte anticipé", form_lead_inail:"Saisissez les rémunérations imposables INAIL des quatre trimestres de l'année dernière, les taux INAIL en millièmes (pmm) de chaque trimestre de l'année dernière et de l'année en cours, et l'acompte versé l'année dernière. Chaque étape montre la formule utilisée et une brève explication.",
+h_inail:"Les rémunérations sont les montants imposables INAIL de chaque trimestre de l'année dernière (en euros) ; les taux sont ceux communiqués par l'INAIL, exprimés en millièmes (pmm). L'acompte de l'année en cours utilise les rémunérations de l'année dernière avec les taux de l'année en cours.",
+l_ianns:"Année dernière", u_ianns:"année", l_iannc:"Année en cours", u_iannc:"année", u_ir:"€", u_it:"pmm",
+l_ir1:"Rémunération 1er trimestre année dernière", l_ir2:"Rémunération 2e trimestre année dernière", l_ir3:"Rémunération 3e trimestre année dernière", l_ir4:"Rémunération 4e trimestre année dernière",
+l_its1:"Taux INAIL 1er trimestre année dernière", l_its2:"Taux INAIL 2e trimestre année dernière", l_its3:"Taux INAIL 3e trimestre année dernière", l_its4:"Taux INAIL 4e trimestre année dernière",
+l_itc1:"Taux INAIL 1er trimestre année en cours", l_itc2:"Taux INAIL 2e trimestre année en cours", l_itc3:"Taux INAIL 3e trimestre année en cours", l_itc4:"Taux INAIL 4e trimestre année en cours",
+l_irprec:"Acompte versé l'année dernière",
+btn_example_inail:"Charger l'exemple (fichier Excel «acompte INAIL»)",
+err_inail_anni:"Saisissez l'année dernière et l'année en cours ; l'année en cours doit suivre l'année dernière (ex. 2026 → 2027).",
+err_inail_retr:"Saisissez au moins une rémunération de l'année dernière : sans rémunération, il n'y a pas de prime INAIL.",
+si1t:"Tranche brute par trimestre de l'année dernière", si1e:"La prime INAIL se calcule en appliquant le taux du trimestre, exprimé en millièmes (pmm), à la rémunération imposable du trimestre : tranche brute = rémunération × taux / 1000. On utilise les rémunérations et les taux de l'année dernière, trimestre par trimestre.",
+si2t:"Majoration de 1% par trimestre", si2e:"L'INAIL applique une majoration de 1% sur la prime de chaque trimestre : majoration = tranche brute × 1%.",
+si3t:"Prime INAIL de l'année dernière", si3e:"La prime INAIL de l'année dernière est la somme des quatre tranches brutes trimestrielles et des quatre majorations de 1%.",
+si4t:"Solde INAIL de l'année dernière", si4e:"Le solde de l'année dernière régularise la prime due par rapport à l'acompte déjà versé en février de l'année dernière : solde = prime de l'année dernière − acompte versé l'année dernière.",
+si5t:"Acompte brut de l'année en cours, par trimestre", si5e:"L'acompte de l'année en cours se calcule en appliquant les taux INAIL de l'année en cours aux mêmes rémunérations de l'année dernière : acompte = rémunération (année dernière) × taux (année en cours) / 1000, trimestre par trimestre.",
+si6t:"Majoration de 1% de l'année en cours", si6e:"L'INAIL applique également une majoration de 1% sur l'acompte de l'année en cours : majoration = acompte × 1%.",
+si7t:"Acompte brut de l'année en cours", si7e:"L'acompte brut de l'année en cours est la somme des quatre acomptes trimestriels et des quatre majorations de 1%.",
+si8t:"Acompte INAIL net à payer en février de l'année en cours", si8e:"L'acompte INAIL net à verser en février de l'année en cours est la somme du solde de l'année dernière (régularisation des trimestres) et de l'acompte brut de l'année en cours : c'est le montant final du calcul.",
+rest_inail:"Votre acompte INAIL net anticipé", res_meta_inail:"{0} · Année dernière {1} → année en cours {2} · Chaque étape montre la formule et vos chiffres.",
+f_in_alc:"Acompte brut année en cours (majoration 1% incluse)", f_in_saldo:"Solde INAIL année dernière", f_in_premio:"Prime INAIL année dernière", f_in_rprec:"Acompte versé l'année dernière",
+log_hdr_pmn:"Calculs de bulletin de paie / IRPEF", log_hdr_inail:"Calculs de l'acompte INAIL net anticipé"
 };
 I18N.de = {
 btn_continue:"Weiter", btn_back:"Zurück", btn_calc:"Berechnen", btn_example:"Beispiel laden (Excel-Datei \"total busta paga\")",
@@ -662,7 +756,29 @@ ckP2L:"Berechnungsverlauf (Protokoll)", ckP2H:"bewahrt Berechnungen im Protokoll
 ckSave:"Speichern", ck_note:"Einstellungen gespeichert: gültig 180 Tage, jederzeit widerrufbar, hier oder im Fußbereich.",
 ck_saved:"Einstellungen gespeichert.", ck_revoked:"Lokaler Speicher gelöscht: nichts bleibt auf dem Gerät.",
 ft_log:"Protokoll", ft_ck:"Speicher-Einstellungen", ft_ct:"Kontakt",
-log_of:"{0} Berechnungen protokolliert", logged:"Berechnung zum Protokoll hinzugefügt."
+log_of:"{0} Berechnungen protokolliert", logged:"Berechnung zum Protokoll hinzugefügt.",
+opt_inail:"Die vorausbezahlte INAIL-Nettorate des laufenden Jahres berechnen", chip_inail:"Ziel: vorausbezahlte INAIL-Nettorate des laufenden Jahres",
+sec_inail:"INAIL-Daten — vorausbezahlte Rate", form_lead_inail:"Geben Sie die INAIL-pflichtigen Vergütungen der vier Quartale des letzten Jahres, die INAIL-Sätze in Promille (pmm) für jedes Quartal des letzten und des laufenden Jahres sowie die im letzten Jahr gezahlte Vorausrate ein. Jeder Schritt zeigt die verwendete Formel und eine kurze Erklärung.",
+h_inail:"Die Vergütungen sind die INAIL-pflichtigen Beträge jedes Quartals des letzten Jahres (in Euro); die Sätze sind die von der INAIL mitgeteilten Sätze in Promille (pmm). Die Vorausrate des laufenden Jahres verwendet die Vergütungen des letzten Jahres mit den Sätzen des laufenden Jahres.",
+l_ianns:"Letztes Jahr", u_ianns:"Jahr", l_iannc:"Laufendes Jahr", u_iannc:"Jahr", u_ir:"€", u_it:"pmm",
+l_ir1:"Vergütung 1. Quartal letztes Jahr", l_ir2:"Vergütung 2. Quartal letztes Jahr", l_ir3:"Vergütung 3. Quartal letztes Jahr", l_ir4:"Vergütung 4. Quartal letztes Jahr",
+l_its1:"INAIL-Satz 1. Quartal letztes Jahr", l_its2:"INAIL-Satz 2. Quartal letztes Jahr", l_its3:"INAIL-Satz 3. Quartal letztes Jahr", l_its4:"INAIL-Satz 4. Quartal letztes Jahr",
+l_itc1:"INAIL-Satz 1. Quartal laufendes Jahr", l_itc2:"INAIL-Satz 2. Quartal laufendes Jahr", l_itc3:"INAIL-Satz 3. Quartal laufendes Jahr", l_itc4:"INAIL-Satz 4. Quartal laufendes Jahr",
+l_irprec:"Vorausrate letztes Jahr",
+btn_example_inail:"Beispiel laden (Excel-Datei «INAIL-Rate»)",
+err_inail_anni:"Geben Sie das letzte und das laufende Jahr ein; das laufende Jahr muss nach dem letzten Jahr liegen (z. B. 2026 → 2027).",
+err_inail_retr:"Geben Sie mindestens eine Vergütung des letzten Jahres ein: ohne Vergütung gibt es keinen INAIL-Beitrag.",
+si1t:"Bruttorate je Quartal des letzten Jahres", si1e:"Der INAIL-Beitrag wird berechnet, indem der Satz des Quartals, ausgedrückt in Promille (pmm), auf die pflichtige Vergütung des Quartals angewendet wird: Bruttorate = Vergütung × Satz / 1000. Es werden die Vergütungen und Sätze des letzten Jahres verwendet, Quartal für Quartal.",
+si2t:"Zuschlag von 1% je Quartal", si2e:"Die INAIL wendet auf den Beitrag jedes Quartals einen Zuschlag von 1% an: Zuschlag = Bruttorate × 1%.",
+si3t:"INAIL-Beitrag des letzten Jahres", si3e:"Der INAIL-Beitrag des letzten Jahres ist die Summe der vier vierteljährlichen Bruttoraten und der vier Zuschläge von 1%.",
+si4t:"INAIL-Saldo des letzten Jahres", si4e:"Der Saldo des letzten Jahres gleicht den geschuldeten Beitrag mit der bereits im Februar des letzten Jahres gezahlten Vorausrate aus: Saldo = Beitrag des letzten Jahres − Vorausrate des letzten Jahres.",
+si5t:"Brutto-Vorausrate des laufenden Jahres, je Quartal", si5e:"Die Vorausrate des laufenden Jahres wird berechnet, indem die INAIL-Sätze des laufenden Jahres auf dieselben Vergütungen des letzten Jahres angewendet werden: Vorausrate = Vergütung (letztes Jahr) × Satz (laufendes Jahr) / 1000, Quartal für Quartal.",
+si6t:"Zuschlag von 1% des laufenden Jahres", si6e:"Auch auf die Vorausrate des laufenden Jahres wendet die INAIL einen Zuschlag von 1% an: Zuschlag = Vorausrate × 1%.",
+si7t:"Brutto-Vorausrate des laufenden Jahres", si7e:"Die Brutto-Vorausrate des laufenden Jahres ist die Summe der vier vierteljährlichen Vauraten und der vier Zuschläge von 1%.",
+si8t:"INAIL-Nettorate, fällig im Februar des laufenden Jahres", si8e:"Die im Februar des laufenden Jahres zu zahlende INAIL-Nettorate ist die Summe aus dem Saldo des letzten Jahres (Ausgleich der Quartale) und der Brutto-Vorausrate des laufenden Jahres: das ist der Endbetrag der Berechnung.",
+rest_inail:"Ihre vorausbezahlte INAIL-Nettorate", res_meta_inail:"{0} · Letztes Jahr {1} → laufendes Jahr {2} · Jeder Schritt zeigt die Formel und Ihre Zahlen.",
+f_in_alc:"Brutto-Vorausrate laufendes Jahr (inkl. 1% Zuschlag)", f_in_saldo:"INAIL-Saldo letztes Jahr", f_in_premio:"INAIL-Beitrag letztes Jahr", f_in_rprec:"Vorausrate letztes Jahr",
+log_hdr_pmn:"Gehaltsabrechnungs-/IRPEF-Berechnungen", log_hdr_inail:"Berechnungen der INAIL-Nettorate"
 };
 I18N.nl = {
 btn_continue:"Doorgaan", btn_back:"Terug", btn_calc:"Berekenen", btn_example:"Voorbeeld laden (Excel-bestand \"total busta paga\")",
@@ -758,7 +874,29 @@ ckP2L:"Berekingsgeschiedenis (logboek)", ckP2H:"bewaart berekeningen in het logb
 ckSave:"Opslaan", ck_note:"Voorkeuren opgeslagen: geldig 180 dagen, op elk moment in te trekken hier of via de voettekst.",
 ck_saved:"Voorkeuren opgeslagen.", ck_revoked:"Lokale opslag gewist: er blijft niets op het apparaat.",
 ft_log:"Logboek", ft_ck:"Opslagvoorkeuren", ft_ct:"Contact",
-log_of:"{0} berekeningen geregistreerd", logged:"Berekening toegevoegd aan het logboek."
+log_of:"{0} berekeningen geregistreerd", logged:"Berekening toegevoegd aan het logboek.",
+opt_inail:"De vooruitbetaalde nette INAIL-termijn van het lopende jaar berekenen", chip_inail:"Doel: vooruitbetaalde nette INAIL-termijn van het lopende jaar",
+sec_inail:"INAIL-gegevens — vooruitbetaalde termijn", form_lead_inail:"Voer de INAIL-plichtige bezoldigingen van de vier kwartalen van vorig jaar in, de INAIL-tarieven in promille (pmm) van elk kwartaal van vorig jaar en van het lopende jaar, en de vorig jaar betaalde termijn. Elke stap toont de gebruikte formule en een korte uitleg.",
+h_inail:"De bezoldigingen zijn de INAIL-plichtige bedragen van elk kwartaal van vorig jaar (in euro); de tarieven zijn de door INAIL bekendgemaakte tarieven in promille (pmm). Het voorschot van het lopende jaar gebruikt de bezoldigingen van vorig jaar met de tarieven van het lopende jaar.",
+l_ianns:"Vorig jaar", u_ianns:"jaar", l_iannc:"Lopend jaar", u_iannc:"jaar", u_ir:"€", u_it:"pmm",
+l_ir1:"Bezoldiging 1e kwartaal vorig jaar", l_ir2:"Bezoldiging 2e kwartaal vorig jaar", l_ir3:"Bezoldiging 3e kwartaal vorig jaar", l_ir4:"Bezoldiging 4e kwartaal vorig jaar",
+l_its1:"INAIL-tarief 1e kwartaal vorig jaar", l_its2:"INAIL-tarief 2e kwartaal vorig jaar", l_its3:"INAIL-tarief 3e kwartaal vorig jaar", l_its4:"INAIL-tarief 4e kwartaal vorig jaar",
+l_itc1:"INAIL-tarief 1e kwartaal lopend jaar", l_itc2:"INAIL-tarief 2e kwartaal lopend jaar", l_itc3:"INAIL-tarief 3e kwartaal lopend jaar", l_itc4:"INAIL-tarief 4e kwartaal lopend jaar",
+l_irprec:"Vorig jaar betaalde termijn",
+btn_example_inail:"Voorbeeld laden (Excel-bestand «INAIL-termijn»)",
+err_inail_anni:"Voer vorig jaar en het lopende jaar in; het lopende jaar moet na vorig jaar komen (bijv. 2026 → 2027).",
+err_inail_retr:"Voer minstens één bezoldiging van vorig jaar in: zonder bezoldiging is er geen INAIL-premie.",
+si1t:"Brutotermijn per kwartaal van vorig jaar", si1e:"De INAIL-premie wordt berekend door het tarief van het kwartaal, uitgedrukt in promille (pmm), toe te passen op de plichtige bezoldiging van het kwartaal: brutotermijn = bezoldiging × tarief / 1000. Er worden de bezoldigingen en tarieven van vorig jaar gebruikt, kwartaal per kwartaal.",
+si2t:"Toeslag van 1% per kwartaal", si2e:"INAIL past een toeslag van 1% toe op de premie van elk kwartaal: toeslag = brutotermijn × 1%.",
+si3t:"INAIL-premie van vorig jaar", si3e:"De INAIL-premie van vorig jaar is de som van de vier kwartaalbrutoterminijnen en de vier toeslagen van 1%.",
+si4t:"INAIL-saldo van vorig jaar", si4e:"Het saldo van vorig jaar vereffent de verschuldigde premie met de termijn die al in februari van vorig jaar is betaald: saldo = premie van vorig jaar − vorig jaar betaalde termijn.",
+si5t:"Bruto-voorschottermijn van het lopende jaar, per kwartaal", si5e:"Het voorschot van het lopende jaar wordt berekend door de INAIL-tarieven van het lopende jaar toe te passen op dezelfde bezoldigingen van vorig jaar: voorschot = bezoldiging (vorig jaar) × tarief (lopend jaar) / 1000, kwartaal per kwartaal.",
+si6t:"Toeslag van 1% van het lopende jaar", si6e:"INAIL past ook een toeslag van 1% toe op het voorschot van het lopende jaar: toeslag = voorschot × 1%.",
+si7t:"Bruto-voorschottermijn van het lopende jaar", si7e:"De bruto-voorschottermijn van het lopende jaar is de som van de vier kwartaalvoorschotten en de vier toeslagen van 1%.",
+si8t:"Nette INAIL-termijn, te betalen in februari van het lopende jaar", si8e:"De nette INAIL-termijn die in februari van het lopende jaar moet worden betaald, is de som van het saldo van vorig jaar (afrekening van de kwartalen) en de bruto-voorschottermijn van het lopende jaar: dat is het eindbedrag van de berekening.",
+rest_inail:"Uw vooruitbetaalde nette INAIL-termijn", res_meta_inail:"{0} · Vorig jaar {1} → lopend jaar {2} · Elke stap toont de formule en uw cijfers.",
+f_in_alc:"Bruto-voorschot lopend jaar (incl. 1% toeslag)", f_in_saldo:"INAIL-saldo vorig jaar", f_in_premio:"INAIL-premie vorig jaar", f_in_rprec:"Vorig jaar betaalde termijn",
+log_hdr_pmn:"Loonstrook-/IRPEF-berekeningen", log_hdr_inail:"Berekeningen nette INAIL-termijn"
 };
 I18N.es = {
 btn_continue:"Continuar", btn_back:"Volver", btn_calc:"Calcular", btn_example:"Cargar ejemplo (archivo Excel \"total busta paga\")",
@@ -854,7 +992,29 @@ ckP2L:"Historial de cálculos (registro)", ckP2H:"conserva los cálculos en el r
 ckSave:"Guardar", ck_note:"Preferencias guardadas: válidas 180 días, revocables en cualquier momento desde aquí o desde el pie de página.",
 ck_saved:"Preferencias guardadas.", ck_revoked:"Memoria local borrada: no queda ningún dato en el dispositivo.",
 ft_log:"Registro", ft_ck:"Preferencias de memoria", ft_ct:"Contacto",
-log_of:"{0} cálculos registrados", logged:"Cálculo añadido al registro."
+log_of:"{0} cálculos registrados", logged:"Cálculo añadido al registro.",
+opt_inail:"Calcular la cuota INAIL neta anticipada del año en curso", chip_inail:"Objetivo: cuota INAIL neta anticipada del año en curso",
+sec_inail:"Datos INAIL — cuota anticipada", form_lead_inail:"Introduce las retribuciones imponibles INAIL de los cuatro trimestres del año pasado, los tipos INAIL en tanto por mil (pmm) de cada trimestre del año pasado y del año en curso, y la cuota anticipada pagada el año pasado. Cada paso muestra la fórmula utilizada y una breve explicación.",
+h_inail:"Las retribuciones son los importes imponibles INAIL de cada trimestre del año pasado (en euros); los tipos son los comunicados por INAIL, expresados en tanto por mil (pmm). El anticipo del año en curso usa las retribuciones del año pasado con los tipos del año en curso.",
+l_ianns:"Año pasado", u_ianns:"año", l_iannc:"Año en curso", u_iannc:"año", u_ir:"€", u_it:"pmm",
+l_ir1:"Retribución 1.er trimestre año pasado", l_ir2:"Retribución 2.º trimestre año pasado", l_ir3:"Retribución 3.er trimestre año pasado", l_ir4:"Retribución 4.º trimestre año pasado",
+l_its1:"Tipo INAIL 1.er trimestre año pasado", l_its2:"Tipo INAIL 2.º trimestre año pasado", l_its3:"Tipo INAIL 3.er trimestre año pasado", l_its4:"Tipo INAIL 4.º trimestre año pasado",
+l_itc1:"Tipo INAIL 1.er trimestre año en curso", l_itc2:"Tipo INAIL 2.º trimestre año en curso", l_itc3:"Tipo INAIL 3.er trimestre año en curso", l_itc4:"Tipo INAIL 4.º trimestre año en curso",
+l_irprec:"Cuota anticipada año pasado",
+btn_example_inail:"Cargar ejemplo (archivo Excel «cuota INAIL»)",
+err_inail_anni:"Introduce el año pasado y el año en curso; el año en curso debe ser posterior al año pasado (p. ej. 2026 → 2027).",
+err_inail_retr:"Introduce al menos una retribución del año pasado: sin retribución no hay prima INAIL.",
+si1t:"Cuota bruta por trimestre del año pasado", si1e:"La prima INAIL se calcula aplicando el tipo del trimestre, expresado en tanto por mil (pmm), a la retribución imponible del trimestre: cuota bruta = retribución × tipo / 1000. Se usan las retribuciones y los tipos del año pasado, trimestre por trimestre.",
+si2t:"Recargo del 1% por trimestre", si2e:"INAIL aplica un recargo del 1% sobre la prima de cada trimestre: recargo = cuota bruta × 1%.",
+si3t:"Prima INAIL del año pasado", si3e:"La prima INAIL del año pasado es la suma de las cuatro cuotas brutas trimestrales y de los cuatro recargos del 1%.",
+si4t:"Saldo INAIL del año pasado", si4e:"El saldo del año pasado liquida la prima debida frente a la cuota anticipada ya pagada en febrero del año pasado: saldo = prima del año pasado − cuota anticipada del año pasado.",
+si5t:"Anticipo bruto del año en curso, por trimestre", si5e:"El anticipo del año en curso se calcula aplicando los tipos INAIL del año en curso a las mismas retribuciones del año pasado: anticipo = retribución (año pasado) × tipo (año en curso) / 1000, trimestre por trimestre.",
+si6t:"Recargo del 1% del año en curso", si6e:"INAIL aplica también un recargo del 1% sobre el anticipo del año en curso: recargo = anticipo × 1%.",
+si7t:"Anticipo bruto del año en curso", si7e:"El anticipo bruto del año en curso es la suma de los cuatro anticipos trimestrales y de los cuatro recargos del 1%.",
+si8t:"Cuota INAIL neta a pagar en febrero del año en curso", si8e:"La cuota INAIL neta a pagar en febrero del año en curso es la suma del saldo del año pasado (liquidación de los trimestres) y del anticipo bruto del año en curso: es el importe final del cálculo.",
+rest_inail:"Tu cuota INAIL neta anticipada", res_meta_inail:"{0} · Año pasado {1} → año en curso {2} · Cada paso muestra la fórmula y tus números.",
+f_in_alc:"Anticipo bruto año en curso (recargo 1% incluido)", f_in_saldo:"Saldo INAIL año pasado", f_in_premio:"Prima INAIL año pasado", f_in_rprec:"Cuota anticipada año pasado",
+log_hdr_pmn:"Cálculos de nómina / IRPEF", log_hdr_inail:"Cálculos de la cuota INAIL neta"
 };
 I18N.pt = {
 btn_continue:"Continuar", btn_back:"Voltar", btn_calc:"Calcular", btn_example:"Carregar exemplo (ficheiro Excel \"total busta paga\")",
@@ -950,7 +1110,29 @@ ckP2L:"Histórico de cálculos (registo)", ckP2H:"conserva os cálculos no regis
 ckSave:"Guardar", ck_note:"Preferências guardadas: válidas 180 dias, revogáveis a qualquer momento daqui ou do rodapé.",
 ck_saved:"Preferências guardadas.", ck_revoked:"Memória local apagada: nenhum dado permanece no dispositivo.",
 ft_log:"Registo", ft_ck:"Preferências de memória", ft_ct:"Contacto",
-log_of:"{0} cálculos registados", logged:"Cálculo adicionado ao registo."
+log_of:"{0} cálculos registados", logged:"Cálculo adicionado ao registo.",
+opt_inail:"Calcular a prestação INAIL líquida antecipada do ano corrente", chip_inail:"Objetivo: prestação INAIL líquida antecipada do ano corrente",
+sec_inail:"Dados INAIL — prestação antecipada", form_lead_inail:"Introduza as retribuições tributáveis INAIL dos quatro trimestres do ano passado, as taxas INAIL por mil (pmm) de cada trimestre do ano passado e do ano corrente, e a prestação antecipada paga no ano passado. Cada passo mostra a fórmula utilizada e uma breve explicação.",
+h_inail:"As retribuições são os montantes tributáveis INAIL de cada trimestre do ano passado (em euros); as taxas são as comunicadas pelo INAIL, expressas por mil (pmm). A antecipação do ano corrente usa as retribuições do ano passado com as taxas do ano corrente.",
+l_ianns:"Ano passado", u_ianns:"ano", l_iannc:"Ano corrente", u_iannc:"ano", u_ir:"€", u_it:"pmm",
+l_ir1:"Retribuição 1.º trimestre ano passado", l_ir2:"Retribuição 2.º trimestre ano passado", l_ir3:"Retribuição 3.º trimestre ano passado", l_ir4:"Retribuição 4.º trimestre ano passado",
+l_its1:"Taxa INAIL 1.º trimestre ano passado", l_its2:"Taxa INAIL 2.º trimestre ano passado", l_its3:"Taxa INAIL 3.º trimestre ano passado", l_its4:"Taxa INAIL 4.º trimestre ano passado",
+l_itc1:"Taxa INAIL 1.º trimestre ano corrente", l_itc2:"Taxa INAIL 2.º trimestre ano corrente", l_itc3:"Taxa INAIL 3.º trimestre ano corrente", l_itc4:"Taxa INAIL 4.º trimestre ano corrente",
+l_irprec:"Prestação antecipada ano passado",
+btn_example_inail:"Carregar exemplo (ficheiro Excel «prestação INAIL»)",
+err_inail_anni:"Introduza o ano passado e o ano corrente; o ano corrente deve ser posterior ao ano passado (p. ex. 2026 → 2027).",
+err_inail_retr:"Introduza pelo menos uma retribuição do ano passado: sem retribuição não há prémio INAIL.",
+si1t:"Prestação bruta por trimestre do ano passado", si1e:"O prémio INAIL calcula-se aplicando a taxa do trimestre, expressa por mil (pmm), à retribuição tributável do trimestre: prestação bruta = retribuição × taxa / 1000. Usam-se as retribuições e as taxas do ano passado, trimestre a trimestre.",
+si2t:"Acréscimo de 1% por trimestre", si2e:"O INAIL aplica um acréscimo de 1% ao prémio de cada trimestre: acréscimo = prestação bruta × 1%.",
+si3t:"Prémio INAIL do ano passado", si3e:"O prémio INAIL do ano passado é a soma das quatro prestações brutas trimestrais e dos quatro acréscimos de 1%.",
+si4t:"Saldo INAIL do ano passado", si4e:"O saldo do ano passado liquida o prémio devido face à prestação antecipada já paga em fevereiro do ano passado: saldo = prémio do ano passado − prestação antecipada do ano passado.",
+si5t:"Antecipação bruta do ano corrente, por trimestre", si5e:"A antecipação do ano corrente calcula-se aplicando as taxas INAIL do ano corrente às mesmas retribuições do ano passado: antecipação = retribuição (ano passado) × taxa (ano corrente) / 1000, trimestre a trimestre.",
+si6t:"Acréscimo de 1% do ano corrente", si6e:"O INAIL aplica também um acréscimo de 1% à antecipação do ano corrente: acréscimo = antecipação × 1%.",
+si7t:"Antecipação bruta do ano corrente", si7e:"A antecipação bruta do ano corrente é a soma das quatro antecipações trimestrais e dos quatro acréscimos de 1%.",
+si8t:"Prestação INAIL líquida a pagar em fevereiro do ano corrente", si8e:"A prestação INAIL líquida a pagar em fevereiro do ano corrente é a soma do saldo do ano passado (liquidação dos trimestres) e da antecipação bruta do ano corrente: é o montante final do cálculo.",
+rest_inail:"A sua prestação INAIL líquida antecipada", res_meta_inail:"{0} · Ano passado {1} → ano corrente {2} · Cada passo mostra a fórmula e os seus números.",
+f_in_alc:"Antecipação bruta ano corrente (acréscimo de 1% incluído)", f_in_saldo:"Saldo INAIL ano passado", f_in_premio:"Prémio INAIL ano passado", f_in_rprec:"Prestação antecipada ano passado",
+log_hdr_pmn:"Cálculos de folha salarial / IRPEF", log_hdr_inail:"Cálculos da prestação INAIL líquida"
 };
 I18N.cs = {
 btn_continue:"Pokračovat", btn_back:"Zpět", btn_calc:"Vypočítat", btn_example:"Načíst příklad (soubor Excel \"total busta paga\")",
@@ -1046,7 +1228,29 @@ ckP2L:"Historie výpočtů (rejstřík)", ckP2H:"uchovává výpočty v rejstř�
 ckSave:"Uložit", ck_note:"Předvolby uloženy: platné 180 dní, kdykoli odvolatelné odtud nebo ze zápatí.",
 ck_saved:"Předvolby uloženy.", ck_revoked:"Lokální úložiště smazáno: na zařízení nezůstane nic.",
 ft_log:"Rejstřík", ft_ck:"Předvolby úložiště", ft_ct:"Kontakt",
-log_of:"{0} výpočtů zapsáno", logged:"Výpočet přidán do rejstříku."
+log_of:"{0} výpočtů zapsáno", logged:"Výpočet přidán do rejstříku.",
+opt_inail:"Vypočítat čistou předplacenou INAIL splátku na aktuální rok", chip_inail:"Cíl: čistá předplacená INAIL splátka na aktuální rok",
+sec_inail:"Údaje INAIL — předplacená splátka", form_lead_inail:"Zadejte INAIL zdanitelné mzdy čtyř čtvrtletí loňského roku, sazby INAIL v promilích (pmm) každého čtvrtletí loňského a letošního roku a zálohu zaplacenou loňský rok. Každý krok ukazuje použitý vzorec a krátké vysvětlení.",
+h_inail:"Mzdy jsou INAIL zdanitelné částky každého čtvrtletí loňského roku (v eurech); sazby jsou sazby sdělené INAIL, vyjádřené v promilích (pmm). Záloha na aktuální rok používá mzdy loňského roku se sazbami aktuálního roku.",
+l_ianns:"Loňský rok", u_ianns:"rok", l_iannc:"Aktuální rok", u_iannc:"rok", u_ir:"€", u_it:"pmm",
+l_ir1:"Mzda 1. čtvrtletí loňského roku", l_ir2:"Mzda 2. čtvrtletí loňského roku", l_ir3:"Mzda 3. čtvrtletí loňského roku", l_ir4:"Mzda 4. čtvrtletí loňského roku",
+l_its1:"Sazba INAIL 1. čtvrtletí loňského roku", l_its2:"Sazba INAIL 2. čtvrtletí loňského roku", l_its3:"Sazba INAIL 3. čtvrtletí loňského roku", l_its4:"Sazba INAIL 4. čtvrtletí loňského roku",
+l_itc1:"Sazba INAIL 1. čtvrtletí aktuálního roku", l_itc2:"Sazba INAIL 2. čtvrtletí aktuálního roku", l_itc3:"Sazba INAIL 3. čtvrtletí aktuálního roku", l_itc4:"Sazba INAIL 4. čtvrtletí aktuálního roku",
+l_irprec:"Zálohová splátka loňského roku",
+btn_example_inail:"Načíst příklad (soubor Excel «INAIL splátka»)",
+err_inail_anni:"Zadejte loňský a aktuální rok; aktuální rok musí následovat po loňském roce (např. 2026 → 2027).",
+err_inail_retr:"Zadejte alespoň jednu mzdu loňského roku: bez mzdy není žádný příspěvek INAIL.",
+si1t:"Hrubá splátka za čtvrtletí loňského roku", si1e:"Příspěvek INAIL se vypočítá aplikací sazby čtvrtletí, vyjádřené v promilích (pmm), na zdanitelnou mzdu čtvrtletí: hrubá splátka = mzda × sazba / 1000. Používají se mzdy a sazby loňského roku, čtvrtletí po čtvrtletí.",
+si2t:"Přirážka 1% za čtvrtletí", si2e:"INAIL uplatňuje přirážku 1% k příspěvku každého čtvrtletí: přirážka = hrubá splátka × 1%.",
+si3t:"Příspěvek INAIL loňského roku", si3e:"Příspěvek INAIL loňského roku je součtem čtyř čtvrtletních hrubých splátek a čtyř přirážek 1%.",
+si4t:"Saldo INAIL loňského roku", si4e:"Saldo loňského roku vyrovnává splatný příspěvek se zálohou již zaplacenou v únoru loňského roku: saldo = příspěvek loňského roku − zálohová splátka loňského roku.",
+si5t:"Hrubá záloha na aktuální rok, za čtvrtletí", si5e:"Záloha na aktuální rok se vypočítá aplikací sazeb INAIL aktuálního roku na stejné mzdy loňského roku: záloha = mzda (loňský rok) × sazba (aktuální rok) / 1000, čtvrtletí po čtvrtletí.",
+si6t:"Přirážka 1% aktuálního roku", si6e:"INAIL uplatňuje přirážku 1% i k záloze na aktuální rok: přirážka = záloha × 1%.",
+si7t:"Hrubá záloha na aktuální rok", si7e:"Hrubá záloha na aktuální rok je součtem čtyř čtvrtletních záloh a čtyř přirážek 1%.",
+si8t:"Čistá INAIL splátka k úhradě v únoru aktuálního roku", si8e:"Čistá INAIL splátka k úhradě v únoru aktuálního roku je součtem salda loňského roku (vyrovnání čtvrtletí) a hrubé zálohy na aktuální rok: jde o konečnou částku výpočtu.",
+rest_inail:"Vaše čistá předplacená INAIL splátka", res_meta_inail:"{0} · Loňský rok {1} → aktuální rok {2} · Každý krok ukazuje vzorec a vaše čísla.",
+f_in_alc:"Hrubá záloha aktuální rok (včetně přirážky 1%)", f_in_saldo:"Saldo INAIL loňský rok", f_in_premio:"Příspěvek INAIL loňský rok", f_in_rprec:"Zálohová splátka loňský rok",
+log_hdr_pmn:"Výpočty mzdy / IRPEF", log_hdr_inail:"Výpočty čisté INAIL splátky"
 };
 
 /* ---------- Parametri fiscali 2026 (fonti: Agenzia delle Entrate, LdB 2026, L. 207/2024, INPS circ. 6 e 8/2026) ---------- */
@@ -1096,7 +1300,7 @@ function scaglioneBounds(rc){
   if (rc <= P.sc2) return { ra_min: P.sc1, ra_max: P.sc2 };
   return { ra_min: P.sc2, ra_max: null };
 }
-/* ---------- Motore: calcolo mensile in busta + proiezione annua (v2.1.1) ---------- */
+/* ---------- Motore: calcolo mensile in busta + proiezione annua (v2.2.0) ---------- */
 function computeAll(inp, F){
   const po = inp.po, ho = inp.ho, ms = inp.ms || 0, hs = inp.hs || 0;
   const nm = inp.nm, ac = inp.ac, gg = inp.gg, g = P.giorni_anno, qg = 1;
@@ -1232,6 +1436,45 @@ function computeAll(inp, F){
     irpef_lorda, dld, dld_65, dud, dt, ti, irpef_netta, in_dl, dld_m, dld65_m, dud_m, dfam_m, dt_m, il_m, ti_m,
     in_dl_m, in_m, rn_m, asi, si_m, adr_m, adc_m, pmn, rna, pmn_avg, rml, si_a, adr_a, adc_a, incidenza_pct, steps, gg, nm };
 }
+/* ---------- Motore INAIL: rata netta anticipata anno corrente (v2.2.0, file "Calcolo rata INAIL netta anticipata anno corrente.xlsx") ---------- */
+function computeInail(inp, F){
+  const M = F.m, N = F.n;
+  const retr = [inp.ir1, inp.ir2, inp.ir3, inp.ir4];
+  const tassS = [inp.its1, inp.its2, inp.its3, inp.its4];
+  const tassC = [inp.itc1, inp.itc2, inp.itc3, inp.itc4];
+  const rata_prec = inp.irprec;
+  const L = (sym, num) => ({ sym, num });
+  const somma = a => a.reduce((x, y) => x + y, 0);
+  const steps = [];
+
+  const lorda_s = retr.map((r, i) => r * tassS[i] / 1000);
+  steps.push({ tk:"si1t", ek:"si1e", v: somma(lorda_s), lines: lorda_s.map((x, i) =>
+    L(`lorda_${i+1} = retr_${i+1} × tasso_s${i+1} / 1000`, `${M(retr[i])} × ${N(tassS[i])} / 1000 = ${M(x)}`)) });
+  const add_s = lorda_s.map(x => x * 0.01);
+  steps.push({ tk:"si2t", ek:"si2e", v: somma(add_s), lines: add_s.map((x, i) =>
+    L(`addiz_${i+1} = lorda_${i+1} × 1%`, `${M(lorda_s[i])} × 1% = ${M(x)}`)) });
+  const premio_s = somma(lorda_s) + somma(add_s);
+  steps.push({ tk:"si3t", ek:"si3e", v: premio_s, lines:[
+    L("premio_s = Σ lorda_i + Σ addiz_i", `${M(somma(lorda_s))} + ${M(somma(add_s))} = ${M(premio_s)}`) ]});
+  const saldo_s = premio_s - rata_prec;
+  steps.push({ tk:"si4t", ek:"si4e", v: saldo_s, lines:[
+    L("saldo_s = premio_s − rata_prec", `${M(premio_s)} − ${M(rata_prec)} = ${M(saldo_s)}`) ]});
+  const anticipo_c = retr.map((r, i) => r * tassC[i] / 1000);
+  steps.push({ tk:"si5t", ek:"si5e", v: somma(anticipo_c), lines: anticipo_c.map((x, i) =>
+    L(`anticipo_${i+1} = retr_${i+1} × tasso_c${i+1} / 1000`, `${M(retr[i])} × ${N(tassC[i])} / 1000 = ${M(x)}`)) });
+  const magg_c = anticipo_c.map(x => x * 0.01);
+  steps.push({ tk:"si6t", ek:"si6e", v: somma(magg_c), lines: magg_c.map((x, i) =>
+    L(`magg_${i+1} = anticipo_${i+1} × 1%`, `${M(anticipo_c[i])} × 1% = ${M(x)}`)) });
+  const anticipo_lordo_c = somma(anticipo_c) + somma(magg_c);
+  steps.push({ tk:"si7t", ek:"si7e", v: anticipo_lordo_c, lines:[
+    L("anticipo_c = Σ anticipo_i + Σ magg_i", `${M(somma(anticipo_c))} + ${M(somma(magg_c))} = ${M(anticipo_lordo_c)}`) ]});
+  const rata_netta = saldo_s + anticipo_lordo_c;
+  steps.push({ tk:"si8t", ek:"si8e", v: rata_netta, lines:[
+    L("rata_netta = saldo_s + anticipo_c", `${M(saldo_s)} + ${M(anticipo_lordo_c)} = ${M(rata_netta)}`) ]});
+
+  return { ianns: inp.ianns, iannc: inp.iannc, retr, tassS, tassC, rata_prec,
+    lorda_s, add_s, premio_s, saldo_s, anticipo_c, magg_c, anticipo_lordo_c, rata_netta, steps };
+}
 /* ---------- Stato e utilità ---------- */
 const LOCALES = { it:"it-IT", en:"en-IE", fr:"fr-FR", de:"de-DE", nl:"nl-NL", es:"es-ES", pt:"pt-PT", cs:"cs-CZ" };
 const LANG_NAMES = { it:"Italiano", en:"English", fr:"Français", de:"Deutsch", nl:"Nederlands", es:"Español", pt:"Português", cs:"Čeština" };
@@ -1275,16 +1518,23 @@ function applyLang(l){
   $("langSel").value = l;
   const set = (id, k) => { const e = $(id); if (e) e.textContent = T(k); };
   set("t_home","home_h1"); set("t_home_lead","home_lead"); set("t_mode_lbl","mode_lbl"); set("t_mode_hint","mode_hint"); set("goForm","btn_continue"); set("t_privacy","privacy");
-  set("t_form_title","form_title"); set("t_form_lead","form_lead"); set("t_sec_core","sec_core"); set("t_sec_opt","sec_opt"); set("t_opt_lead","opt_lead");
+  set("t_form_title","form_title"); set("t_form_lead", mode === "inail" ? "form_lead_inail" : "form_lead"); set("t_sec_core","sec_core"); set("t_sec_opt","sec_opt"); set("t_opt_lead","opt_lead");
   [["l_po","l_po"],["u_po","u_po"],["l_ho","l_ho"],["u_ho","u_ho"],["l_ms","l_ms"],["u_ms","u_ms"],["l_hs","l_hs"],["u_hs","u_hs"],["l_mese","l_mese"],["u_mese","u_mese"],["l_gg","l_gg"],["u_gg","u_gg"],["l_nm","l_nm"],["u_nm","u_nm"],["l_ac","l_ac"],["u_ac","u_ac"],["acStd","ac_std"],["acApp","ac_app"],
    ["l_od","l_od"],["u_od","u_od"],["l_dfa","l_dfa"],["u_dfa","u_dfa"],["l_don","l_don"],["u_don","u_don"],["l_apr","l_apr"],["u_apr","u_apr"],["l_apc","l_apc"],["u_apc","u_apc"],
    ["l_eta65","l_eta65"],["h_eta65","h_eta65"],["l_cigs","l_cigs"],["h_cigs","h_cigs"],["l_min","l_min"],["h_min","h_min"],["l_dud","l_dud"],["h_dud","h_dud"],["l_si","l_si"],["h_si","h_si"],["l_sirate","l_sirate"],["u_sirate","u_sirate"],
-   ["goCalc","btn_calc"],["goExample","btn_example"],["backHome","btn_back"],["showAll","btn_showall"],["newCalc","btn_new"],["printBtn","btn_print"],["csvIt","btn_csvit"],["csvStd","btn_csvstd"],["goLog","btn_golog"],
+   ["goCalc","btn_calc"],["goExample", mode === "inail" ? "btn_example_inail" : "btn_example"],["backHome","btn_back"],["showAll","btn_showall"],["newCalc","btn_new"],["printBtn","btn_print"],["csvIt","btn_csvit"],["csvStd","btn_csvstd"],["goLog","btn_golog"],
    ["t_log_title","log_title"],["t_log_lead","log_lead"],["csvIt2","btn_csvit"],["csvStd2","btn_csvstd"],["clearLog","btn_clear"],
    ["t_lim_title","lim_title"],["t_src_title","src_title"],["t_ct_title","ct_title"],["t_ct_lead","ct_lead"],["l_ctmsg","l_ctmsg"],["sendMail","btn_send"],["copyMsg","btn_copy"],["ckPrefs2","ck_prefs"],["backHome2","btn_back"],
    ["ckText","ck_text"],["ckAccept","ck_accept"],["ckRefuse","ck_refuse"],["ckPrefs","ck_prefs"],["ckMTitle","ckMTitle"],["ckP1L","ckP1L"],["ckP1H","ckP1H"],["ckP2L","ckP2L"],["ckP2H","ckP2H"],["ckSave","ckSave"],["ckClose","btn_close"],["ckMNote","ck_note"],
-   ["ftLog","ft_log"],["ftCk","ft_ck"],["ftCt","ft_ct"]].forEach(([a,b]) => set(a,b));
-  const mo = $("modeSel"); mo.options[0].textContent = T("opt_irpef"); mo.options[1].textContent = T("opt_dld"); mo.options[2].textContent = T("opt_pmn");
+   ["ftLog","ft_log"],["ftCk","ft_ck"],["ftCt","ft_ct"],
+   ["backTop1","btn_back"],["backTop2","btn_back"],["backTop3","btn_back"],
+   ["t_sec_inail","sec_inail"],["t_inail_hint","h_inail"],
+   ["l_ianns","l_ianns"],["u_ianns","u_ianns"],["l_iannc","l_iannc"],["u_iannc","u_iannc"],
+   ["l_ir1","l_ir1"],["u_ir1","u_ir"],["l_ir2","l_ir2"],["u_ir2","u_ir"],["l_ir3","l_ir3"],["u_ir3","u_ir"],["l_ir4","l_ir4"],["u_ir4","u_ir"],
+   ["l_its1","l_its1"],["u_it1","u_it"],["l_its2","l_its2"],["u_it2","u_it"],["l_its3","l_its3"],["u_it3","u_it"],["l_its4","l_its4"],["u_it4","u_it"],
+   ["l_itc1","l_itc1"],["u_it5","u_it"],["l_itc2","l_itc2"],["u_it6","u_it"],["l_itc3","l_itc3"],["u_it7","u_it"],["l_itc4","l_itc4"],["u_it8","u_it"],
+   ["l_irprec","l_irprec"],["u_irprec","u_ir"]].forEach(([a,b]) => set(a,b));
+  const mo = $("modeSel"); mo.options[0].textContent = T("opt_irpef"); mo.options[1].textContent = T("opt_dld"); mo.options[2].textContent = T("opt_pmn"); mo.options[3].textContent = T("opt_inail");
   $("tc").options[0].textContent = T("tc_ind"); $("tc").options[1].textContent = T("tc_det");
   const ms = $("mese"); const curM = ms.value;
   ms.innerHTML = "";
@@ -1297,7 +1547,7 @@ function applyLang(l){
   if (lastInputs) renderResults();
   if (!$("page-log").classList.contains("hidden")) renderLog();
 }
-function chipText(){ return mode === "irpef" ? T("chip_irpef") : (mode === "dld" ? T("chip_dld") : T("chip_pmn")); }
+function chipText(){ return mode === "irpef" ? T("chip_irpef") : (mode === "dld" ? T("chip_dld") : (mode === "inail" ? T("chip_inail") : T("chip_pmn"))); }
 
 /* ---------- Navigazione ---------- */
 function showPage(p){
@@ -1308,6 +1558,13 @@ function showPage(p){
 
 /* ---------- Modulo ---------- */
 function readForm(){
+  if (mode === "inail") return {
+    ianns: parseNum($("ianns").value), iannc: parseNum($("iannc").value),
+    ir1: parseNum($("ir1").value), ir2: parseNum($("ir2").value), ir3: parseNum($("ir3").value), ir4: parseNum($("ir4").value),
+    its1: parseNum($("its1").value), its2: parseNum($("its2").value), its3: parseNum($("its3").value), its4: parseNum($("its4").value),
+    itc1: parseNum($("itc1").value), itc2: parseNum($("itc2").value), itc3: parseNum($("itc3").value), itc4: parseNum($("itc4").value),
+    irprec: parseNum($("irprec").value)
+  };
   return {
     po: parseNum($("po").value), ho: parseNum($("ho").value), ms: parseNum($("ms").value), hs: parseNum($("hs").value),
     mese: parseInt($("mese").value, 10), gg: parseNum($("gg").value), nm: parseInt($("nm").value, 10), ac: parseNum($("ac").value),
@@ -1318,11 +1575,27 @@ function readForm(){
   };
 }
 function validate(inp){
+  if (mode === "inail") {
+    if (!(inp.ianns > 0) || !(inp.iannc > 0) || !(inp.iannc > inp.ianns)) return T("err_inail_anni");
+    if (inp.ir1 + inp.ir2 + inp.ir3 + inp.ir4 <= 0) return T("err_inail_retr");
+    if ([inp.ir1, inp.ir2, inp.ir3, inp.ir4, inp.its1, inp.its2, inp.its3, inp.its4,
+         inp.itc1, inp.itc2, inp.itc3, inp.itc4, inp.irprec].some(x => x < 0)) return T("err_generic");
+    return null;
+  }
   if (!(inp.po > 0) || !(inp.ho > 0) || !(inp.gg >= 1 && inp.gg <= 31)) return T("err_required");
   if (inp.po < 0 || inp.hs < 0 || inp.ms < 0 || inp.ac < 0 || inp.od < 0 || inp.dfa < 0 || inp.don < 0) return T("err_generic");
   return null;
 }
 function fillExample(){
+  if (mode === "inail") {
+    $("ianns").value = "2026"; $("iannc").value = "2027";
+    $("ir1").value = "46072"; $("ir2").value = "0"; $("ir3").value = "0"; $("ir4").value = "0";
+    $("its1").value = "7.3"; $("its2").value = "7.3"; $("its3").value = "7.3"; $("its4").value = "7.3";
+    $("itc1").value = "6.94"; $("itc2").value = "6.94"; $("itc3").value = "6.94"; $("itc4").value = "6.94";
+    $("irprec").value = "269.43";
+    $("errForm").style.display = "none";
+    return;
+  }
   $("po").value = "6.80"; $("ho").value = "165"; $("ms").value = "30"; $("hs").value = "25";
   $("mese").value = "4"; $("gg").value = "28"; $("nm").value = "14"; $("ac").value = "5.84";
   $("od").value = "0"; $("dfa").value = "0"; $("don").value = "0"; $("apr").value = "0"; $("apc").value = "0";
@@ -1333,11 +1606,13 @@ function fillExample(){
 /* ---------- Risultati ---------- */
 function renderResults(){
   const F = formatters(lang);
-  const res = computeAll(lastInputs, F);
+  const res = mode === "inail" ? computeInail(lastInputs, F) : computeAll(lastInputs, F);
   lastRes = res;
   $("modeChip").textContent = chipText(); $("modeChip2").textContent = chipText();
   const mn = cap(monthName(lang, lastInputs.mese));
-  $("resMeta").textContent = T("res_meta").replace("{0}", chipText()).replace("{1}", mn).replace("{2}", P.anno);
+  $("resMeta").textContent = mode === "inail"
+    ? T("res_meta_inail").replace("{0}", chipText()).replace("{1}", lastInputs.ianns).replace("{2}", lastInputs.iannc)
+    : T("res_meta").replace("{0}", chipText()).replace("{1}", mn).replace("{2}", P.anno);
   const stepsBox = $("steps"); stepsBox.innerHTML = "";
   res.steps.forEach((st, i) => {
     const d = document.createElement("div"); d.className = "step";
@@ -1348,7 +1623,8 @@ function renderResults(){
     setTimeout(() => d.classList.add("vis"), 120 + i * ANIM_MS);
   });
   renderFinal(res, mn);
-  renderAnnual(res);
+  if (mode === "inail") $("annualCard").classList.add("hidden");
+  else { $("annualCard").classList.remove("hidden"); renderAnnual(res); }
   showPage("page-results");
 }
 function row(label, val){ return `<tr><td>${label}</td><td>${val}</td></tr>`; }
@@ -1369,6 +1645,13 @@ function renderFinal(res, mn){
       ${row(T("f_dld"), formatters(lang).m(res.dld))}${res.dld_65 > 0 ? row(T("f_dld65"), formatters(lang).m(res.dld_65)) : ""}
       ${row(T("f_dud"), formatters(lang).m(res.dud))}${row(T("f_dt"), formatters(lang).m(res.dt))}
       ${row(T("f_dudm"), formatters(lang).m(res.dud_m))}</table>`;
+  } else if (mode === "inail") {
+    c.innerHTML = `<h2>${T("rest_inail")} — ${res.iannc}</h2>
+      <div class="big">${formatters(lang).m(res.rata_netta)}</div>
+      <table>${row(T("f_in_alc"), formatters(lang).m(res.anticipo_lordo_c))}
+      ${row(T("f_in_saldo"), formatters(lang).m(res.saldo_s))}
+      ${row(T("f_in_premio"), formatters(lang).m(res.premio_s))}
+      ${row(T("f_in_rprec"), formatters(lang).m(res.rata_prec))}</table>`;
   } else {
     c.innerHTML = `<h2>${T("rest_pmn")} — ${mn} ${P.anno}</h2>
       <div class="big">${formatters(lang).m(res.pmn)}</div>
@@ -1397,11 +1680,20 @@ function renderAnnual(res){
 $("showAll").addEventListener("click", () => document.querySelectorAll("#steps .step").forEach(d => d.classList.add("vis")));
 
 /* ---------- Registro (39 colonne) e CSV ---------- */
-const REG_COLS = ["id","data_ora","lingua","anno","versione","modo","po","ho","hs","ms","ra","nm","tc","ac","cig","g","gg","od","dfa","don","apr","apc","base","cp","rc","irpef_lorda","dld","dld_65","dud","dt","ti","adr","adc","si","irpef_netta","in_dl","rna","pmn","incidenza_pct"];
+const REG_COLS = ["id","data_ora","lingua","anno","versione","modo","po","ho","hs","ms","ra","nm","tc","ac","cig","g","gg","od","dfa","don","apr","apc","base","cp","rc","irpef_lorda","dld","dld_65","dud","dt","ti","adr","adc","si","irpef_netta","in_dl","rna","pmn","incidenza_pct",
+  "anno_s","anno_c","retr1","retr2","retr3","retr4","ts1","ts2","ts3","ts4","tc1","tc2","tc3","tc4","rata_prec","premio_s","saldo_s","anticipo_c","rata_netta"];
 function buildRecord(){
   const i = lastInputs, r = lastRes, d = new Date();
   const rec = {};
   rec.id = d.getTime(); rec.data_ora = d.toISOString(); rec.lingua = lang; rec.anno = P.anno; rec.versione = APP.versione; rec.modo = mode;
+  if (mode === "inail") {
+    rec.anno_s = i.ianns; rec.anno_c = i.iannc; rec.retr1 = i.ir1; rec.retr2 = i.ir2; rec.retr3 = i.ir3; rec.retr4 = i.ir4;
+    rec.ts1 = i.its1; rec.ts2 = i.its2; rec.ts3 = i.its3; rec.ts4 = i.its4;
+    rec.tc1 = i.itc1; rec.tc2 = i.itc2; rec.tc3 = i.itc3; rec.tc4 = i.itc4;
+    rec.rata_prec = i.irprec; rec.premio_s = r.premio_s; rec.saldo_s = r.saldo_s;
+    rec.anticipo_c = r.anticipo_lordo_c; rec.rata_netta = r.rata_netta;
+    return rec;
+  }
   rec.po = i.po; rec.ho = i.ho; rec.hs = i.hs; rec.ms = i.ms; rec.ra = r.ra; rec.nm = i.nm; rec.tc = i.tc; rec.ac = i.ac;
   rec.cig = i.cigs ? 1 : 0; rec.g = P.giorni_anno; rec.gg = i.gg; rec.od = i.od; rec.dfa = i.dfa; rec.don = i.don;
   rec.apr = i.apr; rec.apc = i.apc; rec.base = r.base; rec.cp = r.cp; rec.rc = r.rc; rec.irpef_lorda = r.irpef_lorda;
@@ -1418,15 +1710,29 @@ function renderLog(){
   $("logCount").textContent = T("log_of").replace("{0}", arr.length);
   const tb = $("logTable");
   if (!arr.length) { tb.innerHTML = `<tr><td class="l">${T("log_empty")}</td></tr>`; return; }
-  const cols = ["data_ora","modo","ra","cp","rc","irpef_lorda","dld","dud","ti","irpef_netta","in_dl","rna","pmn"];
-  let h = "<tr><th>data_ora</th><th>modo</th><th>ra</th><th>cp</th><th>rc</th><th>irpef_lorda</th><th>dld</th><th>dud</th><th>ti</th><th>irpef_netta</th><th>in_dl</th><th>rna</th><th>pmn</th></tr>";
-  arr.slice(-20).reverse().forEach(r => {
-    h += "<tr>" + cols.map(c => `<td>${typeof r[c] === "number" ? new Intl.NumberFormat(LOCALES[lang], { maximumFractionDigits:2 }).format(r[c]) : r[c]}</td>`).join("") + "</tr>";
-  });
+  const paga = arr.filter(r => r.modo !== "inail"), inail = arr.filter(r => r.modo === "inail");
+  const cell = (r, c) => typeof r[c] === "number"
+    ? new Intl.NumberFormat(LOCALES[lang], { maximumFractionDigits:2 }).format(r[c])
+    : (r[c] === undefined || r[c] === null ? "" : r[c]);
+  const rowHtml = (r, cols) => "<tr>" + cols.map(c => `<td>${cell(r, c)}</td>`).join("") + "</tr>";
+  const headHtml = cols => "<tr>" + cols.map(c => `<th>${c}</th>`).join("") + "</tr>";
+  const colsP = ["data_ora","modo","ra","cp","rc","irpef_lorda","dld","dud","ti","irpef_netta","in_dl","rna","pmn"];
+  const colsI = ["data_ora","anno_s","anno_c","premio_s","saldo_s","anticipo_c","rata_netta"];
+  let h = "";
+  if (paga.length) {
+    if (inail.length) h += `<tr><th colspan="${colsP.length}" style="text-align:left">${T("log_hdr_pmn")}</th></tr>`;
+    h += headHtml(colsP);
+    paga.slice(-20).reverse().forEach(r => { h += rowHtml(r, colsP); });
+  }
+  if (inail.length) {
+    h += `<tr><th colspan="${colsI.length}" style="text-align:left">${T("log_hdr_inail")}</th></tr>`;
+    h += headHtml(colsI);
+    inail.slice(-20).reverse().forEach(r => { h += rowHtml(r, colsI); });
+  }
   tb.innerHTML = h;
 }
 function csvCell(v, dec){
-  let s = (typeof v === "number") ? String(Math.round(v * 100) / 100) : String(v);
+  let s = (typeof v === "number") ? String(Math.round(v * 100) / 100) : (v === undefined || v === null ? "" : String(v));
   if (dec === ",") s = s.replace(".", ",");
   if (s.indexOf(dec) >= 0 || s.indexOf((dec === "," ? "," : ";")) >= 0 || s.indexOf('"') >= 0) s = '"' + s.replace(/"/g, '""') + '"';
   return s;
@@ -1477,10 +1783,23 @@ function copyMsg(){
 const langBox = $("langSel");
 Object.keys(LANG_NAMES).forEach(l => { const o = document.createElement("option"); o.value = l; o.textContent = LANG_NAMES[l]; langBox.appendChild(o); });
 langBox.addEventListener("change", () => { applyLang(langBox.value); });
-$("goForm").addEventListener("click", () => { mode = $("modeSel").value; $("modeChip").textContent = chipText(); showPage("page-form"); });
+$("goForm").addEventListener("click", () => {
+  mode = $("modeSel").value;
+  const isI = mode === "inail";
+  $("wrapPaga").classList.toggle("hidden", isI);
+  $("wrapInail").classList.toggle("hidden", !isI);
+  $("t_form_lead").textContent = isI ? T("form_lead_inail") : T("form_lead");
+  $("goExample").textContent = isI ? T("btn_example_inail") : T("btn_example");
+  $("modeChip").textContent = chipText();
+  $("errForm").style.display = "none";
+  showPage("page-form");
+});
 $("modeSel").addEventListener("change", () => { mode = $("modeSel").value; });
 $("backHome").addEventListener("click", () => showPage("page-home"));
 $("backHome2").addEventListener("click", () => showPage("page-home"));
+$("backTop1").addEventListener("click", () => showPage("page-home"));
+$("backTop2").addEventListener("click", () => showPage("page-form"));
+$("backTop3").addEventListener("click", () => showPage("page-home"));
 $("goExample").addEventListener("click", fillExample);
 $("acStd").addEventListener("click", () => { $("ac").value = "9.19"; });
 $("acApp").addEventListener("click", () => { $("ac").value = "5.84"; });
@@ -1525,6 +1844,8 @@ const SOURCES = [
   if (saved && I18N[saved]) lang = saved;
   $("mese").value = new Date().getMonth();
   $("gg").value = new Date(2026, parseInt($("mese").value, 10) + 1, 0).getDate();
+  $("ianns").value = P.anno;
+  $("iannc").value = P.anno + 1;
   applyLang(lang);
   refreshCkBar();
 })();
