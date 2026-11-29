@@ -179,24 +179,31 @@ li{margin-bottom:5px}
     <div class="field" style="max-width:280px;margin-top:6px"><label for="siRate" id="l_sirate"></label><input type="number" id="siRate" min="0" max="100" step="0.1" placeholder="4.8"><span class="unit" id="u_sirate"></span></div>
     </div>
     <div id="wrapInail" class="hidden">
-      <h2 id="t_sec_inail"></h2>
+      <h2 id="t_sec_inail_s"></h2>
       <p class="hint" id="t_inail_hint"></p>
       <div class="grid">
         <div class="field"><label for="ianns" id="l_ianns"></label><input type="number" id="ianns" min="2000" max="2100" step="1" inputmode="numeric" value="2026"><span class="unit" id="u_ianns"></span></div>
-        <div class="field"><label for="iannc" id="l_iannc"></label><input type="number" id="iannc" min="2001" max="2100" step="1" inputmode="numeric" value="2027"><span class="unit" id="u_iannc"></span></div>
         <div class="field"><label for="ir1" id="l_ir1"></label><input type="number" id="ir1" min="0" step="0.01" inputmode="decimal" placeholder="46072"><span class="unit" id="u_ir1"></span></div>
-        <div class="field"><label for="its1" id="l_its1"></label><input type="number" id="its1" min="0" step="0.01" inputmode="decimal" placeholder="7.30"><span class="unit" id="u_it1"></span></div>
         <div class="field"><label for="ir2" id="l_ir2"></label><input type="number" id="ir2" min="0" step="0.01" inputmode="decimal" placeholder="0"><span class="unit" id="u_ir2"></span></div>
-        <div class="field"><label for="its2" id="l_its2"></label><input type="number" id="its2" min="0" step="0.01" inputmode="decimal" placeholder="7.30"><span class="unit" id="u_it2"></span></div>
         <div class="field"><label for="ir3" id="l_ir3"></label><input type="number" id="ir3" min="0" step="0.01" inputmode="decimal" placeholder="0"><span class="unit" id="u_ir3"></span></div>
-        <div class="field"><label for="its3" id="l_its3"></label><input type="number" id="its3" min="0" step="0.01" inputmode="decimal" placeholder="7.30"><span class="unit" id="u_it3"></span></div>
         <div class="field"><label for="ir4" id="l_ir4"></label><input type="number" id="ir4" min="0" step="0.01" inputmode="decimal" placeholder="0"><span class="unit" id="u_ir4"></span></div>
+      </div>
+      <h3 id="t_inail_tassi_s"></h3>
+      <div class="grid">
+        <div class="field"><label for="its1" id="l_its1"></label><input type="number" id="its1" min="0" step="0.01" inputmode="decimal" placeholder="7.30"><span class="unit" id="u_it1"></span></div>
+        <div class="field"><label for="its2" id="l_its2"></label><input type="number" id="its2" min="0" step="0.01" inputmode="decimal" placeholder="7.30"><span class="unit" id="u_it2"></span></div>
+        <div class="field"><label for="its3" id="l_its3"></label><input type="number" id="its3" min="0" step="0.01" inputmode="decimal" placeholder="7.30"><span class="unit" id="u_it3"></span></div>
         <div class="field"><label for="its4" id="l_its4"></label><input type="number" id="its4" min="0" step="0.01" inputmode="decimal" placeholder="7.30"><span class="unit" id="u_it4"></span></div>
+      </div>
+      <div class="field" style="max-width:280px;margin-top:6px"><label for="irprec" id="l_irprec"></label><input type="number" id="irprec" min="0" step="0.01" inputmode="decimal" placeholder="269.43"><span class="unit" id="u_irprec"></span></div>
+      <h2 id="t_sec_inail_c" style="margin-top:18px"></h2>
+      <p class="hint" id="t_inail_hint2"></p>
+      <div class="grid">
+        <div class="field"><label for="iannc" id="l_iannc"></label><input type="number" id="iannc" min="2001" max="2100" step="1" inputmode="numeric" value="2027"><span class="unit" id="u_iannc"></span></div>
         <div class="field"><label for="itc1" id="l_itc1"></label><input type="number" id="itc1" min="0" step="0.01" inputmode="decimal" placeholder="6.94"><span class="unit" id="u_it5"></span></div>
         <div class="field"><label for="itc2" id="l_itc2"></label><input type="number" id="itc2" min="0" step="0.01" inputmode="decimal" placeholder="6.94"><span class="unit" id="u_it6"></span></div>
         <div class="field"><label for="itc3" id="l_itc3"></label><input type="number" id="itc3" min="0" step="0.01" inputmode="decimal" placeholder="6.94"><span class="unit" id="u_it7"></span></div>
         <div class="field"><label for="itc4" id="l_itc4"></label><input type="number" id="itc4" min="0" step="0.01" inputmode="decimal" placeholder="6.94"><span class="unit" id="u_it8"></span></div>
-        <div class="field"><label for="irprec" id="l_irprec"></label><input type="number" id="irprec" min="0" step="0.01" inputmode="decimal" placeholder="269.43"><span class="unit" id="u_irprec"></span></div>
       </div>
     </div>
     <span class="err" id="errForm"></span>
@@ -266,7 +273,7 @@ li{margin-bottom:5px}
 
 <footer>
   <div id="ftCredit">created by Adeo Patapo AI powered by Z.ai GLM-5.4</div>
-  <div id="ftVersion">Calcolo Paga Netta · versione 2.2.0 · parametri 2026</div>
+  <div id="ftVersion">Calcolo Paga Netta · versione 2.2.1 · parametri 2026</div>
   <div style="margin-top:6px">
     <a href="#" id="ftLog"></a> · <a href="#" id="ftCk"></a> · <a href="#" id="ftCt"></a>
   </div>
@@ -301,11 +308,11 @@ li{margin-bottom:5px}
 <script>
 "use strict";
 /* ============================================================
-   Calcolo Paga Netta — v2.2.0 — parametri fiscali 2026
+   Calcolo Paga Netta — v2.2.1 — parametri fiscali 2026
    created by Adeo Patapo AI powered by Z.ai GLM-5.4
    File autonomo: nessun dato lascia il dispositivo.
    ============================================================ */
-const APP = { versione:"2.2.0", anno:2026, email:"adeohere@gmail.com" };
+const APP = { versione:"2.2.1", anno:2026, email:"adeohere@gmail.com" };
 const I18N = {};
 
 I18N.it = {
@@ -404,24 +411,24 @@ ck_saved:"Preferenze salvate.", ck_revoked:"Memoria locale cancellata: nessun da
 ft_log:"Registro", ft_ck:"Preferenze memoria", ft_ct:"Contatti",
 log_of:"{0} calcoli registrati", logged:"Calcolo registrato nel registro.",
 opt_inail:"Calcolare la rata INAIL netta anticipata anno corrente", chip_inail:"Obiettivo: rata INAIL netta anticipata anno corrente",
-sec_inail:"Dati INAIL — rata anticipata dell'anno corrente", form_lead_inail:"Inserisci le retribuzioni imponibili INAIL dei quattro trimestri dell'anno scorso, i tassi INAIL in per mille (pmm) di ciascun trimestre dell'anno scorso e dell'anno corrente, e la rata anticipata versata l'anno scorso. Ogni passaggio mostra la formula utilizzata e una breve spiegazione.",
-h_inail:"Le retribuzioni sono gli imponibili INAIL di ciascun trimestre dell'anno scorso (in euro); i tassi sono quelli comunicati dall'INAIL, espressi in per mille (pmm). L'anticipo dell'anno corrente usa le retribuzioni dell'anno scorso con i tassi dell'anno corrente.",
+sec_inail_s:"Dati dell'anno scorso", sec_inail_c:"Dati dell'anno corrente", form_lead_inail:"Inserisci prima i dati dell'anno scorso: l'anno, le quattro retribuzioni imponibili INAIL in euro, i tassi INAIL in per mille (pmm) di ciascuna retribuzione e la rata anticipata versata l'anno scorso. Poi passa ai dati dell'anno corrente: l'anno e i tassi INAIL delle quattro retribuzioni. Ogni passaggio mostra la formula utilizzata e una breve spiegazione.",
+h_inail:"Le retribuzioni sono gli imponibili INAIL dell'anno scorso, in euro. I tassi sono quelli comunicati dall'INAIL, espressi in per mille (pmm).", h_inail2:"L'anticipo dell'anno corrente si calcola applicando questi tassi alle stesse retribuzioni dell'anno scorso appena inserite.", sub_tassi_s:"Tassi INAIL delle retribuzioni dell'anno scorso", sub_tassi_c:"Tassi INAIL delle retribuzioni dell'anno corrente",
 l_ianns:"Anno scorso", u_ianns:"anno", l_iannc:"Anno corrente", u_iannc:"anno", u_ir:"€", u_it:"pmm",
-l_ir1:"Retribuzione 1° trimestre anno scorso", l_ir2:"Retribuzione 2° trimestre anno scorso", l_ir3:"Retribuzione 3° trimestre anno scorso", l_ir4:"Retribuzione 4° trimestre anno scorso",
-l_its1:"Tasso INAIL 1° trimestre anno scorso", l_its2:"Tasso INAIL 2° trimestre anno scorso", l_its3:"Tasso INAIL 3° trimestre anno scorso", l_its4:"Tasso INAIL 4° trimestre anno scorso",
-l_itc1:"Tasso INAIL 1° trimestre anno corrente", l_itc2:"Tasso INAIL 2° trimestre anno corrente", l_itc3:"Tasso INAIL 3° trimestre anno corrente", l_itc4:"Tasso INAIL 4° trimestre anno corrente",
+l_ir1:"Retribuzione 1 anno scorso", l_ir2:"Retribuzione 2 anno scorso", l_ir3:"Retribuzione 3 anno scorso", l_ir4:"Retribuzione 4 anno scorso",
+l_its1:"Tasso INAIL Retribuzione 1 anno scorso", l_its2:"Tasso INAIL Retribuzione 2 anno scorso", l_its3:"Tasso INAIL Retribuzione 3 anno scorso", l_its4:"Tasso INAIL Retribuzione 4 anno scorso",
+l_itc1:"Tasso INAIL Retribuzione 1 anno corrente", l_itc2:"Tasso INAIL Retribuzione 2 anno corrente", l_itc3:"Tasso INAIL Retribuzione 3 anno corrente", l_itc4:"Tasso INAIL Retribuzione 4 anno corrente",
 l_irprec:"Rata anticipata anno scorso",
 btn_example_inail:"Carica esempio (file Excel «rata INAIL»)",
 err_inail_anni:"Inserisci l'anno scorso e l'anno corrente; l'anno corrente deve essere successivo all'anno scorso (es. 2026 → 2027).",
 err_inail_retr:"Inserisci almeno una retribuzione dell'anno scorso: senza retribuzione non c'è premio INAIL.",
-si1t:"Rata lorda per trimestre dell'anno scorso", si1e:"Il premio INAIL si calcola applicando il tasso del trimestre, espresso in per mille (pmm), alla retribuzione imponibile del trimestre: rata lorda = retribuzione × tasso / 1000. Si usano le retribuzioni e i tassi dell'anno scorso, trimestre per trimestre.",
-si2t:"Addizionale dell'1% per trimestre", si2e:"Sul premio di ciascun trimestre INAIL applica l'addizionale dell'1%: addizionale = rata lorda × 1%.",
-si3t:"Premio INAIL dell'anno scorso", si3e:"Il premio INAIL dell'anno scorso è la somma delle quattro rate lorde trimestrali e delle quattro addizionali dell'1%.",
+si1t:"Rata lorda di ciascuna retribuzione dell'anno scorso", si1e:"Il premio INAIL si calcola applicando il tasso INAIL, espresso in per mille (pmm), a ciascuna retribuzione imponibile dell'anno scorso: rata lorda = retribuzione × tasso / 1000. Si usano le retribuzioni e i tassi dell'anno scorso, retribuzione per retribuzione.",
+si2t:"Addizionale dell'1% per retribuzione", si2e:"Sul premio di ciascuna retribuzione INAIL applica l'addizionale dell'1%: addizionale = rata lorda × 1%.",
+si3t:"Premio INAIL dell'anno scorso", si3e:"Il premio INAIL dell'anno scorso è la somma delle quattro rate lorde e delle quattro addizionali dell'1%.",
 si4t:"Saldo INAIL dell'anno scorso", si4e:"Il saldo dell'anno scorso conguaglia il premio dovuto con la rata anticipata già versata a febbraio dell'anno scorso: saldo = premio dell'anno scorso − rata anticipata anno scorso.",
-si5t:"Rata anticipo lordo dell'anno corrente, per trimestre", si5e:"L'anticipo dell'anno corrente si calcola applicando i tassi INAIL dell'anno corrente alle stesse retribuzioni dell'anno scorso: rata anticipo = retribuzione (anno scorso) × tasso (anno corrente) / 1000, trimestre per trimestre.",
+si5t:"Rata anticipo dell'anno corrente, per retribuzione", si5e:"L'anticipo dell'anno corrente si calcola applicando i tassi INAIL dell'anno corrente alle stesse retribuzioni dell'anno scorso: rata anticipo = retribuzione (anno scorso) × tasso (anno corrente) / 1000, retribuzione per retribuzione.",
 si6t:"Maggiorazione dell'1% dell'anno corrente", si6e:"Anche sull'anticipo dell'anno corrente INAIL applica la maggiorazione dell'1%: maggiorazione = rata anticipo × 1%.",
-si7t:"Rata anticipo lorda dell'anno corrente", si7e:"La rata anticipo lorda dell'anno corrente è la somma dei quattro anticipi trimestrali e delle quattro maggiorazioni dell'1%.",
-si8t:"Rata INAIL netta anticipata a febbraio dell'anno corrente", si8e:"La rata INAIL netta da versare a febbraio dell'anno corrente è la somma del saldo dell'anno scorso (conguaglio dei trimestri) e della rata anticipo lorda dell'anno corrente: è l'importo finale del calcolo.",
+si7t:"Rata anticipo lorda dell'anno corrente", si7e:"La rata anticipo lorda dell'anno corrente è la somma dei quattro anticipi e delle quattro maggiorazioni dell'1%.",
+si8t:"Rata INAIL netta anticipata a febbraio dell'anno corrente", si8e:"La rata INAIL netta da versare a febbraio dell'anno corrente è la somma del saldo dell'anno scorso (conguaglio) e della rata anticipo lorda dell'anno corrente: è l'importo finale del calcolo.",
 rest_inail:"La tua rata INAIL netta anticipata", res_meta_inail:"{0} · Anno scorso {1} → anno corrente {2} · Ogni passaggio mostra la formula e i tuoi numeri.",
 f_in_alc:"Rata anticipo lordo anno corrente (con maggiorazione 1%)", f_in_saldo:"Saldo INAIL anno scorso", f_in_premio:"Premio INAIL anno scorso", f_in_rprec:"Rata anticipata anno scorso",
 log_hdr_pmn:"Calcoli busta paga / IRPEF", log_hdr_inail:"Calcoli rata INAIL netta anticipata"
@@ -522,24 +529,24 @@ ck_saved:"Preferences saved.", ck_revoked:"Local storage cleared: nothing is lef
 ft_log:"Log", ft_ck:"Storage preferences", ft_ct:"Contact",
 log_of:"{0} calculations logged", logged:"Calculation added to the log.",
 opt_inail:"Calculate the current year's net advance INAIL instalment", chip_inail:"Goal: net advance INAIL instalment for the current year",
-sec_inail:"INAIL data — advance instalment", form_lead_inail:"Enter the INAIL taxable earnings of the four quarters of last year, the INAIL rates in per mille (pmm) for each quarter of last year and of the current year, and the advance instalment paid last year. Every step shows the formula used and a short explanation.",
-h_inail:"Earnings are the INAIL taxable amounts of each quarter of last year (in euro); rates are the ones communicated by INAIL, expressed in per mille (pmm). The current year's advance uses last year's earnings with the current year's rates.",
+sec_inail_s:"Last year's data", sec_inail_c:"Current year's data", form_lead_inail:"Enter last year's data first: the year, the four INAIL taxable earnings in euro, the INAIL rates in per mille (pmm) for each earning and the advance instalment paid last year. Then move on to the current year's data: the year and the INAIL rates of the four earnings. Every step shows the formula used and a short explanation.",
+h_inail:"The earnings are the INAIL taxable amounts of last year, in euro. The rates are the ones communicated by INAIL, expressed in per mille (pmm).", h_inail2:"The current year's advance is calculated by applying these rates to the same earnings of last year entered above.", sub_tassi_s:"INAIL rates of last year's earnings", sub_tassi_c:"INAIL rates of the current year's earnings",
 l_ianns:"Last year", u_ianns:"year", l_iannc:"Current year", u_iannc:"year", u_ir:"€", u_it:"pmm",
-l_ir1:"Earnings 1st quarter last year", l_ir2:"Earnings 2nd quarter last year", l_ir3:"Earnings 3rd quarter last year", l_ir4:"Earnings 4th quarter last year",
-l_its1:"INAIL rate 1st quarter last year", l_its2:"INAIL rate 2nd quarter last year", l_its3:"INAIL rate 3rd quarter last year", l_its4:"INAIL rate 4th quarter last year",
-l_itc1:"INAIL rate 1st quarter current year", l_itc2:"INAIL rate 2nd quarter current year", l_itc3:"INAIL rate 3rd quarter current year", l_itc4:"INAIL rate 4th quarter current year",
+l_ir1:"Earnings 1 last year", l_ir2:"Earnings 2 last year", l_ir3:"Earnings 3 last year", l_ir4:"Earnings 4 last year",
+l_its1:"INAIL rate Earnings 1 last year", l_its2:"INAIL rate Earnings 2 last year", l_its3:"INAIL rate Earnings 3 last year", l_its4:"INAIL rate Earnings 4 last year",
+l_itc1:"INAIL rate Earnings 1 current year", l_itc2:"INAIL rate Earnings 2 current year", l_itc3:"INAIL rate Earnings 3 current year", l_itc4:"INAIL rate Earnings 4 current year",
 l_irprec:"Advance instalment last year",
 btn_example_inail:"Load example (Excel file «INAIL instalment»)",
 err_inail_anni:"Enter last year and the current year; the current year must come after last year (e.g. 2026 → 2027).",
 err_inail_retr:"Enter at least one quarter's earnings of last year: without earnings there is no INAIL premium.",
-si1t:"Gross instalment per quarter of last year", si1e:"The INAIL premium is calculated by applying the quarter's rate, expressed in per mille (pmm), to the taxable earnings of the quarter: gross instalment = earnings × rate / 1000. Last year's earnings and rates are used, quarter by quarter.",
-si2t:"1% surcharge per quarter", si2e:"INAIL applies a 1% surcharge on the premium of each quarter: surcharge = gross instalment × 1%.",
-si3t:"INAIL premium of last year", si3e:"Last year's INAIL premium is the sum of the four quarterly gross instalments and of the four 1% surcharges.",
+si1t:"Gross instalment of each earning of last year", si1e:"The INAIL premium is calculated by applying the INAIL rate, expressed in per mille (pmm), to each taxable earning of last year: gross instalment = earnings × rate / 1000. Last year's earnings and rates are used, earning by earning.",
+si2t:"1% surcharge per earning", si2e:"INAIL applies a 1% surcharge on the premium of each earning: surcharge = gross instalment × 1%.",
+si3t:"INAIL premium of last year", si3e:"Last year's INAIL premium is the sum of the four gross instalments and of the four 1% surcharges.",
 si4t:"INAIL balance of last year", si4e:"Last year's balance settles the premium due against the advance instalment already paid in February of last year: balance = last year's premium − advance instalment.",
-si5t:"Gross advance instalment of the current year, per quarter", si5e:"The current year's advance is calculated by applying the current year's INAIL rates to the same earnings of last year: advance = earnings (last year) × rate (current year) / 1000, quarter by quarter.",
+si5t:"Advance instalment of the current year, per earning", si5e:"The current year's advance is calculated by applying the current year's INAIL rates to the same earnings of last year: advance = earnings (last year) × rate (current year) / 1000, earning by earning.",
 si6t:"1% surcharge of the current year", si6e:"INAIL applies a 1% surcharge on the current year's advance too: surcharge = advance instalment × 1%.",
-si7t:"Gross advance instalment of the current year", si7e:"The current year's gross advance instalment is the sum of the four quarterly advances and of the four 1% surcharges.",
-si8t:"Net advance INAIL instalment due in February of the current year", si8e:"The net INAIL instalment to be paid in February of the current year is the sum of last year's balance (settlement of the quarters) and of the current year's gross advance instalment: it is the final amount of the calculation.",
+si7t:"Gross advance instalment of the current year", si7e:"The current year's gross advance instalment is the sum of the four advances and of the four 1% surcharges.",
+si8t:"Net advance INAIL instalment due in February of the current year", si8e:"The net INAIL instalment to be paid in February of the current year is the sum of last year's balance (settlement of last year) and of the current year's gross advance instalment: it is the final amount of the calculation.",
 rest_inail:"Your net advance INAIL instalment", res_meta_inail:"{0} · Last year {1} → current year {2} · Every step shows the formula and your own numbers.",
 f_in_alc:"Gross advance instalment current year (incl. 1% surcharge)", f_in_saldo:"INAIL balance last year", f_in_premio:"INAIL premium last year", f_in_rprec:"Advance instalment last year",
 log_hdr_pmn:"Payslip / IRPEF calculations", log_hdr_inail:"Net advance INAIL instalment calculations"
@@ -640,24 +647,24 @@ ck_saved:"Préférences enregistrées.", ck_revoked:"Mémoire locale effacée : 
 ft_log:"Registre", ft_ck:"Préférences mémoire", ft_ct:"Contact",
 log_of:"{0} calculs enregistrés", logged:"Calcul ajouté au registre.",
 opt_inail:"Calculer l'acompte INAIL net anticipé de l'année en cours", chip_inail:"Objectif : acompte INAIL net anticipé de l'année en cours",
-sec_inail:"Données INAIL — acompte anticipé", form_lead_inail:"Saisissez les rémunérations imposables INAIL des quatre trimestres de l'année dernière, les taux INAIL en millièmes (pmm) de chaque trimestre de l'année dernière et de l'année en cours, et l'acompte versé l'année dernière. Chaque étape montre la formule utilisée et une brève explication.",
-h_inail:"Les rémunérations sont les montants imposables INAIL de chaque trimestre de l'année dernière (en euros) ; les taux sont ceux communiqués par l'INAIL, exprimés en millièmes (pmm). L'acompte de l'année en cours utilise les rémunérations de l'année dernière avec les taux de l'année en cours.",
+sec_inail_s:"Données de l'année dernière", sec_inail_c:"Données de l'année en cours", form_lead_inail:"Saisissez d'abord les données de l'année dernière : l'année, les quatre rémunérations imposables INAIL en euros, les taux INAIL en millièmes (pmm) de chaque rémunération et l'acompte versé l'année dernière. Passez ensuite aux données de l'année en cours : l'année et les taux INAIL des quatre rémunérations. Chaque étape montre la formule utilisée et une brève explication.",
+h_inail:"Les rémunérations sont les montants imposables INAIL de l'année dernière, en euros. Les taux sont ceux communiqués par l'INAIL, exprimés en millièmes (pmm).", h_inail2:"L'acompte de l'année en cours se calcule en appliquant ces taux aux mêmes rémunérations de l'année dernière saisies ci-dessus.", sub_tassi_s:"Taux INAIL des rémunérations de l'année dernière", sub_tassi_c:"Taux INAIL des rémunérations de l'année en cours",
 l_ianns:"Année dernière", u_ianns:"année", l_iannc:"Année en cours", u_iannc:"année", u_ir:"€", u_it:"pmm",
-l_ir1:"Rémunération 1er trimestre année dernière", l_ir2:"Rémunération 2e trimestre année dernière", l_ir3:"Rémunération 3e trimestre année dernière", l_ir4:"Rémunération 4e trimestre année dernière",
-l_its1:"Taux INAIL 1er trimestre année dernière", l_its2:"Taux INAIL 2e trimestre année dernière", l_its3:"Taux INAIL 3e trimestre année dernière", l_its4:"Taux INAIL 4e trimestre année dernière",
-l_itc1:"Taux INAIL 1er trimestre année en cours", l_itc2:"Taux INAIL 2e trimestre année en cours", l_itc3:"Taux INAIL 3e trimestre année en cours", l_itc4:"Taux INAIL 4e trimestre année en cours",
+l_ir1:"Rémunération 1 année dernière", l_ir2:"Rémunération 2 année dernière", l_ir3:"Rémunération 3 année dernière", l_ir4:"Rémunération 4 année dernière",
+l_its1:"Taux INAIL Rémunération 1 année dernière", l_its2:"Taux INAIL Rémunération 2 année dernière", l_its3:"Taux INAIL Rémunération 3 année dernière", l_its4:"Taux INAIL Rémunération 4 année dernière",
+l_itc1:"Taux INAIL Rémunération 1 année en cours", l_itc2:"Taux INAIL Rémunération 2 année en cours", l_itc3:"Taux INAIL Rémunération 3 année en cours", l_itc4:"Taux INAIL Rémunération 4 année en cours",
 l_irprec:"Acompte versé l'année dernière",
 btn_example_inail:"Charger l'exemple (fichier Excel «acompte INAIL»)",
 err_inail_anni:"Saisissez l'année dernière et l'année en cours ; l'année en cours doit suivre l'année dernière (ex. 2026 → 2027).",
 err_inail_retr:"Saisissez au moins une rémunération de l'année dernière : sans rémunération, il n'y a pas de prime INAIL.",
-si1t:"Tranche brute par trimestre de l'année dernière", si1e:"La prime INAIL se calcule en appliquant le taux du trimestre, exprimé en millièmes (pmm), à la rémunération imposable du trimestre : tranche brute = rémunération × taux / 1000. On utilise les rémunérations et les taux de l'année dernière, trimestre par trimestre.",
-si2t:"Majoration de 1% par trimestre", si2e:"L'INAIL applique une majoration de 1% sur la prime de chaque trimestre : majoration = tranche brute × 1%.",
-si3t:"Prime INAIL de l'année dernière", si3e:"La prime INAIL de l'année dernière est la somme des quatre tranches brutes trimestrielles et des quatre majorations de 1%.",
+si1t:"Tranche brute de chaque rémunération de l'année dernière", si1e:"La prime INAIL se calcule en appliquant le taux INAIL, exprimé en millièmes (pmm), à chaque rémunération imposable de l'année dernière : tranche brute = rémunération × taux / 1000. On utilise les rémunérations et les taux de l'année dernière, rémunération par rémunération.",
+si2t:"Majoration de 1% par rémunération", si2e:"L'INAIL applique une majoration de 1% sur la prime de chaque rémunération : majoration = tranche brute × 1%.",
+si3t:"Prime INAIL de l'année dernière", si3e:"La prime INAIL de l'année dernière est la somme des quatre tranches brutes et des quatre majorations de 1%.",
 si4t:"Solde INAIL de l'année dernière", si4e:"Le solde de l'année dernière régularise la prime due par rapport à l'acompte déjà versé en février de l'année dernière : solde = prime de l'année dernière − acompte versé l'année dernière.",
-si5t:"Acompte brut de l'année en cours, par trimestre", si5e:"L'acompte de l'année en cours se calcule en appliquant les taux INAIL de l'année en cours aux mêmes rémunérations de l'année dernière : acompte = rémunération (année dernière) × taux (année en cours) / 1000, trimestre par trimestre.",
+si5t:"Acompte de l'année en cours, par rémunération", si5e:"L'acompte de l'année en cours se calcule en appliquant les taux INAIL de l'année en cours aux mêmes rémunérations de l'année dernière : acompte = rémunération (année dernière) × taux (année en cours) / 1000, rémunération par rémunération.",
 si6t:"Majoration de 1% de l'année en cours", si6e:"L'INAIL applique également une majoration de 1% sur l'acompte de l'année en cours : majoration = acompte × 1%.",
-si7t:"Acompte brut de l'année en cours", si7e:"L'acompte brut de l'année en cours est la somme des quatre acomptes trimestriels et des quatre majorations de 1%.",
-si8t:"Acompte INAIL net à payer en février de l'année en cours", si8e:"L'acompte INAIL net à verser en février de l'année en cours est la somme du solde de l'année dernière (régularisation des trimestres) et de l'acompte brut de l'année en cours : c'est le montant final du calcul.",
+si7t:"Acompte brut de l'année en cours", si7e:"L'acompte brut de l'année en cours est la somme des quatre acomptes et des quatre majorations de 1%.",
+si8t:"Acompte INAIL net à payer en février de l'année en cours", si8e:"L'acompte INAIL net à verser en février de l'année en cours est la somme du solde de l'année dernière (régularisation) et de l'acompte brut de l'année en cours : c'est le montant final du calcul.",
 rest_inail:"Votre acompte INAIL net anticipé", res_meta_inail:"{0} · Année dernière {1} → année en cours {2} · Chaque étape montre la formule et vos chiffres.",
 f_in_alc:"Acompte brut année en cours (majoration 1% incluse)", f_in_saldo:"Solde INAIL année dernière", f_in_premio:"Prime INAIL année dernière", f_in_rprec:"Acompte versé l'année dernière",
 log_hdr_pmn:"Calculs de bulletin de paie / IRPEF", log_hdr_inail:"Calculs de l'acompte INAIL net anticipé"
@@ -758,24 +765,24 @@ ck_saved:"Einstellungen gespeichert.", ck_revoked:"Lokaler Speicher gelöscht: n
 ft_log:"Protokoll", ft_ck:"Speicher-Einstellungen", ft_ct:"Kontakt",
 log_of:"{0} Berechnungen protokolliert", logged:"Berechnung zum Protokoll hinzugefügt.",
 opt_inail:"Die vorausbezahlte INAIL-Nettorate des laufenden Jahres berechnen", chip_inail:"Ziel: vorausbezahlte INAIL-Nettorate des laufenden Jahres",
-sec_inail:"INAIL-Daten — vorausbezahlte Rate", form_lead_inail:"Geben Sie die INAIL-pflichtigen Vergütungen der vier Quartale des letzten Jahres, die INAIL-Sätze in Promille (pmm) für jedes Quartal des letzten und des laufenden Jahres sowie die im letzten Jahr gezahlte Vorausrate ein. Jeder Schritt zeigt die verwendete Formel und eine kurze Erklärung.",
-h_inail:"Die Vergütungen sind die INAIL-pflichtigen Beträge jedes Quartals des letzten Jahres (in Euro); die Sätze sind die von der INAIL mitgeteilten Sätze in Promille (pmm). Die Vorausrate des laufenden Jahres verwendet die Vergütungen des letzten Jahres mit den Sätzen des laufenden Jahres.",
+sec_inail_s:"Daten des letzten Jahres", sec_inail_c:"Daten des laufenden Jahres", form_lead_inail:"Geben Sie zuerst die Daten des letzten Jahres ein: das Jahr, die vier INAIL-pflichtigen Vergütungen in Euro, die INAIL-Sätze in Promille (pmm) für jede Vergütung und die im letzten Jahr gezahlte Vorausrate. Danach die Daten des laufenden Jahres: das Jahr und die INAIL-Sätze der vier Vergütungen. Jeder Schritt zeigt die verwendete Formel und eine kurze Erklärung.",
+h_inail:"Die Vergütungen sind die INAIL-pflichtigen Beträge des letzten Jahres, in Euro. Die Sätze sind die von der INAIL mitgeteilten Sätze in Promille (pmm).", h_inail2:"Die Vorausrate des laufenden Jahres wird berechnet, indem diese Sätze auf dieselben eben eingegebenen Vergütungen des letzten Jahres angewendet werden.", sub_tassi_s:"INAIL-Sätze der Vergütungen des letzten Jahres", sub_tassi_c:"INAIL-Sätze der Vergütungen des laufenden Jahres",
 l_ianns:"Letztes Jahr", u_ianns:"Jahr", l_iannc:"Laufendes Jahr", u_iannc:"Jahr", u_ir:"€", u_it:"pmm",
-l_ir1:"Vergütung 1. Quartal letztes Jahr", l_ir2:"Vergütung 2. Quartal letztes Jahr", l_ir3:"Vergütung 3. Quartal letztes Jahr", l_ir4:"Vergütung 4. Quartal letztes Jahr",
-l_its1:"INAIL-Satz 1. Quartal letztes Jahr", l_its2:"INAIL-Satz 2. Quartal letztes Jahr", l_its3:"INAIL-Satz 3. Quartal letztes Jahr", l_its4:"INAIL-Satz 4. Quartal letztes Jahr",
-l_itc1:"INAIL-Satz 1. Quartal laufendes Jahr", l_itc2:"INAIL-Satz 2. Quartal laufendes Jahr", l_itc3:"INAIL-Satz 3. Quartal laufendes Jahr", l_itc4:"INAIL-Satz 4. Quartal laufendes Jahr",
+l_ir1:"Vergütung 1 letztes Jahr", l_ir2:"Vergütung 2 letztes Jahr", l_ir3:"Vergütung 3 letztes Jahr", l_ir4:"Vergütung 4 letztes Jahr",
+l_its1:"INAIL-Satz Vergütung 1 letztes Jahr", l_its2:"INAIL-Satz Vergütung 2 letztes Jahr", l_its3:"INAIL-Satz Vergütung 3 letztes Jahr", l_its4:"INAIL-Satz Vergütung 4 letztes Jahr",
+l_itc1:"INAIL-Satz Vergütung 1 laufendes Jahr", l_itc2:"INAIL-Satz Vergütung 2 laufendes Jahr", l_itc3:"INAIL-Satz Vergütung 3 laufendes Jahr", l_itc4:"INAIL-Satz Vergütung 4 laufendes Jahr",
 l_irprec:"Vorausrate letztes Jahr",
 btn_example_inail:"Beispiel laden (Excel-Datei «INAIL-Rate»)",
 err_inail_anni:"Geben Sie das letzte und das laufende Jahr ein; das laufende Jahr muss nach dem letzten Jahr liegen (z. B. 2026 → 2027).",
 err_inail_retr:"Geben Sie mindestens eine Vergütung des letzten Jahres ein: ohne Vergütung gibt es keinen INAIL-Beitrag.",
-si1t:"Bruttorate je Quartal des letzten Jahres", si1e:"Der INAIL-Beitrag wird berechnet, indem der Satz des Quartals, ausgedrückt in Promille (pmm), auf die pflichtige Vergütung des Quartals angewendet wird: Bruttorate = Vergütung × Satz / 1000. Es werden die Vergütungen und Sätze des letzten Jahres verwendet, Quartal für Quartal.",
-si2t:"Zuschlag von 1% je Quartal", si2e:"Die INAIL wendet auf den Beitrag jedes Quartals einen Zuschlag von 1% an: Zuschlag = Bruttorate × 1%.",
-si3t:"INAIL-Beitrag des letzten Jahres", si3e:"Der INAIL-Beitrag des letzten Jahres ist die Summe der vier vierteljährlichen Bruttoraten und der vier Zuschläge von 1%.",
+si1t:"Bruttorate jeder Vergütung des letzten Jahres", si1e:"Der INAIL-Beitrag wird berechnet, indem der INAIL-Satz, ausgedrückt in Promille (pmm), auf jede pflichtige Vergütung des letzten Jahres angewendet wird: Bruttorate = Vergütung × Satz / 1000. Es werden die Vergütungen und Sätze des letzten Jahres verwendet, Vergütung für Vergütung.",
+si2t:"Zuschlag von 1% je Vergütung", si2e:"Die INAIL wendet auf den Beitrag jeder Vergütung einen Zuschlag von 1% an: Zuschlag = Bruttorate × 1%.",
+si3t:"INAIL-Beitrag des letzten Jahres", si3e:"Der INAIL-Beitrag des letzten Jahres ist die Summe der vier Bruttoraten und der vier Zuschläge von 1%.",
 si4t:"INAIL-Saldo des letzten Jahres", si4e:"Der Saldo des letzten Jahres gleicht den geschuldeten Beitrag mit der bereits im Februar des letzten Jahres gezahlten Vorausrate aus: Saldo = Beitrag des letzten Jahres − Vorausrate des letzten Jahres.",
-si5t:"Brutto-Vorausrate des laufenden Jahres, je Quartal", si5e:"Die Vorausrate des laufenden Jahres wird berechnet, indem die INAIL-Sätze des laufenden Jahres auf dieselben Vergütungen des letzten Jahres angewendet werden: Vorausrate = Vergütung (letztes Jahr) × Satz (laufendes Jahr) / 1000, Quartal für Quartal.",
+si5t:"Vorausrate des laufenden Jahres, je Vergütung", si5e:"Die Vorausrate des laufenden Jahres wird berechnet, indem die INAIL-Sätze des laufenden Jahres auf dieselben Vergütungen des letzten Jahres angewendet werden: Vorausrate = Vergütung (letztes Jahr) × Satz (laufendes Jahr) / 1000, Vergütung für Vergütung.",
 si6t:"Zuschlag von 1% des laufenden Jahres", si6e:"Auch auf die Vorausrate des laufenden Jahres wendet die INAIL einen Zuschlag von 1% an: Zuschlag = Vorausrate × 1%.",
-si7t:"Brutto-Vorausrate des laufenden Jahres", si7e:"Die Brutto-Vorausrate des laufenden Jahres ist die Summe der vier vierteljährlichen Vauraten und der vier Zuschläge von 1%.",
-si8t:"INAIL-Nettorate, fällig im Februar des laufenden Jahres", si8e:"Die im Februar des laufenden Jahres zu zahlende INAIL-Nettorate ist die Summe aus dem Saldo des letzten Jahres (Ausgleich der Quartale) und der Brutto-Vorausrate des laufenden Jahres: das ist der Endbetrag der Berechnung.",
+si7t:"Brutto-Vorausrate des laufenden Jahres", si7e:"Die Brutto-Vorausrate des laufenden Jahres ist die Summe der vier Vauraten und der vier Zuschläge von 1%.",
+si8t:"INAIL-Nettorate, fällig im Februar des laufenden Jahres", si8e:"Die im Februar des laufenden Jahres zu zahlende INAIL-Nettorate ist die Summe aus dem Saldo des letzten Jahres (Ausgleich) und der Brutto-Vorausrate des laufenden Jahres: das ist der Endbetrag der Berechnung.",
 rest_inail:"Ihre vorausbezahlte INAIL-Nettorate", res_meta_inail:"{0} · Letztes Jahr {1} → laufendes Jahr {2} · Jeder Schritt zeigt die Formel und Ihre Zahlen.",
 f_in_alc:"Brutto-Vorausrate laufendes Jahr (inkl. 1% Zuschlag)", f_in_saldo:"INAIL-Saldo letztes Jahr", f_in_premio:"INAIL-Beitrag letztes Jahr", f_in_rprec:"Vorausrate letztes Jahr",
 log_hdr_pmn:"Gehaltsabrechnungs-/IRPEF-Berechnungen", log_hdr_inail:"Berechnungen der INAIL-Nettorate"
@@ -876,24 +883,24 @@ ck_saved:"Voorkeuren opgeslagen.", ck_revoked:"Lokale opslag gewist: er blijft n
 ft_log:"Logboek", ft_ck:"Opslagvoorkeuren", ft_ct:"Contact",
 log_of:"{0} berekeningen geregistreerd", logged:"Berekening toegevoegd aan het logboek.",
 opt_inail:"De vooruitbetaalde nette INAIL-termijn van het lopende jaar berekenen", chip_inail:"Doel: vooruitbetaalde nette INAIL-termijn van het lopende jaar",
-sec_inail:"INAIL-gegevens — vooruitbetaalde termijn", form_lead_inail:"Voer de INAIL-plichtige bezoldigingen van de vier kwartalen van vorig jaar in, de INAIL-tarieven in promille (pmm) van elk kwartaal van vorig jaar en van het lopende jaar, en de vorig jaar betaalde termijn. Elke stap toont de gebruikte formule en een korte uitleg.",
-h_inail:"De bezoldigingen zijn de INAIL-plichtige bedragen van elk kwartaal van vorig jaar (in euro); de tarieven zijn de door INAIL bekendgemaakte tarieven in promille (pmm). Het voorschot van het lopende jaar gebruikt de bezoldigingen van vorig jaar met de tarieven van het lopende jaar.",
+sec_inail_s:"Gegevens van vorig jaar", sec_inail_c:"Gegevens van het lopende jaar", form_lead_inail:"Voer eerst de gegevens van vorig jaar in: het jaar, de vier INAIL-plichtige bezoldigingen in euro, de INAIL-tarieven in promille (pmm) van elke bezoldiging en de vorig jaar betaalde termijn. Ga daarna verder met de gegevens van het lopende jaar: het jaar en de INAIL-tarieven van de vier bezoldigingen. Elke stap toont de gebruikte formule en een korte uitleg.",
+h_inail:"De bezoldigingen zijn de INAIL-plichtige bedragen van vorig jaar, in euro. De tarieven zijn de door INAIL bekendgemaakte tarieven in promille (pmm).", h_inail2:"Het voorschot van het lopende jaar wordt berekend door deze tarieven toe te passen op dezelfde zojuist ingevoerde bezoldigingen van vorig jaar.", sub_tassi_s:"INAIL-tarieven van de bezoldigingen van vorig jaar", sub_tassi_c:"INAIL-tarieven van de bezoldigingen van het lopende jaar",
 l_ianns:"Vorig jaar", u_ianns:"jaar", l_iannc:"Lopend jaar", u_iannc:"jaar", u_ir:"€", u_it:"pmm",
-l_ir1:"Bezoldiging 1e kwartaal vorig jaar", l_ir2:"Bezoldiging 2e kwartaal vorig jaar", l_ir3:"Bezoldiging 3e kwartaal vorig jaar", l_ir4:"Bezoldiging 4e kwartaal vorig jaar",
-l_its1:"INAIL-tarief 1e kwartaal vorig jaar", l_its2:"INAIL-tarief 2e kwartaal vorig jaar", l_its3:"INAIL-tarief 3e kwartaal vorig jaar", l_its4:"INAIL-tarief 4e kwartaal vorig jaar",
-l_itc1:"INAIL-tarief 1e kwartaal lopend jaar", l_itc2:"INAIL-tarief 2e kwartaal lopend jaar", l_itc3:"INAIL-tarief 3e kwartaal lopend jaar", l_itc4:"INAIL-tarief 4e kwartaal lopend jaar",
+l_ir1:"Bezoldiging 1 vorig jaar", l_ir2:"Bezoldiging 2 vorig jaar", l_ir3:"Bezoldiging 3 vorig jaar", l_ir4:"Bezoldiging 4 vorig jaar",
+l_its1:"INAIL-tarief Bezoldiging 1 vorig jaar", l_its2:"INAIL-tarief Bezoldiging 2 vorig jaar", l_its3:"INAIL-tarief Bezoldiging 3 vorig jaar", l_its4:"INAIL-tarief Bezoldiging 4 vorig jaar",
+l_itc1:"INAIL-tarief Bezoldiging 1 lopend jaar", l_itc2:"INAIL-tarief Bezoldiging 2 lopend jaar", l_itc3:"INAIL-tarief Bezoldiging 3 lopend jaar", l_itc4:"INAIL-tarief Bezoldiging 4 lopend jaar",
 l_irprec:"Vorig jaar betaalde termijn",
 btn_example_inail:"Voorbeeld laden (Excel-bestand «INAIL-termijn»)",
 err_inail_anni:"Voer vorig jaar en het lopende jaar in; het lopende jaar moet na vorig jaar komen (bijv. 2026 → 2027).",
 err_inail_retr:"Voer minstens één bezoldiging van vorig jaar in: zonder bezoldiging is er geen INAIL-premie.",
-si1t:"Brutotermijn per kwartaal van vorig jaar", si1e:"De INAIL-premie wordt berekend door het tarief van het kwartaal, uitgedrukt in promille (pmm), toe te passen op de plichtige bezoldiging van het kwartaal: brutotermijn = bezoldiging × tarief / 1000. Er worden de bezoldigingen en tarieven van vorig jaar gebruikt, kwartaal per kwartaal.",
-si2t:"Toeslag van 1% per kwartaal", si2e:"INAIL past een toeslag van 1% toe op de premie van elk kwartaal: toeslag = brutotermijn × 1%.",
-si3t:"INAIL-premie van vorig jaar", si3e:"De INAIL-premie van vorig jaar is de som van de vier kwartaalbrutoterminijnen en de vier toeslagen van 1%.",
+si1t:"Brutotermijn van elke bezoldiging van vorig jaar", si1e:"De INAIL-premie wordt berekend door het INAIL-tarief, uitgedrukt in promille (pmm), toe te passen op elke plichtige bezoldiging van vorig jaar: brutotermijn = bezoldiging × tarief / 1000. Er worden de bezoldigingen en tarieven van vorig jaar gebruikt, bezoldiging per bezoldiging.",
+si2t:"Toeslag van 1% per bezoldiging", si2e:"INAIL past een toeslag van 1% toe op de premie van elke bezoldiging: toeslag = brutotermijn × 1%.",
+si3t:"INAIL-premie van vorig jaar", si3e:"De INAIL-premie van vorig jaar is de som van de vier brutoterminijnen en de vier toeslagen van 1%.",
 si4t:"INAIL-saldo van vorig jaar", si4e:"Het saldo van vorig jaar vereffent de verschuldigde premie met de termijn die al in februari van vorig jaar is betaald: saldo = premie van vorig jaar − vorig jaar betaalde termijn.",
-si5t:"Bruto-voorschottermijn van het lopende jaar, per kwartaal", si5e:"Het voorschot van het lopende jaar wordt berekend door de INAIL-tarieven van het lopende jaar toe te passen op dezelfde bezoldigingen van vorig jaar: voorschot = bezoldiging (vorig jaar) × tarief (lopend jaar) / 1000, kwartaal per kwartaal.",
+si5t:"Voorschottermijn van het lopende jaar, per bezoldiging", si5e:"Het voorschot van het lopende jaar wordt berekend door de INAIL-tarieven van het lopende jaar toe te passen op dezelfde bezoldigingen van vorig jaar: voorschot = bezoldiging (vorig jaar) × tarief (lopend jaar) / 1000, bezoldiging per bezoldiging.",
 si6t:"Toeslag van 1% van het lopende jaar", si6e:"INAIL past ook een toeslag van 1% toe op het voorschot van het lopende jaar: toeslag = voorschot × 1%.",
-si7t:"Bruto-voorschottermijn van het lopende jaar", si7e:"De bruto-voorschottermijn van het lopende jaar is de som van de vier kwartaalvoorschotten en de vier toeslagen van 1%.",
-si8t:"Nette INAIL-termijn, te betalen in februari van het lopende jaar", si8e:"De nette INAIL-termijn die in februari van het lopende jaar moet worden betaald, is de som van het saldo van vorig jaar (afrekening van de kwartalen) en de bruto-voorschottermijn van het lopende jaar: dat is het eindbedrag van de berekening.",
+si7t:"Bruto-voorschottermijn van het lopende jaar", si7e:"De bruto-voorschottermijn van het lopende jaar is de som van de vier voorschotten en de vier toeslagen van 1%.",
+si8t:"Nette INAIL-termijn, te betalen in februari van het lopende jaar", si8e:"De nette INAIL-termijn die in februari van het lopende jaar moet worden betaald, is de som van het saldo van vorig jaar (afrekening) en de bruto-voorschottermijn van het lopende jaar: dat is het eindbedrag van de berekening.",
 rest_inail:"Uw vooruitbetaalde nette INAIL-termijn", res_meta_inail:"{0} · Vorig jaar {1} → lopend jaar {2} · Elke stap toont de formule en uw cijfers.",
 f_in_alc:"Bruto-voorschot lopend jaar (incl. 1% toeslag)", f_in_saldo:"INAIL-saldo vorig jaar", f_in_premio:"INAIL-premie vorig jaar", f_in_rprec:"Vorig jaar betaalde termijn",
 log_hdr_pmn:"Loonstrook-/IRPEF-berekeningen", log_hdr_inail:"Berekeningen nette INAIL-termijn"
@@ -994,24 +1001,24 @@ ck_saved:"Preferencias guardadas.", ck_revoked:"Memoria local borrada: no queda 
 ft_log:"Registro", ft_ck:"Preferencias de memoria", ft_ct:"Contacto",
 log_of:"{0} cálculos registrados", logged:"Cálculo añadido al registro.",
 opt_inail:"Calcular la cuota INAIL neta anticipada del año en curso", chip_inail:"Objetivo: cuota INAIL neta anticipada del año en curso",
-sec_inail:"Datos INAIL — cuota anticipada", form_lead_inail:"Introduce las retribuciones imponibles INAIL de los cuatro trimestres del año pasado, los tipos INAIL en tanto por mil (pmm) de cada trimestre del año pasado y del año en curso, y la cuota anticipada pagada el año pasado. Cada paso muestra la fórmula utilizada y una breve explicación.",
-h_inail:"Las retribuciones son los importes imponibles INAIL de cada trimestre del año pasado (en euros); los tipos son los comunicados por INAIL, expresados en tanto por mil (pmm). El anticipo del año en curso usa las retribuciones del año pasado con los tipos del año en curso.",
+sec_inail_s:"Datos del año pasado", sec_inail_c:"Datos del año en curso", form_lead_inail:"Introduce primero los datos del año pasado: el año, las cuatro retribuciones imponibles INAIL en euros, los tipos INAIL en tanto por mil (pmm) de cada retribución y la cuota anticipada pagada el año pasado. Después continúa con los datos del año en curso: el año y los tipos INAIL de las cuatro retribuciones. Cada paso muestra la fórmula utilizada y una breve explicación.",
+h_inail:"Las retribuciones son los importes imponibles INAIL del año pasado, en euros. Los tipos son los comunicados por INAIL, expresados en tanto por mil (pmm).", h_inail2:"El anticipo del año en curso se calcula aplicando estos tipos a las mismas retribuciones del año pasado introducidas arriba.", sub_tassi_s:"Tipos INAIL de las retribuciones del año pasado", sub_tassi_c:"Tipos INAIL de las retribuciones del año en curso",
 l_ianns:"Año pasado", u_ianns:"año", l_iannc:"Año en curso", u_iannc:"año", u_ir:"€", u_it:"pmm",
-l_ir1:"Retribución 1.er trimestre año pasado", l_ir2:"Retribución 2.º trimestre año pasado", l_ir3:"Retribución 3.er trimestre año pasado", l_ir4:"Retribución 4.º trimestre año pasado",
-l_its1:"Tipo INAIL 1.er trimestre año pasado", l_its2:"Tipo INAIL 2.º trimestre año pasado", l_its3:"Tipo INAIL 3.er trimestre año pasado", l_its4:"Tipo INAIL 4.º trimestre año pasado",
-l_itc1:"Tipo INAIL 1.er trimestre año en curso", l_itc2:"Tipo INAIL 2.º trimestre año en curso", l_itc3:"Tipo INAIL 3.er trimestre año en curso", l_itc4:"Tipo INAIL 4.º trimestre año en curso",
+l_ir1:"Retribución 1 año pasado", l_ir2:"Retribución 2 año pasado", l_ir3:"Retribución 3 año pasado", l_ir4:"Retribución 4 año pasado",
+l_its1:"Tipo INAIL Retribución 1 año pasado", l_its2:"Tipo INAIL Retribución 2 año pasado", l_its3:"Tipo INAIL Retribución 3 año pasado", l_its4:"Tipo INAIL Retribución 4 año pasado",
+l_itc1:"Tipo INAIL Retribución 1 año en curso", l_itc2:"Tipo INAIL Retribución 2 año en curso", l_itc3:"Tipo INAIL Retribución 3 año en curso", l_itc4:"Tipo INAIL Retribución 4 año en curso",
 l_irprec:"Cuota anticipada año pasado",
 btn_example_inail:"Cargar ejemplo (archivo Excel «cuota INAIL»)",
 err_inail_anni:"Introduce el año pasado y el año en curso; el año en curso debe ser posterior al año pasado (p. ej. 2026 → 2027).",
 err_inail_retr:"Introduce al menos una retribución del año pasado: sin retribución no hay prima INAIL.",
-si1t:"Cuota bruta por trimestre del año pasado", si1e:"La prima INAIL se calcula aplicando el tipo del trimestre, expresado en tanto por mil (pmm), a la retribución imponible del trimestre: cuota bruta = retribución × tipo / 1000. Se usan las retribuciones y los tipos del año pasado, trimestre por trimestre.",
-si2t:"Recargo del 1% por trimestre", si2e:"INAIL aplica un recargo del 1% sobre la prima de cada trimestre: recargo = cuota bruta × 1%.",
-si3t:"Prima INAIL del año pasado", si3e:"La prima INAIL del año pasado es la suma de las cuatro cuotas brutas trimestrales y de los cuatro recargos del 1%.",
+si1t:"Cuota bruta de cada retribución del año pasado", si1e:"La prima INAIL se calcula aplicando el tipo INAIL, expresado en tanto por mil (pmm), a cada retribución imponible del año pasado: cuota bruta = retribución × tipo / 1000. Se usan las retribuciones y los tipos del año pasado, retribución por retribución.",
+si2t:"Recargo del 1% por retribución", si2e:"INAIL aplica un recargo del 1% sobre la prima de cada retribución: recargo = cuota bruta × 1%.",
+si3t:"Prima INAIL del año pasado", si3e:"La prima INAIL del año pasado es la suma de las cuatro cuotas brutas y de los cuatro recargos del 1%.",
 si4t:"Saldo INAIL del año pasado", si4e:"El saldo del año pasado liquida la prima debida frente a la cuota anticipada ya pagada en febrero del año pasado: saldo = prima del año pasado − cuota anticipada del año pasado.",
-si5t:"Anticipo bruto del año en curso, por trimestre", si5e:"El anticipo del año en curso se calcula aplicando los tipos INAIL del año en curso a las mismas retribuciones del año pasado: anticipo = retribución (año pasado) × tipo (año en curso) / 1000, trimestre por trimestre.",
+si5t:"Anticipo del año en curso, por retribución", si5e:"El anticipo del año en curso se calcula aplicando los tipos INAIL del año en curso a las mismas retribuciones del año pasado: anticipo = retribución (año pasado) × tipo (año en curso) / 1000, retribución por retribución.",
 si6t:"Recargo del 1% del año en curso", si6e:"INAIL aplica también un recargo del 1% sobre el anticipo del año en curso: recargo = anticipo × 1%.",
-si7t:"Anticipo bruto del año en curso", si7e:"El anticipo bruto del año en curso es la suma de los cuatro anticipos trimestrales y de los cuatro recargos del 1%.",
-si8t:"Cuota INAIL neta a pagar en febrero del año en curso", si8e:"La cuota INAIL neta a pagar en febrero del año en curso es la suma del saldo del año pasado (liquidación de los trimestres) y del anticipo bruto del año en curso: es el importe final del cálculo.",
+si7t:"Anticipo bruto del año en curso", si7e:"El anticipo bruto del año en curso es la suma de los cuatro anticipos y de los cuatro recargos del 1%.",
+si8t:"Cuota INAIL neta a pagar en febrero del año en curso", si8e:"La cuota INAIL neta a pagar en febrero del año en curso es la suma del saldo del año pasado (liquidación) y del anticipo bruto del año en curso: es el importe final del cálculo.",
 rest_inail:"Tu cuota INAIL neta anticipada", res_meta_inail:"{0} · Año pasado {1} → año en curso {2} · Cada paso muestra la fórmula y tus números.",
 f_in_alc:"Anticipo bruto año en curso (recargo 1% incluido)", f_in_saldo:"Saldo INAIL año pasado", f_in_premio:"Prima INAIL año pasado", f_in_rprec:"Cuota anticipada año pasado",
 log_hdr_pmn:"Cálculos de nómina / IRPEF", log_hdr_inail:"Cálculos de la cuota INAIL neta"
@@ -1112,24 +1119,24 @@ ck_saved:"Preferências guardadas.", ck_revoked:"Memória local apagada: nenhum 
 ft_log:"Registo", ft_ck:"Preferências de memória", ft_ct:"Contacto",
 log_of:"{0} cálculos registados", logged:"Cálculo adicionado ao registo.",
 opt_inail:"Calcular a prestação INAIL líquida antecipada do ano corrente", chip_inail:"Objetivo: prestação INAIL líquida antecipada do ano corrente",
-sec_inail:"Dados INAIL — prestação antecipada", form_lead_inail:"Introduza as retribuições tributáveis INAIL dos quatro trimestres do ano passado, as taxas INAIL por mil (pmm) de cada trimestre do ano passado e do ano corrente, e a prestação antecipada paga no ano passado. Cada passo mostra a fórmula utilizada e uma breve explicação.",
-h_inail:"As retribuições são os montantes tributáveis INAIL de cada trimestre do ano passado (em euros); as taxas são as comunicadas pelo INAIL, expressas por mil (pmm). A antecipação do ano corrente usa as retribuições do ano passado com as taxas do ano corrente.",
+sec_inail_s:"Dados do ano passado", sec_inail_c:"Dados do ano corrente", form_lead_inail:"Introduza primeiro os dados do ano passado: o ano, as quatro retribuições tributáveis INAIL em euros, as taxas INAIL por mil (pmm) de cada retribuição e a prestação antecipada paga no ano passado. Depois continue com os dados do ano corrente: o ano e as taxas INAIL das quatro retribuições. Cada passo mostra a fórmula utilizada e uma breve explicação.",
+h_inail:"As retribuições são os montantes tributáveis INAIL do ano passado, em euros. As taxas são as comunicadas pelo INAIL, expressas por mil (pmm).", h_inail2:"A antecipação do ano corrente calcula-se aplicando estas taxas às mesmas retribuições do ano passado introduzidas acima.", sub_tassi_s:"Taxas INAIL das retribuições do ano passado", sub_tassi_c:"Taxas INAIL das retribuições do ano corrente",
 l_ianns:"Ano passado", u_ianns:"ano", l_iannc:"Ano corrente", u_iannc:"ano", u_ir:"€", u_it:"pmm",
-l_ir1:"Retribuição 1.º trimestre ano passado", l_ir2:"Retribuição 2.º trimestre ano passado", l_ir3:"Retribuição 3.º trimestre ano passado", l_ir4:"Retribuição 4.º trimestre ano passado",
-l_its1:"Taxa INAIL 1.º trimestre ano passado", l_its2:"Taxa INAIL 2.º trimestre ano passado", l_its3:"Taxa INAIL 3.º trimestre ano passado", l_its4:"Taxa INAIL 4.º trimestre ano passado",
-l_itc1:"Taxa INAIL 1.º trimestre ano corrente", l_itc2:"Taxa INAIL 2.º trimestre ano corrente", l_itc3:"Taxa INAIL 3.º trimestre ano corrente", l_itc4:"Taxa INAIL 4.º trimestre ano corrente",
+l_ir1:"Retribuição 1 ano passado", l_ir2:"Retribuição 2 ano passado", l_ir3:"Retribuição 3 ano passado", l_ir4:"Retribuição 4 ano passado",
+l_its1:"Taxa INAIL Retribuição 1 ano passado", l_its2:"Taxa INAIL Retribuição 2 ano passado", l_its3:"Taxa INAIL Retribuição 3 ano passado", l_its4:"Taxa INAIL Retribuição 4 ano passado",
+l_itc1:"Taxa INAIL Retribuição 1 ano corrente", l_itc2:"Taxa INAIL Retribuição 2 ano corrente", l_itc3:"Taxa INAIL Retribuição 3 ano corrente", l_itc4:"Taxa INAIL Retribuição 4 ano corrente",
 l_irprec:"Prestação antecipada ano passado",
 btn_example_inail:"Carregar exemplo (ficheiro Excel «prestação INAIL»)",
 err_inail_anni:"Introduza o ano passado e o ano corrente; o ano corrente deve ser posterior ao ano passado (p. ex. 2026 → 2027).",
 err_inail_retr:"Introduza pelo menos uma retribuição do ano passado: sem retribuição não há prémio INAIL.",
-si1t:"Prestação bruta por trimestre do ano passado", si1e:"O prémio INAIL calcula-se aplicando a taxa do trimestre, expressa por mil (pmm), à retribuição tributável do trimestre: prestação bruta = retribuição × taxa / 1000. Usam-se as retribuições e as taxas do ano passado, trimestre a trimestre.",
-si2t:"Acréscimo de 1% por trimestre", si2e:"O INAIL aplica um acréscimo de 1% ao prémio de cada trimestre: acréscimo = prestação bruta × 1%.",
-si3t:"Prémio INAIL do ano passado", si3e:"O prémio INAIL do ano passado é a soma das quatro prestações brutas trimestrais e dos quatro acréscimos de 1%.",
+si1t:"Prestação bruta de cada retribuição do ano passado", si1e:"O prémio INAIL calcula-se aplicando a taxa INAIL, expressa por mil (pmm), a cada retribuição tributável do ano passado: prestação bruta = retribuição × taxa / 1000. Usam-se as retribuições e as taxas do ano passado, retribuição a retribuição.",
+si2t:"Acréscimo de 1% por retribuição", si2e:"O INAIL aplica um acréscimo de 1% ao prémio de cada retribuição: acréscimo = prestação bruta × 1%.",
+si3t:"Prémio INAIL do ano passado", si3e:"O prémio INAIL do ano passado é a soma das quatro prestações brutas e dos quatro acréscimos de 1%.",
 si4t:"Saldo INAIL do ano passado", si4e:"O saldo do ano passado liquida o prémio devido face à prestação antecipada já paga em fevereiro do ano passado: saldo = prémio do ano passado − prestação antecipada do ano passado.",
-si5t:"Antecipação bruta do ano corrente, por trimestre", si5e:"A antecipação do ano corrente calcula-se aplicando as taxas INAIL do ano corrente às mesmas retribuições do ano passado: antecipação = retribuição (ano passado) × taxa (ano corrente) / 1000, trimestre a trimestre.",
+si5t:"Antecipação do ano corrente, por retribuição", si5e:"A antecipação do ano corrente calcula-se aplicando as taxas INAIL do ano corrente às mesmas retribuições do ano passado: antecipação = retribuição (ano passado) × taxa (ano corrente) / 1000, retribuição a retribuição.",
 si6t:"Acréscimo de 1% do ano corrente", si6e:"O INAIL aplica também um acréscimo de 1% à antecipação do ano corrente: acréscimo = antecipação × 1%.",
-si7t:"Antecipação bruta do ano corrente", si7e:"A antecipação bruta do ano corrente é a soma das quatro antecipações trimestrais e dos quatro acréscimos de 1%.",
-si8t:"Prestação INAIL líquida a pagar em fevereiro do ano corrente", si8e:"A prestação INAIL líquida a pagar em fevereiro do ano corrente é a soma do saldo do ano passado (liquidação dos trimestres) e da antecipação bruta do ano corrente: é o montante final do cálculo.",
+si7t:"Antecipação bruta do ano corrente", si7e:"A antecipação bruta do ano corrente é a soma das quatro antecipações e dos quatro acréscimos de 1%.",
+si8t:"Prestação INAIL líquida a pagar em fevereiro do ano corrente", si8e:"A prestação INAIL líquida a pagar em fevereiro do ano corrente é a soma do saldo do ano passado (liquidação) e da antecipação bruta do ano corrente: é o montante final do cálculo.",
 rest_inail:"A sua prestação INAIL líquida antecipada", res_meta_inail:"{0} · Ano passado {1} → ano corrente {2} · Cada passo mostra a fórmula e os seus números.",
 f_in_alc:"Antecipação bruta ano corrente (acréscimo de 1% incluído)", f_in_saldo:"Saldo INAIL ano passado", f_in_premio:"Prémio INAIL ano passado", f_in_rprec:"Prestação antecipada ano passado",
 log_hdr_pmn:"Cálculos de folha salarial / IRPEF", log_hdr_inail:"Cálculos da prestação INAIL líquida"
@@ -1230,24 +1237,24 @@ ck_saved:"Předvolby uloženy.", ck_revoked:"Lokální úložiště smazáno: na
 ft_log:"Rejstřík", ft_ck:"Předvolby úložiště", ft_ct:"Kontakt",
 log_of:"{0} výpočtů zapsáno", logged:"Výpočet přidán do rejstříku.",
 opt_inail:"Vypočítat čistou předplacenou INAIL splátku na aktuální rok", chip_inail:"Cíl: čistá předplacená INAIL splátka na aktuální rok",
-sec_inail:"Údaje INAIL — předplacená splátka", form_lead_inail:"Zadejte INAIL zdanitelné mzdy čtyř čtvrtletí loňského roku, sazby INAIL v promilích (pmm) každého čtvrtletí loňského a letošního roku a zálohu zaplacenou loňský rok. Každý krok ukazuje použitý vzorec a krátké vysvětlení.",
-h_inail:"Mzdy jsou INAIL zdanitelné částky každého čtvrtletí loňského roku (v eurech); sazby jsou sazby sdělené INAIL, vyjádřené v promilích (pmm). Záloha na aktuální rok používá mzdy loňského roku se sazbami aktuálního roku.",
+sec_inail_s:"Údaje loňského roku", sec_inail_c:"Údaje aktuálního roku", form_lead_inail:"Nejprve zadejte údaje loňského roku: rok, čtyři INAIL zdanitelné mzdy v eurech, sazby INAIL v promilích (pmm) každé mzdy a zálohovou splátku zaplacenou loňský rok. Poté pokračujte údaji aktuálního roku: rok a sazby INAIL čtyř mzd. Každý krok ukazuje použitý vzorec a krátké vysvětlení.",
+h_inail:"Mzdy jsou INAIL zdanitelné částky loňského roku, v eurech. Sazby jsou sazby sdělené INAIL, vyjádřené v promilích (pmm).", h_inail2:"Záloha na aktuální rok se vypočítá aplikací těchto sazeb na stejné mzdy loňského roku zadané výše.", sub_tassi_s:"Sazby INAIL mzd loňského roku", sub_tassi_c:"Sazby INAIL mzd aktuálního roku",
 l_ianns:"Loňský rok", u_ianns:"rok", l_iannc:"Aktuální rok", u_iannc:"rok", u_ir:"€", u_it:"pmm",
-l_ir1:"Mzda 1. čtvrtletí loňského roku", l_ir2:"Mzda 2. čtvrtletí loňského roku", l_ir3:"Mzda 3. čtvrtletí loňského roku", l_ir4:"Mzda 4. čtvrtletí loňského roku",
-l_its1:"Sazba INAIL 1. čtvrtletí loňského roku", l_its2:"Sazba INAIL 2. čtvrtletí loňského roku", l_its3:"Sazba INAIL 3. čtvrtletí loňského roku", l_its4:"Sazba INAIL 4. čtvrtletí loňského roku",
-l_itc1:"Sazba INAIL 1. čtvrtletí aktuálního roku", l_itc2:"Sazba INAIL 2. čtvrtletí aktuálního roku", l_itc3:"Sazba INAIL 3. čtvrtletí aktuálního roku", l_itc4:"Sazba INAIL 4. čtvrtletí aktuálního roku",
+l_ir1:"Mzda 1 loňského roku", l_ir2:"Mzda 2 loňského roku", l_ir3:"Mzda 3 loňského roku", l_ir4:"Mzda 4 loňského roku",
+l_its1:"Sazba INAIL Mzda 1 loňského roku", l_its2:"Sazba INAIL Mzda 2 loňského roku", l_its3:"Sazba INAIL Mzda 3 loňského roku", l_its4:"Sazba INAIL Mzda 4 loňského roku",
+l_itc1:"Sazba INAIL Mzda 1 aktuálního roku", l_itc2:"Sazba INAIL Mzda 2 aktuálního roku", l_itc3:"Sazba INAIL Mzda 3 aktuálního roku", l_itc4:"Sazba INAIL Mzda 4 aktuálního roku",
 l_irprec:"Zálohová splátka loňského roku",
 btn_example_inail:"Načíst příklad (soubor Excel «INAIL splátka»)",
 err_inail_anni:"Zadejte loňský a aktuální rok; aktuální rok musí následovat po loňském roce (např. 2026 → 2027).",
 err_inail_retr:"Zadejte alespoň jednu mzdu loňského roku: bez mzdy není žádný příspěvek INAIL.",
-si1t:"Hrubá splátka za čtvrtletí loňského roku", si1e:"Příspěvek INAIL se vypočítá aplikací sazby čtvrtletí, vyjádřené v promilích (pmm), na zdanitelnou mzdu čtvrtletí: hrubá splátka = mzda × sazba / 1000. Používají se mzdy a sazby loňského roku, čtvrtletí po čtvrtletí.",
-si2t:"Přirážka 1% za čtvrtletí", si2e:"INAIL uplatňuje přirážku 1% k příspěvku každého čtvrtletí: přirážka = hrubá splátka × 1%.",
-si3t:"Příspěvek INAIL loňského roku", si3e:"Příspěvek INAIL loňského roku je součtem čtyř čtvrtletních hrubých splátek a čtyř přirážek 1%.",
+si1t:"Hrubá splátka každé mzdy loňského roku", si1e:"Příspěvek INAIL se vypočítá aplikací sazby INAIL, vyjádřené v promilích (pmm), na každou zdanitelnou mzdu loňského roku: hrubá splátka = mzda × sazba / 1000. Používají se mzdy a sazby loňského roku, mzda po mzdě.",
+si2t:"Přirážka 1% na mzdu", si2e:"INAIL uplatňuje přirážku 1% k příspěvku každé mzdy: přirážka = hrubá splátka × 1%.",
+si3t:"Příspěvek INAIL loňského roku", si3e:"Příspěvek INAIL loňského roku je součtem čtyř hrubých splátek a čtyř přirážek 1%.",
 si4t:"Saldo INAIL loňského roku", si4e:"Saldo loňského roku vyrovnává splatný příspěvek se zálohou již zaplacenou v únoru loňského roku: saldo = příspěvek loňského roku − zálohová splátka loňského roku.",
-si5t:"Hrubá záloha na aktuální rok, za čtvrtletí", si5e:"Záloha na aktuální rok se vypočítá aplikací sazeb INAIL aktuálního roku na stejné mzdy loňského roku: záloha = mzda (loňský rok) × sazba (aktuální rok) / 1000, čtvrtletí po čtvrtletí.",
+si5t:"Záloha na aktuální rok, na mzdu", si5e:"Záloha na aktuální rok se vypočítá aplikací sazeb INAIL aktuálního roku na stejné mzdy loňského roku: záloha = mzda (loňský rok) × sazba (aktuální rok) / 1000, mzda po mzdě.",
 si6t:"Přirážka 1% aktuálního roku", si6e:"INAIL uplatňuje přirážku 1% i k záloze na aktuální rok: přirážka = záloha × 1%.",
-si7t:"Hrubá záloha na aktuální rok", si7e:"Hrubá záloha na aktuální rok je součtem čtyř čtvrtletních záloh a čtyř přirážek 1%.",
-si8t:"Čistá INAIL splátka k úhradě v únoru aktuálního roku", si8e:"Čistá INAIL splátka k úhradě v únoru aktuálního roku je součtem salda loňského roku (vyrovnání čtvrtletí) a hrubé zálohy na aktuální rok: jde o konečnou částku výpočtu.",
+si7t:"Hrubá záloha na aktuální rok", si7e:"Hrubá záloha na aktuální rok je součtem čtyř záloh a čtyř přirážek 1%.",
+si8t:"Čistá INAIL splátka k úhradě v únoru aktuálního roku", si8e:"Čistá INAIL splátka k úhradě v únoru aktuálního roku je součtem salda loňského roku (vyrovnání) a hrubé zálohy na aktuální rok: jde o konečnou částku výpočtu.",
 rest_inail:"Vaše čistá předplacená INAIL splátka", res_meta_inail:"{0} · Loňský rok {1} → aktuální rok {2} · Každý krok ukazuje vzorec a vaše čísla.",
 f_in_alc:"Hrubá záloha aktuální rok (včetně přirážky 1%)", f_in_saldo:"Saldo INAIL loňský rok", f_in_premio:"Příspěvek INAIL loňský rok", f_in_rprec:"Zálohová splátka loňský rok",
 log_hdr_pmn:"Výpočty mzdy / IRPEF", log_hdr_inail:"Výpočty čisté INAIL splátky"
@@ -1528,7 +1535,7 @@ function applyLang(l){
    ["ckText","ck_text"],["ckAccept","ck_accept"],["ckRefuse","ck_refuse"],["ckPrefs","ck_prefs"],["ckMTitle","ckMTitle"],["ckP1L","ckP1L"],["ckP1H","ckP1H"],["ckP2L","ckP2L"],["ckP2H","ckP2H"],["ckSave","ckSave"],["ckClose","btn_close"],["ckMNote","ck_note"],
    ["ftLog","ft_log"],["ftCk","ft_ck"],["ftCt","ft_ct"],
    ["backTop1","btn_back"],["backTop2","btn_back"],["backTop3","btn_back"],
-   ["t_sec_inail","sec_inail"],["t_inail_hint","h_inail"],
+   ["t_sec_inail_s","sec_inail_s"],["t_sec_inail_c","sec_inail_c"],["t_inail_tassi_s","sub_tassi_s"],["t_inail_tassi_c","sub_tassi_c"],["t_inail_hint","h_inail"],["t_inail_hint2","h_inail2"],
    ["l_ianns","l_ianns"],["u_ianns","u_ianns"],["l_iannc","l_iannc"],["u_iannc","u_iannc"],
    ["l_ir1","l_ir1"],["u_ir1","u_ir"],["l_ir2","l_ir2"],["u_ir2","u_ir"],["l_ir3","l_ir3"],["u_ir3","u_ir"],["l_ir4","l_ir4"],["u_ir4","u_ir"],
    ["l_its1","l_its1"],["u_it1","u_it"],["l_its2","l_its2"],["u_it2","u_it"],["l_its3","l_its3"],["u_it3","u_it"],["l_its4","l_its4"],["u_it4","u_it"],
@@ -1609,7 +1616,7 @@ function renderResults(){
   const res = mode === "inail" ? computeInail(lastInputs, F) : computeAll(lastInputs, F);
   lastRes = res;
   $("modeChip").textContent = chipText(); $("modeChip2").textContent = chipText();
-  const mn = cap(monthName(lang, lastInputs.mese));
+  const mn = mode === "inail" ? "" : cap(monthName(lang, lastInputs.mese));
   $("resMeta").textContent = mode === "inail"
     ? T("res_meta_inail").replace("{0}", chipText()).replace("{1}", lastInputs.ianns).replace("{2}", lastInputs.iannc)
     : T("res_meta").replace("{0}", chipText()).replace("{1}", mn).replace("{2}", P.anno);

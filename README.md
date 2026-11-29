@@ -1,6 +1,6 @@
 # 🧮 Calcolo Paga Netta · 2026
 
-**Versione 2.2.0 · parametri fiscali 2026 · file HTML unico · 8 lingue · creato da Adeo Patapo (AI powered by Z.ai GLM-5.4)**
+**Versione 2.2.1 · parametri fiscali 2026 · file HTML unico · 8 lingue · creato da Adeo Patapo (AI powered by Z.ai GLM-5.4)**
 
 Applicazione web che calcola la **paga mensile netta** di un lavoratore dipendente italiano,
 l'**IRPEF netta** e le **detrazioni da lavoro dipendente**, mostrando **a ogni passaggio la formula
@@ -21,9 +21,13 @@ il dispositivo**, nessuna chiamata di rete, nessuna dipendenza da installare.
   (aliquota contributiva: 9,19% standard, 5,84% apprendistato, +0,30% con CIGS)
 - **19 passaggi di calcolo** per busta paga e IRPEF (più **8 passaggi** dedicati alla rata INAIL) con
   formula simbolica, formula con i tuoi numeri e spiegazione
+- **🆕 v2.2.1 — modulo INAIL a due blocchi**: la raccolta dati segue l'ordine di lavoro — prima i
+  dati dell'anno scorso (anno, quattro retribuzioni, tassi INAIL, rata anticipata) e poi i dati
+  dell'anno corrente (anno, tassi); le quattro retribuzioni non sono trimestri e le etichette lo
+  indicano esplicitamente
 - **🆕 v2.2.0 — rata INAIL netta anticipata anno corrente**: nuova modalità di calcolo con il modello
   del file «Calcolo rata INAIL netta anticipata anno corrente.xlsx» — premio dell'anno scorso per
-  trimestre (retribuzione × tasso in pmm / 1000 + addizionale 1%), saldo con la rata anticipata,
+  retribuzione (retribuzione × tasso in pmm / 1000 + addizionale 1%), saldo con la rata anticipata,
   anticipo dell'anno corrente sulle retribuzioni dell'anno scorso con i tassi correnti (+1%) e rata
   netta di febbraio; **🆕 tasto «Indietro» in testa a ogni pagina** oltre che in fondo
 - **🆕 v2.1.0 — IRPEF netta esplicita**: nuova grandezza «IRPEF netta» = IRPEF lorda − detrazioni da
@@ -57,7 +61,7 @@ il dispositivo**, nessuna chiamata di rete, nessuna dipendenza da installare.
 | **Calcolare l'IRPEF netta** | IRPEF lorda, **IRPEF netta (lorda − detrazioni da lavoro dipendente)** e IRPEF dovuta, del mese e dell'anno, con scaglioni, detrazioni e trattamento integrativo |
 | **Calcolare le detrazioni da lavoro dipendente** | Detrazione annua per fascia di reddito, maggiorazione 65 € per gli over 65, ulteriore detrazione, **detrazione del mese in evidenza**, ripartizione mensile |
 | **Calcolare la paga netta** | Il percorso completo fino al **total busta paga** del mese, come nel file Excel di riferimento |
-| **Calcolare la rata INAIL netta anticipata anno corrente** | Premio INAIL dell'anno scorso per trimestre, saldo con la rata anticipata versata, anticipo dell'anno corrente e **rata netta di febbraio** da versare, come nel file Excel di riferimento |
+| **Calcolare la rata INAIL netta anticipata anno corrente** | Premio INAIL dell'anno scorso per retribuzione, saldo con la rata anticipata versata, anticipo dell'anno corrente e **rata netta di febbraio** da versare, come nel file Excel di riferimento |
 
 ## 📊 Come funziona (in breve)
 
@@ -67,7 +71,7 @@ la busta paga e il file Excel del progetto) e quello **annuale** (scaglioni IRPE
 detrazioni annuali si ripartiscono sul mese **in proporzione ai giorni del mese su 365**, come nel
 modello di riferimento. Tutte le formule, nell'ordine, sono nel capitolo 6 della documentazione PDF.
 La modalità **rata INAIL** segue il percorso dedicato in 8 passaggi del file «Calcolo rata INAIL
-netta anticipata anno corrente.xlsx»: retribuzioni e tassi dell'anno scorso per trimestre, addizionale
+netta anticipata anno corrente.xlsx»: retribuzioni e tassi dell'anno scorso per retribuzione, addizionale
 dell'1%, saldo con la rata anticipata, anticipo con i tassi dell'anno corrente e rata netta di febbraio.
 
 ## 🔢 Parametri fiscali 2026
@@ -103,7 +107,7 @@ Il motore di calcolo è verificato con uno script automatico: **84 asserzioni su
   reddito netto annuo **24.021,37 €** · paga mensile media **1.847,80 €**
 - **File Excel «Calcolo rata INAIL netta anticipata anno corrente.xlsx»** (v2.2.0): premio dell'anno
   scorso **339,69 €**, saldo **70,26 €**, rata anticipo lorda **322,94 €** e **rata INAIL netta di
-  febbraio 393,20 €** — identici al centesimo all'Excel; caso di prova aggiuntivo con quattro trimestri
+  febbraio 393,20 €** — identici al centesimo all'Excel; caso di prova aggiuntivo con quattro retribuzioni piene
   pieni e tassi diversi
 - Bordi degli scaglioni (28.000 €, 50.000 €), soglie delle detrazioni (15.000/32.000/40.000 €),
   regole del trattamento integrativo e opzione minimale INPS
