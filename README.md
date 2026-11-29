@@ -1,6 +1,6 @@
-# 🧮 Calcolo Paga Netta · 2026
+# 🧮 Calcolo della Paga Netta e della Rata INAIL · 2026
 
-**Versione 2.2.1 · parametri fiscali 2026 · file HTML unico · 8 lingue · creato da Adeo Patapo (AI powered by Z.ai GLM-5.4)**
+**Versione 2.3.0 · parametri fiscali 2026 · file HTML unico · 8 lingue · creato da Adeo Patapo (AI powered by Z.ai GLM-5.4)**
 
 Applicazione web che calcola la **paga mensile netta** di un lavoratore dipendente italiano,
 l'**IRPEF netta** e le **detrazioni da lavoro dipendente**, mostrando **a ogni passaggio la formula
@@ -16,8 +16,11 @@ il dispositivo**, nessuna chiamata di rete, nessuna dipendenza da installare.
 
 - **Menu a tendina iniziale** — alla apertura l'app chiede «Che cosa vuoi calcolare?»:
   IRPEF netta · detrazioni da lavoro dipendente · paga netta · rata INAIL netta anticipata anno corrente
-- **Dati indispensabili comuni** — paga oraria/h, ore ordinarie, % maggiorazione straordinario,
-  ore di straordinario, mese, giorni del mese, mensilità (12/13/14), % di tassazione
+- **🆕 v2.3.0 — modulo guidato con sei tipologie di lavoro**: l'inserimento segue l'ordine di lavoro —
+  anno, mese, giorni del mese (automatici da mese e anno), mensilità (12/13/14) e retribuzione oraria —
+  poi il **totale delle ore per sei tipologie**: ordinario · festivi (senza maggiorazione) · fuori sede ·
+  notturno · supplenze festive · supplenze ordinarie, ciascuna con la **maggiorazione in percentuale**
+  accanto alle ore (l'Excel aggiornato del committente usa il 35%); % di tassazione
   (aliquota contributiva: 9,19% standard, 5,84% apprendistato, +0,30% con CIGS)
 - **19 passaggi di calcolo** per busta paga e IRPEF (più **8 passaggi** dedicati alla rata INAIL) con
   formula simbolica, formula con i tuoi numeri e spiegazione
@@ -45,12 +48,12 @@ il dispositivo**, nessuna chiamata di rete, nessuna dipendenza da installare.
   (numeri e valute formattati per ogni locale con `Intl.NumberFormat`)
 - **Proiezione annua** — scaglione di reddito, contributi, IRPEF lorda/netta, reddito netto annuo,
   paga mensile media e incidenza di contributi e imposte
-- **Registro dei calcoli** a **58 colonne** (busta paga + rata INAIL) con esportazione CSV in due formati
+- **Registro dei calcoli** a **65 colonne** (busta paga + rata INAIL) con esportazione CSV in due formati
   (italiano: punto e virgola e virgola decimale · standard: virgola e punto decimale)
 - **Banner memoria locale** al primo accesso (accetta / rifiuta / preferenze, validità 180 giorni,
   revoca dal piè di pagina)
-- **Esempio predefinito** con i dati dei file «total busta paga.xlsx» (busta paga) e
-  «Calcolo rata INAIL netta anticipata anno corrente.xlsx» (rata INAIL)
+- **Esempio predefinito** con i dati dei file «retribuzione netta.xlsx» aggiornato (busta paga,
+  sei tipologie) e «Calcolo rata INAIL netta anticipata anno corrente.xlsx» (rata INAIL)
 - **Responsive** — computer, tablet e telefono (verificata a 375 px senza scorrimento orizzontale)
 - **Stampa** dei risultati e **modulo di contatto** (adeohere@gmail.com)
 
@@ -60,7 +63,7 @@ il dispositivo**, nessuna chiamata di rete, nessuna dipendenza da installare.
 |---|---|
 | **Calcolare l'IRPEF netta** | IRPEF lorda, **IRPEF netta (lorda − detrazioni da lavoro dipendente)** e IRPEF dovuta, del mese e dell'anno, con scaglioni, detrazioni e trattamento integrativo |
 | **Calcolare le detrazioni da lavoro dipendente** | Detrazione annua per fascia di reddito, maggiorazione 65 € per gli over 65, ulteriore detrazione, **detrazione del mese in evidenza**, ripartizione mensile |
-| **Calcolare la paga netta** | Il percorso completo fino al **total busta paga** del mese, come nel file Excel di riferimento |
+| **Calcolare la paga netta** | Il percorso completo fino al **total busta paga** del mese, con le sei tipologie di lavoro e le maggiorazioni in percentuale, come nel file Excel aggiornato di riferimento |
 | **Calcolare la rata INAIL netta anticipata anno corrente** | Premio INAIL dell'anno scorso per retribuzione, saldo con la rata anticipata versata, anticipo dell'anno corrente e **rata netta di febbraio** da versare, come nel file Excel di riferimento |
 
 ## 📊 Come funziona (in breve)
@@ -81,7 +84,7 @@ dell'1%, saldo con la rata anticipata, anticipo con i tassi dell'anno corrente e
 | Scaglioni IRPEF | 23% fino a 28.000 € · 33% da 28.000 a 50.000 € (Legge di Bilancio 2026) · 43% oltre |
 | Detrazione da lavoro dipendente | 1.955 € (1.380 € tempo determinato) fino a 15.000 €; decrescente tra 15.000 e 28.000 €; da 28.000 a 50.000 € fino a zero |
 | Maggiorazione over 65 | +65 € con reddito tra 25.000 e 35.000 € |
-| Ulteriore detrazione | 1.000 € fino a 32.000 €, decrescente fino a 40.000 € |
+| Ulteriore detrazione | **1.000 € fissa** quando attiva (come nel file Excel aggiornato del committente); la legge la degrada tra 32.000 e 40.000 € |
 | Trattamento integrativo | fino a 1.200 € annui (regole a due casi fino a 28.000 €) |
 | Minimale INPS giornaliero (opzionale) | 58,13 € |
 | Massimale contributivo annuo | 122.295 € |
@@ -92,23 +95,20 @@ Elenco completo con collegamenti nella documentazione (capitolo 7).
 
 ## ✅ Verifiche
 
-Il motore di calcolo è verificato con uno script automatico: **84 asserzioni su 84 superate**.
+Il motore di calcolo è verificato con uno script automatico: **93 asserzioni su 93 superate**.
 
-- **File Excel «retribuzione netta.xlsx»** (gennaio 2026, v2.1.0): imponibile, contributi, detrazioni e
-  ulteriore detrazione identici al centesimo; **IRPEF netta mensile (lorda − detrazioni) 409,56 €**
-  contro 403,60 € dell'Excel — la differenza è interamente spiegata dagli scaglioni di legge (l'Excel
-  applica il 23% a tutto il reddito, ma oltre 28.000 € spetta il 33%: +70,10 €/anno) e dal troncamento
-  ufficiale del rapporto della detrazione alla quarta cifra (0,07 €/anno)
-- **File Excel «total busta paga.xlsx»** (aprile): paga, contributi e detrazioni identici al centesimo;
-  con la ripartizione sui giorni della v2.1.0 il total busta paga è **1.231,72 €** (era 1.253,24 € con la
-  divisione per mensilità della v2.0.0, modello superato dal nuovo file del committente)
+- **File Excel «retribuzione netta.xlsx» aggiornato** (gennaio 2026, v2.3.0, sei tipologie): tutte le
+  voci del lordo, contributi, detrazioni, IRPEF lorda per scaglioni e **retr. netta + integr. 2.327,84 €**
+  identici al centesimo all'Excel (cella B51); IRPEF netta mensile (lorda − detrazioni) **788,69 €**
+- **Caso con una sola tipologia maggiorata** (fuori sede 25 ore al 30%, aprile): il total busta paga con
+  la ripartizione sui giorni è **1.231,72 €**
 - **Esempio guidato della specifica** (30.000 € in 13 mensilità, over 65):
-  IRPEF netta annua (lorda − detrazioni) **4.221,63 €** · IRPEF dovuta **3.221,63 €** ·
-  reddito netto annuo **24.021,37 €** · paga mensile media **1.847,80 €**
+  IRPEF netta annua (lorda − detrazioni) **4.221,60 €** · IRPEF dovuta **3.221,60 €** ·
+  reddito netto annuo **24.021,40 €** · paga mensile media **1.847,80 €**
 - **File Excel «Calcolo rata INAIL netta anticipata anno corrente.xlsx»** (v2.2.0): premio dell'anno
   scorso **339,69 €**, saldo **70,26 €**, rata anticipo lorda **322,94 €** e **rata INAIL netta di
-  febbraio 393,20 €** — identici al centesimo all'Excel; caso di prova aggiuntivo con quattro retribuzioni piene
-  pieni e tassi diversi
+  febbraio 393,20 €** — identici al centesimo all'Excel; caso di prova aggiuntivo con quattro retribuzioni
+  piene e tassi diversi
 - Bordi degli scaglioni (28.000 €, 50.000 €), soglie delle detrazioni (15.000/32.000/40.000 €),
   regole del trattamento integrativo e opzione minimale INPS
 
@@ -118,9 +118,9 @@ Il motore di calcolo è verificato con uno script automatico: **84 asserzioni su
 node test/test_engine.js
 ```
 
-Lo script estrae il motore di calcolo da `index.html` ed esegue le 84 asserzioni (casi dei tre file
-Excel, esempio della specifica, bordi degli scaglioni, trattamento integrativo, minimale INPS, assenza
-di valori anomali).
+Lo script estrae il motore di calcolo da `index.html` ed esegue le 93 asserzioni (caso del file
+«retribuzione netta» aggiornato, tipologia maggiorata singola, esempio della specifica, bordi degli
+scaglioni, trattamento integrativo, minimale INPS, rata INAIL, assenza di valori anomali).
 
 ## 🚀 GitHub Pages (già attivo — come aggiornare il sito)
 
@@ -138,10 +138,10 @@ calcolo-paga-netta/
 ├── index.html                                    # l'applicazione (file unico, nessuna dipendenza)
 ├── README.md                                     # questo documento
 ├── docs/
-│   ├── Documentazione_Calcolo_Paga_Netta_v2.1.0.pdf   # documentazione completa del progetto (16 pagine)
+│   ├── Documentazione_Calcolo_Paga_Netta_v2.3.0.pdf   # documentazione completa del progetto (19 pagine)
 │   └── specifica_v1.0.0.pdf                      # specifica originale del progetto
 └── test/
-    └── test_engine.js                            # verifica automatica del motore (84 asserzioni)
+    └── test_engine.js                            # verifica automatica del motore (93 asserzioni)
 ```
 
 ## ⚠️ Limiti e ipotesi
@@ -165,4 +165,4 @@ Osservazioni, errori e proposte: **adeohere@gmail.com** (modulo dedicato dentro 
 
 ---
 
-*created by Adeo Patapo AI powered by Z.ai GLM-5.4 · specifica v1.0.0 realizzata in v2.0.0 · aggiornata in v2.1.0*
+*created by Adeo Patapo AI powered by Z.ai GLM-5.4 · specifica v1.0.0 realizzata in v2.0.0 · aggiornata in v2.3.0*

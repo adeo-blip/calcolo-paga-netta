@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Calcolo Paga Netta — IRPEF, detrazioni e busta paga 2026</title>
+<title>Calcolo della Paga Netta e della Rata INAIL — busta paga 2026</title>
 <style>
 :root{
   --blu:#16324f; --blu2:#0f6db4; --blu3:#e8f1fa; --verde:#1e7e34; --verde2:#e6f4ea;
@@ -32,6 +32,7 @@ header .creditline{color:#7f97ad}
 label{display:block;font-weight:600;font-size:.92rem;margin-bottom:4px}
 .hint{font-weight:400;color:var(--grigio);font-size:.82rem;display:block;margin-bottom:6px}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
 .field input[type=number]{width:100%;padding:10px 12px;font:inherit;border:1px solid var(--bordo);border-radius:8px;background:#fff}
 .field input:focus,select:focus,textarea:focus{outline:2px solid var(--blu2);outline-offset:1px}
 .unit{color:var(--grigio);font-size:.8rem;margin-top:3px;display:block}
@@ -100,6 +101,7 @@ li{margin-bottom:5px}
 @media (max-width:640px){
   main{padding:14px 10px 50px}
   .hwrap{flex-direction:column;align-items:flex-start}
+  .grid2{grid-template-columns:1fr}
 }
 </style>
 </head>
@@ -107,7 +109,7 @@ li{margin-bottom:5px}
 <header>
   <div class="hwrap">
     <div>
-      <div class="brand">🧮 Calcolo Paga Netta <span>· 2026</span></div>
+      <div class="brand">🧮 Calcolo della Paga Netta e della Rata INAIL <span>· 2026</span></div>
       <div class="creditline" id="credit1">created by Adeo Patapo AI powered by Z.ai GLM-5.4</div>
     </div>
     <div class="hright">
@@ -147,35 +149,53 @@ li{margin-bottom:5px}
     <p class="lead" id="t_form_lead"></p>
     <div id="wrapPaga">
     <h2 id="t_sec_core"></h2>
+    <p class="hint" id="t_core_hint"></p>
     <div class="grid">
-      <div class="field"><label for="po" id="l_po"></label><input type="number" id="po" min="0" step="0.01" inputmode="decimal" placeholder="6.80"><span class="unit" id="u_po"></span></div>
-      <div class="field"><label for="ho" id="l_ho"></label><input type="number" id="ho" min="0" step="1" inputmode="numeric" placeholder="165"><span class="unit" id="u_ho"></span></div>
-      <div class="field"><label for="ms" id="l_ms"></label><input type="number" id="ms" min="0" step="0.1" inputmode="decimal" value="30"><span class="unit" id="u_ms"></span></div>
-      <div class="field"><label for="hs" id="l_hs"></label><input type="number" id="hs" min="0" step="1" inputmode="numeric" value="0"><span class="unit" id="u_hs"></span></div>
+      <div class="field"><label for="ay" id="l_ay"></label><input type="number" id="ay" min="2020" max="2100" step="1" inputmode="numeric" value="2026"><span class="unit" id="u_ay"></span></div>
       <div class="field"><label for="mese" id="l_mese"></label><select id="mese"></select><span class="unit" id="u_mese"></span></div>
       <div class="field"><label for="gg" id="l_gg"></label><input type="number" id="gg" min="1" max="31" step="1" inputmode="numeric"><span class="unit" id="u_gg"></span></div>
-      <div class="field"><label for="nm" id="l_nm"></label><select id="nm"><option value="12">12</option><option value="13">13</option><option value="14" selected>14</option></select><span class="unit" id="u_nm"></span></div>
+      <div class="field"><label for="nm" id="l_nm"></label><select id="nm"><option value="12">12</option><option value="13" selected>13</option><option value="14">14</option></select><span class="unit" id="u_nm"></span></div>
+      <div class="field"><label for="po" id="l_po"></label><input type="number" id="po" min="0" step="0.01" inputmode="decimal" placeholder="12.00"><span class="unit" id="u_po"></span></div>
+    </div>
+    <h2 id="t_sec_tipi" style="margin-top:18px"></h2>
+    <p class="hint" id="t_tipi_hint"></p>
+    <div class="grid2">
+      <div class="field"><label for="ho" id="l_ho"></label><input type="number" id="ho" min="0" step="1" inputmode="numeric" placeholder="165"><span class="unit" id="u_ho"></span></div>
+      <div class="field"><label for="hf" id="l_hf"></label><input type="number" id="hf" min="0" step="1" inputmode="numeric" placeholder="16"><span class="unit" id="u_hf"></span></div>
+    </div>
+    <div class="grid2" style="margin-top:8px">
+      <div class="field"><label for="hfu" id="l_hfu"></label><input type="number" id="hfu" min="0" step="1" inputmode="numeric" placeholder="16"><span class="unit" id="u_hfu"></span></div>
+      <div class="field"><label for="mfu" id="l_mfu"></label><input type="number" id="mfu" min="0" max="100" step="0.1" inputmode="decimal" value="35"><span class="unit" id="u_mfu"></span></div>
+      <div class="field"><label for="hn" id="l_hn"></label><input type="number" id="hn" min="0" step="1" inputmode="numeric" placeholder="8"><span class="unit" id="u_hn"></span></div>
+      <div class="field"><label for="mn" id="l_mn"></label><input type="number" id="mn" min="0" max="100" step="0.1" inputmode="decimal" value="35"><span class="unit" id="u_mn"></span></div>
+      <div class="field"><label for="hsf" id="l_hsf"></label><input type="number" id="hsf" min="0" step="1" inputmode="numeric" placeholder="16"><span class="unit" id="u_hsf"></span></div>
+      <div class="field"><label for="msf" id="l_msf"></label><input type="number" id="msf" min="0" max="100" step="0.1" inputmode="decimal" value="35"><span class="unit" id="u_msf"></span></div>
+      <div class="field"><label for="hso" id="l_hso"></label><input type="number" id="hso" min="0" step="1" inputmode="numeric" placeholder="32"><span class="unit" id="u_hso"></span></div>
+      <div class="field"><label for="mso" id="l_mso"></label><input type="number" id="mso" min="0" max="100" step="0.1" inputmode="decimal" value="35"><span class="unit" id="u_mso"></span></div>
+    </div>
+    <h2 id="t_sec_con" style="margin-top:18px"></h2>
+    <div class="grid">
       <div class="field"><label for="ac" id="l_ac"></label><input type="number" id="ac" min="0" max="100" step="0.01" inputmode="decimal" value="9.19">
         <span class="unit" id="u_ac"></span>
         <button class="btn btn-s btn-mini" type="button" id="acStd"></button>
         <button class="btn btn-s btn-mini" type="button" id="acApp"></button>
       </div>
+      <div class="field"><label for="apr" id="l_apr"></label><input type="number" id="apr" min="0" max="100" step="0.01" value="0"><span class="unit" id="u_apr"></span></div>
+      <div class="field"><label for="apc" id="l_apc"></label><input type="number" id="apc" min="0" max="100" step="0.01" value="0"><span class="unit" id="u_apc"></span></div>
     </div>
-    <h2 id="t_sec_opt" style="margin-top:18px"></h2>
+    <h2 id="t_sec_det" style="margin-top:18px"></h2>
     <p class="lead" id="t_opt_lead"></p>
-    <div class="grid opt">
+    <div class="grid">
       <div class="field"><label for="od" id="l_od"></label><input type="number" id="od" min="0" step="0.01" value="0"><span class="unit" id="u_od"></span></div>
       <div class="field"><label for="dfa" id="l_dfa"></label><input type="number" id="dfa" min="0" step="0.01" value="0"><span class="unit" id="u_dfa"></span></div>
       <div class="field"><label for="don" id="l_don"></label><input type="number" id="don" min="0" step="0.01" value="0"><span class="unit" id="u_don"></span></div>
-      <div class="field"><label for="apr" id="l_apr"></label><input type="number" id="apr" min="0" max="100" step="0.01" value="0"><span class="unit" id="u_apr"></span></div>
-      <div class="field"><label for="apc" id="l_apc"></label><input type="number" id="apc" min="0" max="100" step="0.01" value="0"><span class="unit" id="u_apc"></span></div>
       <div class="field"><label for="tc" id="l_tc"></label><select id="tc"><option value="ind"></option><option value="det"></option></select></div>
     </div>
     <div class="check"><input type="checkbox" id="eta65"><label for="eta65"><span id="l_eta65"></span><span class="hint" id="h_eta65"></span></label></div>
     <div class="check"><input type="checkbox" id="cigs"><label for="cigs"><span id="l_cigs"></span><span class="hint" id="h_cigs"></span></label></div>
     <div class="check"><input type="checkbox" id="minOn"><label for="minOn"><span id="l_min"></span><span class="hint" id="h_min"></span></label></div>
     <div class="check"><input type="checkbox" id="dudOn" checked><label for="dudOn"><span id="l_dud"></span><span class="hint" id="h_dud"></span></label></div>
-    <div class="check"><input type="checkbox" id="siOn" checked><label for="siOn"><span id="l_si"></span><span class="hint" id="h_si"></span></label></div>
+    <div class="check"><input type="checkbox" id="siOn"><label for="siOn"><span id="l_si"></span><span class="hint" id="h_si"></span></label></div>
     <div class="field" style="max-width:280px;margin-top:6px"><label for="siRate" id="l_sirate"></label><input type="number" id="siRate" min="0" max="100" step="0.1" placeholder="4.8"><span class="unit" id="u_sirate"></span></div>
     </div>
     <div id="wrapInail" class="hidden">
@@ -273,7 +293,7 @@ li{margin-bottom:5px}
 
 <footer>
   <div id="ftCredit">created by Adeo Patapo AI powered by Z.ai GLM-5.4</div>
-  <div id="ftVersion">Calcolo Paga Netta · versione 2.2.1 · parametri 2026</div>
+  <div id="ftVersion">Calcolo della Paga Netta e della Rata INAIL · versione 2.3.0 · parametri 2026</div>
   <div style="margin-top:6px">
     <a href="#" id="ftLog"></a> · <a href="#" id="ftCk"></a> · <a href="#" id="ftCt"></a>
   </div>
@@ -308,15 +328,15 @@ li{margin-bottom:5px}
 <script>
 "use strict";
 /* ============================================================
-   Calcolo Paga Netta — v2.2.1 — parametri fiscali 2026
+   Calcolo della Paga Netta e della Rata INAIL — v2.3.0 — parametri fiscali 2026
    created by Adeo Patapo AI powered by Z.ai GLM-5.4
    File autonomo: nessun dato lascia il dispositivo.
    ============================================================ */
-const APP = { versione:"2.2.1", anno:2026, email:"adeohere@gmail.com" };
+const APP = { versione:"2.3.0", anno:2026, email:"adeohere@gmail.com" };
 const I18N = {};
 
 I18N.it = {
-btn_continue:"Continua", btn_back:"Indietro", btn_calc:"Calcola", btn_example:"Carica esempio (file Excel \"total busta paga\")",
+btn_continue:"Continua", btn_back:"Indietro", btn_calc:"Calcola", btn_example:"Carica esempio (file Excel \"retribuzione netta\")",
 btn_new:"Nuovo calcolo", btn_print:"Stampa", btn_showall:"Mostra subito tutti i passaggi",
 btn_csvit:"Scarica CSV italiano", btn_csvstd:"Scarica CSV standard", btn_golog:"Vai al registro",
 btn_clear:"Svuota registro", btn_send:"Prepara e-mail", btn_copy:"Copia testo", btn_close:"Chiudi", btn_save:"Salva preferenze",
@@ -326,13 +346,13 @@ mode_lbl:"Che cosa vuoi calcolare?",
 opt_irpef:"Calcolare l'IRPEF netta", opt_dld:"Calcolare le detrazioni da lavoro dipendente", opt_pmn:"Calcolare la paga netta",
 mode_hint:"Puoi cambiare obiettivo in qualunque momento: i dati restano nel modulo.",
 privacy:"Privacy: il calcolo avviene interamente sul tuo dispositivo. Nessun dato viene inviato in rete; le preferenze e la cronologia restano nel browser e puoi cancellarle in ogni momento.",
-form_title:"Inserisci i dati", form_lead:"Dati indispensabili per il calcolo. I valori precompilati sono solo un esempio: modifica tutto ciò che ti serve.",
-sec_core:"Dati indispensabili", sec_opt:"Dati facoltativi",
+form_title:"Inserisci i dati", form_lead:"Guida passo passo: prima anno, mese, giorni del mese, mensilità e retribuzione oraria; poi il totale delle ore per ogni tipologia di lavoro, con la maggiorazione in percentuale dove prevista. I valori precompilati sono un esempio: modifica tutto ciò che ti serve.",
+sec_core:"Anno, periodo e retribuzione", sec_tipi:"Ore per tipologia di lavoro", sec_con:"Contributi e addizionali", sec_det:"Detrazioni e opzioni", core_hint:"Inserisci in ordine: anno, mese, giorni del mese e mensilità; poi la retribuzione oraria. I giorni del mese si compilano da soli quando cambi mese o anno.", tipi_hint:"Indica il totale delle ore di ciascuna tipologia. Il lavoro festivo è pagato alla retribuzione oraria standard, senza maggiorazione; le altre tipologie usano la maggiorazione in percentuale indicata accanto alle ore.",
 opt_lead:"Lascia 0 o invariato se non ti riguardano: servono solo per affinare il calcolo.",
-l_po:"Paga oraria ordinaria", u_po:"euro per ora (es. 6,80)",
-l_ho:"Ore ordinarie lavorate nel mese", u_ho:"ore (es. 165)",
-l_ms:"Maggiorazione straordinario", u_ms:"percentuale sul pago orario (es. 30)",
-l_hs:"Ore di straordinario lavorate", u_hs:"ore (0 se non ci sono)",
+l_po:"Retribuzione oraria", u_po:"euro per ora (es. 12,00)",
+l_ho:"Lavoro ordinario — totale ore", u_ho:"ore (es. 165)",
+l_ay:"Anno", u_ay:"guida i giorni di febbraio e le intestazioni (parametri fiscali 2026)",
+l_hf:"Lavoro festivi — totale ore", u_hf:"ore: pagate alla retribuzione oraria standard, senza maggiorazione", l_hfu:"Lavoro fuori sede — totale ore", u_hfu:"ore", l_mfu:"Maggiorazione fuori sede", u_mfu:"percentuale sulla retribuzione oraria (es. 35)", l_hn:"Lavoro notturno — totale ore", u_hn:"ore", l_mn:"Maggiorazione notturno", u_mn:"percentuale sulla retribuzione oraria", l_hsf:"Lavoro supplenze festivi — totale ore", u_hsf:"ore", l_msf:"Maggiorazione supplenze festivi", u_msf:"percentuale sulla retribuzione oraria", l_hso:"Lavoro supplenze ordinari — totale ore", u_hso:"ore", l_mso:"Maggiorazione supplenze ordinari", u_mso:"percentuale sulla retribuzione oraria",
 l_mese:"Mese della busta paga", u_mese:"usato per il titolo e per i giorni predefiniti",
 l_gg:"Giorni del mese", u_gg:"giorni (predefiniti: giorni di calendario del mese scelto; le detrazioni annuali si ripartiscono in proporzione ai giorni su 365)",
 l_nm:"Mensilità", u_nm:"12, 13 o 14 mensilità",
@@ -347,22 +367,22 @@ tc_ind:"Contratto indeterminato", tc_det:"Contratto a tempo determinato",
 l_eta65:"Ho compiuto 65 anni", h_eta65:"spetta la maggiorazione della detrazione di 65 euro con reddito tra 25.000 e 35.000 euro",
 l_cigs:"Azienda in CIGS / CIG", h_cigs:"si aggiunge l'aliquota contributiva dello 0,30%",
 l_min:"Minimale INPS sulla base contributiva", h_min:"nella proiezione annua la base contributiva è innalzata a 58,13 € al giorno (rileva solo per retribuzioni molto basse; il file Excel non la applica)",
-l_dud:"Applica l'ulteriore detrazione (Legge di Bilancio 2025)", h_dud:"1.000 euro annui fino a 32.000 euro di reddito, decrescente fino a 40.000 euro",
+l_dud:"Applica l'ulteriore detrazione (Legge di Bilancio 2025)", h_dud:"1.000 euro annui, fissi come nel file «retribuzione netta», ripartiti sui giorni del mese; disattivala se non ti spetta",
 l_si:"Applica la somma integrativa (come nel file Excel)", h_si:"percentuale dell'imponibile fiscale per redditi bassi: 7,1% fino a 8.500 €, 5,3% fino a 15.000 €, 4,8% fino a 20.000 €; è un'ipotesi non di legge, puoi disattivarla",
 l_sirate:"Percentuale somma integrativa personalizzata", u_sirate:"lascia vuoto per usare la percentuale automatica per scaglione",
-err_required:"Compila i campi indicati: paga oraria, ore ordinarie, giorni del mese.",
+err_required:"Compila i campi indicati: retribuzione oraria, ore ordinarie, giorni del mese.",
 err_generic:"Controlla i valori inseriti: devono essere numeri maggiori o uguali a zero.",
 res_meta:"{0} · Busta del mese: {1} {2} · Ogni passaggio mostra la formula e i tuoi numeri.",
-s1t:"Paga delle ore ordinarie", s1e:"La retribuzione delle ore ordinarie si ottiene moltiplicando la paga oraria per le ore ordinarie lavorate nel mese.",
-s2t:"Maggiorazione e paga straordinaria oraria", s2e:"Le ore straordinarie sono pagate con una maggiorazione in percentuale sulla paga oraria ordinaria: la paga straordinaria oraria è la paga oraria più la maggiorazione.",
-s3t:"Paga delle ore straordinarie", s3e:"Moltiplicando la paga straordinaria oraria per le ore di straordinario si ottiene la retribuzione complessiva delle ore straordinarie del mese.",
-s4t:"Paga lorda mensile (imponibile previdenziale)", s4e:"La paga lorda del mese è la somma delle ore ordinarie e delle ore straordinarie: è anche la base su cui si calcolano i contributi del lavoratore.",
+s1t:"Paga delle ore ordinarie", s1e:"La retribuzione del lavoro ordinario si ottiene moltiplicando la retribuzione oraria per il totale delle ore ordinarie del mese.",
+s2t:"Paga del lavoro festivo", s2e:"Il lavoro festivo è pagato alla retribuzione oraria standard, senza maggiorazione: si moltiplica la retribuzione oraria per il totale delle ore festive.",
+s3t:"Paga oraria maggiorata delle altre tipologie", s3e:"Fuori sede, notturno, supplenze festive e supplenze ordinarie sono pagati con la maggiorazione in percentuale indicata: paga oraria maggiorata = retribuzione oraria × (1 + maggiorazione / 100).",
+s4t:"Paga lorda mensile (imponibile previdenziale)", s4e:"Per ogni tipologia la paga è il totale delle ore moltiplicato per la paga oraria (maggiorata dove previsto): la paga lorda del mese è la somma di tutte le tipologie ed è la base dei contributi del lavoratore.",
 s5t:"Contributi previdenziali a carico del lavoratore", s5e:"Sul lordo si applica la percentuale di tassazione contributiva (9,19% per i dipendenti standard, 5,84% per l'apprendistato); con l'azienda in CIGS si aggiunge lo 0,30%.",
 s6t:"Imponibile fiscale mensile", s6e:"L'imponibile fiscale è il lordo al netto dei contributi previdenziali: è la base su cui si calcolano IRPEF e addizionali.",
 s7t:"Scaglione di reddito annuo (proiezione)", s7e:"Le aliquote IRPEF sono annuali: si proietta l'imponibile mensile sull'anno moltiplicandolo per le mensilità, poi si sottraggono gli oneri deducibili annuali.",
 s8t:"IRPEF lorda annua", s8e:"Scaglioni IRPEF 2026: 23% fino a 28.000 €, 33% da 28.000 a 50.000 €, 43% oltre 50.000 €. Ogni scaglione tassa solo la parte di reddito che gli appartiene.",
 s9t:"Detrazione annua da lavoro dipendente", s9e:"La detrazione 2026: 1.955 € fino a 15.000 € di reddito; tra 15.000 e 28.000 € scende progressivamente verso 1.910 €; tra 28.000 e 50.000 € continua a scendere fino a zero. Con 65 anni compiuti si aggiungono 65 € tra 25.000 e 35.000 € di reddito.",
-s10t:"Ulteriore detrazione annua", s10e:"La Legge di Bilancio 2025 aggiunge 1.000 euro di detrazione fino a 32.000 € di reddito; tra 32.000 e 40.000 € cala progressivamente fino ad annullarsi.",
+s10t:"Ulteriore detrazione annua", s10e:"Come nel file «retribuzione netta»: 1.000 euro annui quando la casella è attiva, indipendentemente dal reddito, ripartiti sui giorni del mese.",
 s11t:"Detrazioni ripartite sul mese", s11e:"Come nel file Excel di riferimento, le detrazioni annuali si ripartiscono sul mese in proporzione ai giorni del mese su 365, e si sommano alle detrazioni per familiari e ad altre detrazioni mensili.",
 s12t:"IRPEF lorda del mese", s12e:"L'IRPEF lorda annua proiettata si ripartisce sul mese in proporzione ai suoi giorni su 365: è la trattenuta lorda del mese, come nel file \"retribuzione netta\".", s12bt:"IRPEF netta del mese (lorda − detrazioni da lavoro dipendente)", s12be:"È la differenza tra l'IRPEF lorda del mese e le detrazioni da lavoro dipendente del mese. Per molte persone è la «vera imposta IRPEF»: qui non entrano l'ulteriore detrazione, le detrazioni per familiari e il trattamento integrativo, che fanno parte del passaggio seguente.",
 s13t:"Trattamento integrativo", s13e:"Per i redditi bassi lo Stato riconosce il trattamento integrativo: fino a 1.200 € annui se le detrazioni superano l'imposta lorda; fino a 15.000 € di reddito spetta pienamente quando l'imposta lorda supera la detrazione ridotta di 75 €.",
@@ -434,7 +454,7 @@ f_in_alc:"Rata anticipo lordo anno corrente (con maggiorazione 1%)", f_in_saldo:
 log_hdr_pmn:"Calcoli busta paga / IRPEF", log_hdr_inail:"Calcoli rata INAIL netta anticipata"
 };
 I18N.en = {
-btn_continue:"Continue", btn_back:"Back", btn_calc:"Calculate", btn_example:"Load example (Excel file \"total busta paga\")",
+btn_continue:"Continue", btn_back:"Back", btn_calc:"Calculate", btn_example:"Load example (Excel file \"retribuzione netta\")",
 btn_new:"New calculation", btn_print:"Print", btn_showall:"Show all steps right away",
 btn_csvit:"Download Italian CSV", btn_csvstd:"Download standard CSV", btn_golog:"Go to the log",
 btn_clear:"Clear log", btn_send:"Prepare e-mail", btn_copy:"Copy text", btn_close:"Close", btn_save:"Save preferences",
@@ -444,13 +464,13 @@ mode_lbl:"What do you want to calculate?",
 opt_irpef:"Calculate the net IRPEF (income tax)", opt_dld:"Calculate the employee deductions", opt_pmn:"Calculate the net pay",
 mode_hint:"You can change your goal at any time: the data stays in the form.",
 privacy:"Privacy: the calculation happens entirely on your device. No data is sent over the network; preferences and history stay in your browser and can be deleted at any time.",
-form_title:"Enter your data", form_lead:"Essential data for the calculation. The pre-filled values are only an example: change anything you need.",
-sec_core:"Essential data", sec_opt:"Optional data",
+form_title:"Enter your data", form_lead:"Guided step by step: first year, month, days of the month, monthly periods and hourly pay; then the total hours for each type of work, with the percentage surcharge where applicable. The pre-filled values are an example: change anything you need.",
+sec_core:"Year, period and pay", sec_tipi:"Hours per type of work", sec_con:"Contributions and surtaxes", sec_det:"Deductions and options", core_hint:"Enter in order: year, month, days of the month and monthly periods; then the hourly pay. The days of the month fill in automatically when you change month or year.", tipi_hint:"Enter the total hours for each type. Holiday work is paid at the standard hourly rate, with no surcharge; the other types use the percentage surcharge next to the hours.",
 opt_lead:"Leave 0 or unchanged if it does not apply to you: it only refines the calculation.",
-l_po:"Ordinary hourly pay", u_po:"euros per hour (e.g. 6.80)",
-l_ho:"Ordinary hours worked in the month", u_ho:"hours (e.g. 165)",
-l_ms:"Overtime premium", u_ms:"percentage on the hourly pay (e.g. 30)",
-l_hs:"Overtime hours worked", u_hs:"hours (0 if none)",
+l_po:"Hourly pay", u_po:"euro per hour (e.g. 12.00)",
+l_ho:"Ordinary work — total hours", u_ho:"hours (e.g. 165)",
+l_ay:"Year", u_ay:"drives February days and the headings (tax parameters 2026)",
+l_hf:"Holiday work — total hours", u_hf:"hours: paid at the standard hourly rate, no surcharge", l_hfu:"Off-site work — total hours", u_hfu:"hours", l_mfu:"Off-site surcharge", u_mfu:"percentage of the hourly pay (e.g. 35)", l_hn:"Night work — total hours", u_hn:"hours", l_mn:"Night surcharge", u_mn:"percentage of the hourly pay", l_hsf:"Holiday substitutions — total hours", u_hsf:"hours", l_msf:"Holiday substitutions surcharge", u_msf:"percentage of the hourly pay", l_hso:"Ordinary substitutions — total hours", u_hso:"hours", l_mso:"Ordinary substitutions surcharge", u_mso:"percentage of the hourly pay",
 l_mese:"Month of the payslip", u_mese:"used for the title and for the default days",
 l_gg:"Days of the month", u_gg:"days (default: calendar days of the chosen month; annual deductions are spread pro rata to the days over 365)",
 l_nm:"Monthly payments", u_nm:"12, 13 or 14 monthly payments",
@@ -465,22 +485,22 @@ tc_ind:"Open-ended contract", tc_det:"Fixed-term contract",
 l_eta65:"I am 65 or older", h_eta65:"the 65-euro extra deduction applies with income between 25,000 and 35,000 euros",
 l_cigs:"Company under wage supplementation fund (CIGS)", h_cigs:"the extra 0.30% contribution rate is added",
 l_min:"INPS minimum on the contribution base", h_min:"in the annual projection the contribution base is raised to €58.13 per day (only matters for very low pay; the Excel file does not apply it)",
-l_dud:"Apply the further deduction (Budget Law 2025)", h_dud:"1,000 euros per year up to 32,000 euros of income, decreasing up to 40,000 euros",
+l_dud:"Apply the further deduction (Budget Law 2025)", h_dud:"1,000 euro per year, fixed as in the \"retribuzione netta\" file, spread over the days of the month; turn it off if it does not apply to you",
 l_si:"Apply the supplementary sum (as in the Excel file)", h_si:"a percentage of taxable pay for low incomes: 7.1% up to €8,500, 5.3% up to €15,000, 4.8% up to €20,000; it is a non-statutory hypothesis, you can switch it off",
 l_sirate:"Custom supplementary-sum percentage", u_sirate:"leave empty to use the automatic percentage per bracket",
-err_required:"Please fill in the marked fields: hourly pay, ordinary hours, days of the month.",
+err_required:"Fill in the marked fields: hourly pay, ordinary hours, days of the month.",
 err_generic:"Check the values entered: they must be numbers greater than or equal to zero.",
 res_meta:"{0} · Payslip month: {1} {2} · Every step shows the formula and your own numbers.",
-s1t:"Pay for ordinary hours", s1e:"The pay for ordinary hours is the hourly pay multiplied by the ordinary hours worked in the month.",
-s2t:"Premium and overtime hourly pay", s2e:"Overtime hours are paid with a percentage premium on the ordinary hourly pay: the overtime hourly pay is the hourly pay plus the premium.",
-s3t:"Pay for overtime hours", s3e:"Multiplying the overtime hourly pay by the overtime hours gives the total monthly pay for overtime.",
-s4t:"Monthly gross pay (social-security base)", s4e:"The monthly gross pay is the sum of ordinary and overtime hours: it is also the base for the employee's social-security contributions.",
+s1t:"Pay for ordinary hours", s1e:"The pay for ordinary work is the hourly pay multiplied by the total ordinary hours in the month.",
+s2t:"Pay for holiday work", s2e:"Holiday work is paid at the standard hourly rate, with no surcharge: hourly pay × total holiday hours.",
+s3t:"Hourly pay with surcharge for the other types", s3e:"Off-site, night, holiday and ordinary substitutions are paid with the percentage surcharge shown: hourly pay with surcharge = hourly pay × (1 + surcharge / 100).",
+s4t:"Gross monthly pay (pensionable base)", s4e:"For each type the pay is the total hours multiplied by the hourly pay (with surcharge where applicable): the gross monthly pay is the sum of all types and is the base for the worker's contributions.",
 s5t:"Employee social-security contributions", s5e:"The contribution tax percentage applies to gross pay (9.19% for standard employees, 5.84% for apprenticeship); if the company is under the CIGS fund an extra 0.30% applies.",
 s6t:"Monthly taxable pay", s6e:"Taxable pay is gross pay minus contributions: it is the base on which income tax and surtaxes are computed.",
 s7t:"Annual taxable income (projection)", s7e:"Income-tax brackets are annual: the monthly taxable pay is projected over the year by multiplying it by the number of monthly payments, then annual deductible expenses are subtracted.",
 s8t:"Annual gross income tax", s8e:"2026 income-tax brackets: 23% up to €28,000, 33% from €28,000 to €50,000, 43% above €50,000. Each bracket taxes only the share of income that belongs to it.",
 s9t:"Annual employee deduction", s9e:"The 2026 deduction: €1,955 up to €15,000 of income; from €15,000 to €28,000 it falls progressively towards €1,910; from €28,000 to €50,000 it keeps falling to zero. From age 65 an extra €65 applies between €25,000 and €35,000 of income.",
-s10t:"Annual further deduction", s10e:"The 2025 Budget Law adds €1,000 of deduction up to €32,000 of income; between €32,000 and €40,000 it decreases progressively to zero.",
+s10t:"Further annual deduction", s10e:"As in the \"retribuzione netta\" file: 1,000 euro per year when the box is active, regardless of income, spread over the days of the month.",
 s11t:"Deductions spread over the month", s11e:"As in the reference Excel file, annual deductions are spread over the month pro rata to the days of the month over 365, and monthly family and other deductions are added.",
 s12t:"Monthly gross income tax", s12e:"The projected annual gross tax is spread over the month in proportion to its days out of 365: that is the monthly gross withholding, as in the \"retribuzione netta\" file.", s12bt:"Monthly net income tax (gross − employment deductions)", s12be:"It is the difference between the monthly gross tax and the monthly employee deductions. For many people it is the \"real income tax\": the further deduction, family deductions and the supplementary treatment are not part of it, they come in the next step.",
 s13t:"Supplementary treatment", s13e:"For low incomes the State grants the supplementary treatment: up to €1,200 a year when the deductions exceed the gross tax; up to €15,000 of income it is due in full when the gross tax exceeds the deduction reduced by €75.",
@@ -552,7 +572,7 @@ f_in_alc:"Gross advance instalment current year (incl. 1% surcharge)", f_in_sald
 log_hdr_pmn:"Payslip / IRPEF calculations", log_hdr_inail:"Net advance INAIL instalment calculations"
 };
 I18N.fr = {
-btn_continue:"Continuer", btn_back:"Retour", btn_calc:"Calculer", btn_example:"Charger l'exemple (fichier Excel \"total busta paga\")",
+btn_continue:"Continuer", btn_back:"Retour", btn_calc:"Calculer", btn_example:"Charger l'exemple (fichier Excel « retribuzione netta »)",
 btn_new:"Nouveau calcul", btn_print:"Imprimer", btn_showall:"Afficher tout de suite toutes les étapes",
 btn_csvit:"Télécharger CSV italien", btn_csvstd:"Télécharger CSV standard", btn_golog:"Aller au registre",
 btn_clear:"Vider le registre", btn_send:"Préparer l'e-mail", btn_copy:"Copier le texte", btn_close:"Fermer", btn_save:"Enregistrer les préférences",
@@ -562,13 +582,13 @@ mode_lbl:"Que voulez-vous calculer ?",
 opt_irpef:"Calculer l'IRPEF nette", opt_dld:"Calculer les déductions pour travail salarié", opt_pmn:"Calculer le salaire net",
 mode_hint:"Vous pouvez changer d'objectif à tout moment : les données restent dans le formulaire.",
 privacy:"Confidentialité : le calcul s'effectue entièrement sur votre appareil. Aucune donnée n'est envoyée sur le réseau ; les préférences et l'historique restent dans votre navigateur et sont supprimables à tout moment.",
-form_title:"Saisissez vos données", form_lead:"Données indispensables pour le calcul. Les valeurs préremplies ne sont qu'un exemple : modifiez tout ce dont vous avez besoin.",
-sec_core:"Données indispensables", sec_opt:"Données facultatives",
+form_title:"Saisissez vos données", form_lead:"Guidé pas à pas : d'abord l'année, le mois, les jours du mois, les mensualités et le salaire horaire ; puis le total des heures pour chaque type de travail, avec la majoration en pourcentage le cas échéant. Les valeurs préremplies sont un exemple : modifiez tout ce dont vous avez besoin.",
+sec_core:"Année, période et salaire", sec_tipi:"Heures par type de travail", sec_con:"Cotisations et taxes additionnelles", sec_det:"Déductions et options", core_hint:"Saisissez dans l'ordre : année, mois, jours du mois et mensualités ; puis le salaire horaire. Les jours du mois se remplissent automatiquement quand vous changez de mois ou d'année.", tipi_hint:"Indiquez le total des heures de chaque type. Le travail des jours fériés est payé au salaire horaire standard, sans majoration ; les autres types utilisent la majoration en pourcentage indiquée à côté des heures.",
 opt_lead:"Laissez 0 ou la valeur par défaut si cela ne vous concerne pas : cela sert seulement à affiner le calcul.",
-l_po:"Salaire horaire ordinaire", u_po:"euros par heure (ex. 6,80)",
-l_ho:"Heures ordinaires travaillées dans le mois", u_ho:"heures (ex. 165)",
-l_ms:"Majoration des heures supplémentaires", u_ms:"pourcentage sur le salaire horaire (ex. 30)",
-l_hs:"Heures supplémentaires travaillées", u_hs:"heures (0 si aucune)",
+l_po:"Salaire horaire", u_po:"euros par heure (ex. 12,00)",
+l_ho:"Travail ordinaire — total heures", u_ho:"heures (ex. 165)",
+l_ay:"Année", u_ay:"détermine les jours de février et les en-têtes (paramètres fiscaux 2026)",
+l_hf:"Travail jours fériés — total heures", u_hf:"heures : payées au salaire horaire standard, sans majoration", l_hfu:"Travail hors site — total heures", u_hfu:"heures", l_mfu:"Majoration hors site", u_mfu:"pourcentage du salaire horaire (ex. 35)", l_hn:"Travail de nuit — total heures", u_hn:"heures", l_mn:"Majoration travail de nuit", u_mn:"pourcentage du salaire horaire", l_hsf:"Remplacements jours fériés — total heures", u_hsf:"heures", l_msf:"Majoration remplacements fériés", u_msf:"pourcentage du salaire horaire", l_hso:"Remplacements ordinaires — total heures", u_hso:"heures", l_mso:"Majoration remplacements ordinaires", u_mso:"pourcentage du salaire horaire",
 l_mese:"Mois du bulletin de paie", u_mese:"utilisé pour le titre et pour les jours par défaut",
 l_gg:"Jours du mois", u_gg:"jours (par défaut : jours du calendrier du mois choisi ; les déductions annuelles sont réparties au prorata des jours sur 365)",
 l_nm:"Mensualités", u_nm:"12, 13 ou 14 mensualités",
@@ -583,22 +603,22 @@ tc_ind:"Contrat à durée indéterminée", tc_det:"Contrat à durée déterminé
 l_eta65:"J'ai 65 ans ou plus", h_eta65:"la majoration de déduction de 65 euros s'applique avec un revenu entre 25 000 et 35 000 euros",
 l_cigs:"Entreprise en chômage technique (CIGS)", h_cigs:"le taux de cotisation supplémentaire de 0,30 % s'ajoute",
 l_min:"Minimum INPS sur l'assiette de cotisation", h_min:"dans la projection annuelle, l'assiette est relevée à 58,13 € par jour (utile seulement pour les très bas salaires ; le fichier Excel ne l'applique pas)",
-l_dud:"Appliquer la déduction supplémentaire (Loi de budget 2025)", h_dud:"1 000 euros par an jusqu'à 32 000 euros de revenu, décroissante jusqu'à 40 000 euros",
+l_dud:"Appliquer la déduction supplémentaire (Loi de budget 2025)", h_dud:"1 000 euros par an, fixes comme dans le fichier « retribuzione netta », répartis sur les jours du mois ; désactivez-les s'ils ne vous concernent pas",
 l_si:"Appliquer la somme intégrative (comme dans le fichier Excel)", h_si:"pourcentage de l'imposable pour les bas revenus : 7,1 % jusqu'à 8 500 €, 5,3 % jusqu'à 15 000 €, 4,8 % jusqu'à 20 000 € ; c'est une hypothèse non légale, vous pouvez la désactiver",
 l_sirate:"Pourcentage personnalisé de la somme intégrative", u_sirate:"laissez vide pour utiliser le pourcentage automatique par tranche",
 err_required:"Remplissez les champs indiqués : salaire horaire, heures ordinaires, jours du mois.",
 err_generic:"Vérifiez les valeurs saisies : ce doivent être des nombres supérieurs ou égaux à zéro.",
 res_meta:"{0} · Bulletin du mois : {1} {2} · Chaque étape montre la formule et vos chiffres.",
-s1t:"Paie des heures ordinaires", s1e:"La rémunération des heures ordinaires s'obtient en multipliant le salaire horaire par les heures ordinaires travaillées dans le mois.",
-s2t:"Majoration et salaire horaire des heures supplémentaires", s2e:"Les heures supplémentaires sont payées avec une majoration en pourcentage du salaire horaire ordinaire : le salaire horaire des heures supplémentaires est le salaire horaire plus la majoration.",
-s3t:"Paie des heures supplémentaires", s3e:"En multipliant le salaire horaire des heures supplémentaires par les heures supplémentaires, on obtient la rémunération totale des heures supplémentaires du mois.",
-s4t:"Salaire brut mensuel (assiette de cotisation)", s4e:"Le salaire brut du mois est la somme des heures ordinaires et des heures supplémentaires : c'est aussi la base des cotisations sociales du travailleur.",
+s1t:"Paie des heures ordinaires", s1e:"La rémunération du travail ordinaire s'obtient en multipliant le salaire horaire par le total des heures ordinaires du mois.",
+s2t:"Paie du travail des jours fériés", s2e:"Le travail des jours fériés est payé au salaire horaire standard, sans majoration : salaire horaire × total des heures fériées.",
+s3t:"Salaire horaire majoré des autres types", s3e:"Hors site, nuit, remplacements fériés et remplacements ordinaires sont payés avec la majoration en pourcentage indiquée : salaire horaire majoré = salaire horaire × (1 + majoration / 100).",
+s4t:"Paie brute mensuelle (assiette de cotisation)", s4e:"Pour chaque type, la paie est le total des heures multiplié par le salaire horaire (majoré le cas échéant) : la paie brute du mois est la somme de tous les types et sert de base aux cotisations du travailleur.",
 s5t:"Cotisations sociales à la charge du travailleur", s5e:"Le pourcentage d'imposition des cotisations s'applique au brut (9,19 % pour les salariés standard, 5,84 % pour l'apprentissage) ; avec l'entreprise en CIGS s'ajoute 0,30 %.",
 s6t:"Revenu imposable mensuel", s6e:"Le revenu imposable est le brut moins les cotisations sociales : c'est la base sur laquelle se calculent l'IRPEF et les contributions additionnelles.",
 s7t:"Tranche annuelle de revenu (projection)", s7e:"Les tranches d'IRPEF sont annuelles : on projette l'imposable mensuel sur l'année en le multipliant par les mensualités, puis on soustrait les charges déductibles annuelles.",
 s8t:"IRPEF brute annuelle", s8e:"Tranches IRPEF 2026 : 23 % jusqu'à 28 000 €, 33 % de 28 000 à 50 000 €, 43 % au-delà de 50 000 €. Chaque tranche ne taxe que la part de revenu qui lui appartient.",
 s9t:"Déduction annuelle pour travail salarié", s9e:"La déduction 2026 : 1 955 € jusqu'à 15 000 € de revenu ; entre 15 000 et 28 000 € elle descend progressivement vers 1 910 € ; entre 28 000 et 50 000 € elle continue de descendre jusqu'à zéro. À partir de 65 ans s'ajoutent 65 € entre 25 000 et 35 000 € de revenu.",
-s10t:"Déduction supplémentaire annuelle", s10e:"La Loi de budget 2025 ajoute 1 000 euros de déduction jusqu'à 32 000 € de revenu ; entre 32 000 et 40 000 € elle décroît progressivement jusqu'à s'annuler.",
+s10t:"Déduction annuelle supplémentaire", s10e:"Comme dans le fichier « retribuzione netta » : 1 000 euros par an lorsque la case est active, quel que soit le revenu, répartis sur les jours du mois.",
 s11t:"Déductions réparties sur le mois", s11e:"Comme dans le fichier Excel de référence, les déductions annuelles sont réparties sur le mois au prorata des jours du mois sur 365, et s'ajoutent les déductions pour personnes à charge et autres déductions mensuelles.",
 s12t:"IRPEF brute du mois", s12e:"L'IRPEF brute annuelle projetée se répartit sur le mois au prorata de ses jours sur 365 : c'est la retenue brute du mois, comme dans le fichier « retribuzione netta ».", s12bt:"IRPEF nette du mois (brute − déductions du travail salarié)", s12be:"C'est la différence entre l'IRPEF brute du mois et les déductions pour travail salarié du mois. Pour beaucoup de personnes c'est le « vrai impôt IRPEF » : la déduction supplémentaire, les déductions pour personnes à charge et le traitement intégratif n'en font pas partie, ils interviennent à l'étape suivante.",
 s13t:"Traitement intégratif", s13e:"Pour les bas revenus l'État accorde le traitement intégratif : jusqu'à 1 200 € par an lorsque les déductions dépassent l'impôt brut ; jusqu'à 15 000 € de revenu, il est dû en entier lorsque l'impôt brut dépasse la déduction réduite de 75 €.",
@@ -670,7 +690,7 @@ f_in_alc:"Acompte brut année en cours (majoration 1% incluse)", f_in_saldo:"Sol
 log_hdr_pmn:"Calculs de bulletin de paie / IRPEF", log_hdr_inail:"Calculs de l'acompte INAIL net anticipé"
 };
 I18N.de = {
-btn_continue:"Weiter", btn_back:"Zurück", btn_calc:"Berechnen", btn_example:"Beispiel laden (Excel-Datei \"total busta paga\")",
+btn_continue:"Weiter", btn_back:"Zurück", btn_calc:"Berechnen", btn_example:"Beispiel laden (Excel-Datei \"retribuzione netta\")",
 btn_new:"Neue Berechnung", btn_print:"Drucken", btn_showall:"Alle Schritte sofort anzeigen",
 btn_csvit:"Italienische CSV herunterladen", btn_csvstd:"Standard-CSV herunterladen", btn_golog:"Zum Protokoll",
 btn_clear:"Protokoll leeren", btn_send:"E-Mail vorbereiten", btn_copy:"Text kopieren", btn_close:"Schließen", btn_save:"Einstellungen speichern",
@@ -680,13 +700,13 @@ mode_lbl:"Was möchten Sie berechnen?",
 opt_irpef:"Die Nettodirektsteuer (IRPEF netto) berechnen", opt_dld:"Die Arbeitnehmerabzüge berechnen", opt_pmn:"Das Nettogehalt berechnen",
 mode_hint:"Sie können das Ziel jederzeit ändern: die Daten bleiben im Formular.",
 privacy:"Datenschutz: Die Berechnung erfolgt vollständig auf Ihrem Gerät. Es werden keine Daten ins Netz gesendet; Einstellungen und Verlauf bleiben im Browser und lassen sich jederzeit löschen.",
-form_title:"Geben Sie Ihre Daten ein", form_lead:"Unverzichtbare Daten für die Berechnung. Die vorbelegten Werte sind nur ein Beispiel: ändern Sie alles nach Bedarf.",
-sec_core:"Unverzichtbare Daten", sec_opt:"Optionale Daten",
+form_title:"Geben Sie Ihre Daten ein", form_lead:"Schritt für Schritt geführt: zuerst Jahr, Monat, Tage des Monats, Monatsgehälter und Stundenlohn; dann die Gesamtstunden für jede Arbeitsart, mit dem prozentualen Zuschlag, wo vorgesehen. Die voreingestellten Werte sind ein Beispiel: ändern Sie alles, was Sie brauchen.",
+sec_core:"Jahr, Zeitraum und Vergütung", sec_tipi:"Stunden je Arbeitsart", sec_con:"Sozialabgaben und Zusatzsteuern", sec_det:"Abzüge und Optionen", core_hint:"Geben Sie der Reihe nach ein: Jahr, Monat, Tage des Monats und Monatsgehälter; dann den Stundenlohn. Die Tage des Monats werden automatisch ausgefüllt, wenn Sie Monat oder Jahr ändern.", tipi_hint:"Geben Sie die Gesamtstunden jeder Arbeitsart an. Feiertagsarbeit wird zum normalen Stundenlohn ohne Zuschlag bezahlt; die anderen Arten verwenden den prozentualen Zuschlag neben den Stunden.",
 opt_lead:"Lassen Sie 0 oder unverändert, wenn es Sie nicht betrifft: es verfeinert nur die Berechnung.",
-l_po:"Ordentlicher Stundenlohn", u_po:"Euro pro Stunde (z. B. 6,80)",
-l_ho:"Ordentliche Arbeitsstunden im Monat", u_ho:"Stunden (z. B. 165)",
-l_ms:"Überstundenzuschlag", u_ms:"Prozentsatz auf den Stundenlohn (z. B. 30)",
-l_hs:"Geleistete Überstunden", u_hs:"Stunden (0, falls keine)",
+l_po:"Stundenlohn", u_po:"Euro pro Stunde (z. B. 12,00)",
+l_ho:"Ordinäre Arbeit — Gesamtstunden", u_ho:"Stunden (z. B. 165)",
+l_ay:"Jahr", u_ay:"steuert die Februartage und die Überschriften (Steuernormen 2026)",
+l_hf:"Feiertagsarbeit — Gesamtstunden", u_hf:"Stunden: bezahlt zum normalen Stundenlohn, ohne Zuschlag", l_hfu:"Arbeit außer Haus — Gesamtstunden", u_hfu:"Stunden", l_mfu:"Zuschlag außer Haus", u_mfu:"Prozentsatz des Stundenlohns (z. B. 35)", l_hn:"Nachtarbeit — Gesamtstunden", u_hn:"Stunden", l_mn:"Zuschlag Nachtarbeit", u_mn:"Prozentsatz des Stundenlohns", l_hsf:"Vertretungen an Feiertagen — Gesamtstunden", u_hsf:"Stunden", l_msf:"Zuschlag Feiertagsvertretungen", u_msf:"Prozentsatz des Stundenlohns", l_hso:"Ordinäre Vertretungen — Gesamtstunden", u_hso:"Stunden", l_mso:"Zuschlag ordentliche Vertretungen", u_mso:"Prozentsatz des Stundenlohns",
 l_mese:"Monat der Lohnabrechnung", u_mese:"wird für den Titel und die voreingestellten Tage verwendet",
 l_gg:"Tage des Monats", u_gg:"Tage (Voreinstellung: Kalendertage des gewählten Monats; die Jahresabzüge werden anteilig nach Tagen auf 365 verteilt)",
 l_nm:"Monatszahlungen", u_nm:"12, 13 oder 14 Monatszahlungen",
@@ -701,22 +721,22 @@ tc_ind:"Unbefristeter Vertrag", tc_det:"Befristeter Vertrag",
 l_eta65:"Ich bin 65 Jahre oder älter", h_eta65:"der Abzugsbonus von 65 Euro gilt bei Einkommen zwischen 25.000 und 35.000 Euro",
 l_cigs:"Betrieb in Kurzarbeitsfonds (CIGS)", h_cigs:"der zusätzliche Beitragssatz von 0,30 % wird addiert",
 l_min:"INPS-Mindestwert auf die Beitragsbemessungsgrundlage", h_min:"in der Jahresprojektion wird die Grundlage auf 58,13 € je Tag angehoben (nur bei sehr niedrigem Lohn relevant; die Excel-Datei wendet ihn nicht an)",
-l_dud:"Den weiteren Abzug anwenden (Haushaltsgesetz 2025)", h_dud:"1.000 Euro pro Jahr bis 32.000 Euro Einkommen, abnehmend bis 40.000 Euro",
+l_dud:"Den weiteren Abzug anwenden (Haushaltsgesetz 2025)", h_dud:"1.000 Euro pro Jahr, fest wie in der Datei «retribuzione netta», auf die Tage des Monats verteilt; deaktivieren, wenn er nicht zutrifft",
 l_si:"Die Ergänzungssumme anwenden (wie in der Excel-Datei)", h_si:"Prozentsatz des steuerpflichtigen Lohns bei niedrigen Einkommen: 7,1 % bis 8.500 €, 5,3 % bis 15.000 €, 4,8 % bis 20.000 €; es ist eine nicht gesetzliche Annahme, Sie können sie ausschalten",
 l_sirate:"Individueller Prozentsatz der Ergänzungssumme", u_sirate:"leer lassen für den automatischen Prozentsatz je Steuerzone",
-err_required:"Bitte füllen Sie die markierten Felder aus: Stundenlohn, ordentliche Stunden, Tage des Monats.",
+err_required:"Füllen Sie die markierten Felder aus: Stundenlohn, ordnäre Stunden, Tage des Monats.",
 err_generic:"Prüfen Sie die eingegebenen Werte: Sie müssen Zahlen größer oder gleich null sein.",
 res_meta:"{0} · Abrechnungsmonat: {1} {2} · Jeder Schritt zeigt die Formel und Ihre Zahlen.",
-s1t:"Lohn für die ordentlichen Stunden", s1e:"Die Vergütung der ordentlichen Stunden ergibt sich aus dem Stundenlohn multipliziert mit den im Monat gearbeiteten ordentlichen Stunden.",
-s2t:"Zuschlag und Überstunden-Stundenlohn", s2e:"Überstunden werden mit einem prozentualen Zuschlag auf den ordentlichen Stundenlohn bezahlt: der Überstunden-Stundenlohn ist der Stundenlohn plus der Zuschlag.",
-s3t:"Lohn für die Überstunden", s3e:"Die Multiplikation des Überstunden-Stundenlohns mit den Überstunden ergibt die monatliche Gesamtvergütung für die Überstunden.",
-s4t:"Monatliches Bruttogehalt (Beitragsbemessungsgrundlage)", s4e:"Das Monatsbrutto ist die Summe aus ordentlichen und Überstunden: es ist zugleich die Basis für die Sozialversicherungsbeiträge des Arbeitnehmers.",
+s1t:"Vergütung der ordnären Stunden", s1e:"Die Vergütung der ordnären Arbeit ist der Stundenlohn multipliziert mit den Gesamtstunden des Monats.",
+s2t:"Vergütung der Feiertagsarbeit", s2e:"Feiertagsarbeit wird zum normalen Stundenlohn ohne Zuschlag bezahlt: Stundenlohn × Gesamtstunden der Feiertage.",
+s3t:"Höherer Stundenlohn der anderen Arbeitsarten", s3e:"Außer Haus, Nacht, Feiertags- und ordnäre Vertretungen werden mit dem angegebenen prozentualen Zuschlag bezahlt: Stundenlohn mit Zuschlag = Stundenlohn × (1 + Zuschlag / 100).",
+s4t:"Bruttomonatsvergütung (beitragspflichtige Basis)", s4e:"Für jede Arbeitsart ist die Vergütung die Gesamtstunden multipliziert mit dem Stundenlohn (mit Zuschlag, wo vorgesehen): die Bruttomonatsvergütung ist die Summe aller Arbeitsarten und die Basis der Arbeitnehmerbeiträge.",
 s5t:"Beiträge zur Last des Arbeitnehmers", s5e:"Auf das Brutto wird der Steuerprozentsatz der Beiträge angewendet (9,19 % für Standardarbeitnehmer, 5,84 % für die Ausbildungszeit); bei CIGS kommt 0,30 % hinzu.",
 s6t:"Monatliches steuerpflichtiges Einkommen", s6e:"Das steuerpflichtige Einkommen ist das Brutto minus Beiträge: es ist die Basis, auf der IRPEF und Zuschlagssteuern berechnet werden.",
 s7t:"Jährliche Einkommenszone (Projektion)", s7e:"Die IRPEF-Zonen sind jährlich: das monatliche steuerpflichtige Einkommen wird über die Monatszahlungen auf das Jahr projiziert, danach werden die jährlich abzugsfähigen Aufwendungen abgezogen.",
 s8t:"Jährliche Bruttoeinkommensteuer", s8e:"IRPEF-Zonen 2026: 23 % bis 28.000 €, 33 % von 28.000 bis 50.000 €, 43 % über 50.000 €. Jede Zone besteuert nur den Einkommensanteil, der ihr gehört.",
 s9t:"Jährlicher Arbeitnehmerabzug", s9e:"Der Abzug 2026: 1.955 € bis 15.000 € Einkommen; zwischen 15.000 und 28.000 € sinkt er progressiv Richtung 1.910 €; zwischen 28.000 und 50.000 € sinkt er weiter bis null. Ab 65 Jahren kommen 65 € hinzu, zwischen 25.000 und 35.000 € Einkommen.",
-s10t:"Jährlicher weiterer Abzug", s10e:"Das Haushaltsgesetz 2025 fügt 1.000 Euro Abzug bis 32.000 € Einkommen hinzu; zwischen 32.000 und 40.000 € nimmt er progressiv bis null ab.",
+s10t:"Weitere Jahresabzüge", s10e:"Wie in der Datei «retribuzione netta»: 1.000 Euro pro Jahr, wenn das Kontrollkästchen aktiv ist, unabhängig vom Einkommen, auf die Tage des Monats verteilt.",
 s11t:"Abzüge, auf den Monat verteilt", s11e:"Wie in der Referenz-Excel-Datei werden die Jahresabzüge anteilig nach den Tagen des Monats auf 365 verteilt; dazu kommen Abzüge für Angehörige und andere monatliche Abzüge.",
 s12t:"Brutto-IRPEF des Monats", s12e:"Die projizierte jährliche Bruttosteuer wird auf den Monat im Verhältnis seiner Tage zu 365 verteilt: das ist der monatliche Bruttoabzug, wie in der Datei \"retribuzione netta\".", s12bt:"Netto-IRPEF des Monats (brutto − Arbeitnehmerabzüge)", s12be:"Sie ist die Differenz zwischen der Bruttosteuer des Monats und den Arbeitnehmerabzügen des Monats. Für viele Menschen ist sie die \"echte Einkommensteuer\": der weitere Abzug, Abzüge für Angehörige und die ergänzende Leistung gehören nicht dazu, sie folgen im nächsten Schritt.",
 s13t:"Ergänzende Leistung", s13e:"Bei niedrigen Einkommen gewährt der Staat die ergänzende Leistung: bis zu 1.200 € pro Jahr, wenn die Abzüge die Bruttosteuer übersteigen; bis 15.000 € Einkommen steht sie in voller Höhe zu, wenn die Bruttosteuer den um 75 € verminderten Abzug übersteigt.",
@@ -788,7 +808,7 @@ f_in_alc:"Brutto-Vorausrate laufendes Jahr (inkl. 1% Zuschlag)", f_in_saldo:"INA
 log_hdr_pmn:"Gehaltsabrechnungs-/IRPEF-Berechnungen", log_hdr_inail:"Berechnungen der INAIL-Nettorate"
 };
 I18N.nl = {
-btn_continue:"Doorgaan", btn_back:"Terug", btn_calc:"Berekenen", btn_example:"Voorbeeld laden (Excel-bestand \"total busta paga\")",
+btn_continue:"Doorgaan", btn_back:"Terug", btn_calc:"Berekenen", btn_example:"Voorbeeld laden (Excelbestand \"retribuzione netta\")",
 btn_new:"Nieuwe berekening", btn_print:"Afdrukken", btn_showall:"Alle stappen direct tonen",
 btn_csvit:"Italiaanse CSV downloaden", btn_csvstd:"Standaard CSV downloaden", btn_golog:"Naar het logboek",
 btn_clear:"Logboek leegmaken", btn_send:"E-mail voorbereiden", btn_copy:"Tekst kopiëren", btn_close:"Sluiten", btn_save:"Voorkeuren opslaan",
@@ -798,13 +818,13 @@ mode_lbl:"Wat wilt u berekenen?",
 opt_irpef:"De netto IRPEF berekenen", opt_dld:"De werknemersaftrekken berekenen", opt_pmn:"Het nettoloon berekenen",
 mode_hint:"U kunt het doel op elk moment wijzigen: de gegevens blijven in het formulier staan.",
 privacy:"Privacy: de berekening gebeurt volledig op uw apparaat. Er worden geen gegevens via het netwerk verstuurd; voorkeuren en geschiedenis blijven in uw browser en zijn op elk moment te wissen.",
-form_title:"Voer uw gegevens in", form_lead:"Onmisbare gegevens voor de berekening. De vooringevulde waarden zijn slechts een voorbeeld: pas alles aan zoals u nodig hebt.",
-sec_core:"Onmisbare gegevens", sec_opt:"Optionele gegevens",
+form_title:"Voer uw gegevens in", form_lead:"Stap voor stap begeleid: eerst jaar, maand, dagen van de maand, maandelijkse termijnen en het uurtarief; daarna het totaal aantal uren per type werk, met de percentuele toeslag waar van toepassing. De vooringevulde waarden zijn een voorbeeld: wijzig alles wat je nodig hebt.",
+sec_core:"Jaar, periode en vergoeding", sec_tipi:"Uren per type werk", sec_con:"Bijdragen en aanvullende belastingen", sec_det:"Aftrekposten en opties", core_hint:"Voer in volgorde in: jaar, maand, dagen van de maand en maandelijkse termijnen; daarna het uurtarief. De dagen van de maand worden automatisch ingevuld als je maand of jaar wijzigt.", tipi_hint:"Vul het totaal aantal uren per type in. Feestdagwerk wordt betaald op het normale uurtarief, zonder toeslag; de andere types gebruiken de percentuele toeslag naast de uren.",
 opt_lead:"Laat 0 of ongewijzigd als het niet op u van toepassing is: het verfijnt alleen de berekening.",
-l_po:"Gewoon uurtarief", u_po:"euro per uur (bv. 6,80)",
-l_ho:"Gewone gewerkte uren in de maand", u_ho:"uren (bv. 165)",
-l_ms:"Overurenopslag", u_ms:"percentage op het uurtarief (bv. 30)",
-l_hs:"Gewerkte overuren", u_hs:"uren (0 indien geen)",
+l_po:"Uurtarief", u_po:"euro per uur (bijv. 12,00)",
+l_ho:"Ordinair werk — totaal uren", u_ho:"uren (bijv. 165)",
+l_ay:"Jaar", u_ay:"bepaalt de dagen van februari en de koppen (fiscale parameters 2026)",
+l_hf:"Feestdagwerk — totaal uren", u_hf:"uren: betaald op het normale uurtarief, zonder toeslag", l_hfu:"Werk buitenshuis — totaal uren", u_hfu:"uren", l_mfu:"Toeslag buitenshuis", u_mfu:"percentage van het uurtarief (bijv. 35)", l_hn:"Nachtwerk — totaal uren", u_hn:"uren", l_mn:"Toeslag nachtwerk", u_mn:"percentage van het uurtarief", l_hsf:"Vervangingen op feestdagen — totaal uren", u_hsf:"uren", l_msf:"Toeslag vervangingen feestdagen", u_msf:"percentage van het uurtarief", l_hso:"Ordinaire vervangingen — totaal uren", u_hso:"uren", l_mso:"Toeslag ordinaire vervangingen", u_mso:"percentage van het uurtarief",
 l_mese:"Maand van het loonstrookje", u_mese:"gebruikt voor de titel en de standaarddagen",
 l_gg:"Dagen van de maand", u_gg:"dagen (standaard: kalenderdagen van de gekozen maand; jaarlijkse aftrekken worden naar rato van de dagen over 365 verdeeld)",
 l_nm:"Maandbetalingen", u_nm:"12, 13 of 14 maandbetalingen",
@@ -819,22 +839,22 @@ tc_ind:"Contract voor onbepaalde tijd", tc_det:"Contract voor bepaalde tijd",
 l_eta65:"Ik ben 65 jaar of ouder", h_eta65:"de extra aftrek van 65 euro geldt bij inkomen tussen 25.000 en 35.000 euro",
 l_cigs:"Bedrijf in looncompensatiefonds (CIGS)", h_cigs:"het extra premiestarief van 0,30% wordt toegevoegd",
 l_min:"INPS-minimum op de premiegrondslag", h_min:"in de jaarprojectie wordt de grondslag verhoogd naar €58,13 per dag (alleen relevant bij zeer lage lonen; het Excelbestand past het niet toe)",
-l_dud:"De verdere aftrek toepassen (Begrotingswet 2025)", h_dud:"1.000 euro per jaar tot 32.000 euro inkomen, aflopend tot 40.000 euro",
+l_dud:"De verdere aftrek toepassen (Begrotingswet 2025)", h_dud:"1.000 euro per jaar, vast zoals in het bestand «retribuzione netta», verdeeld over de dagen van de maand; schakel uit als het niet van toepassing is",
 l_si:"De aanvullende som toepassen (zoals in het Excel-bestand)", h_si:"percentage van het belastbare loon bij lage inkomens: 7,1% tot €8.500, 5,3% tot €15.000, 4,8% tot €20.000; het is een niet-wettelijke aanname, u kunt hem uitschakelen",
 l_sirate:"Aangepast percentage van de aanvullende som", u_sirate:"leeg laten voor het automatische percentage per schijf",
-err_required:"Vul de aangegeven velden in: uurtarief, gewone uren, dagen van de maand.",
+err_required:"Vul de aangegeven velden in: uurtarief, ordinare uren, dagen van de maand.",
 err_generic:"Controleer de ingevoerde waarden: het moeten getallen groter dan of gelijk aan nul zijn.",
 res_meta:"{0} · Loonstrookmaand: {1} {2} · Elke stap toont de formule en uw cijfers.",
-s1t:"Loon voor de gewone uren", s1e:"De vergoeding voor de gewone uren is het uurtarief vermenigvuldigd met de in de maand gewerkte gewone uren.",
-s2t:"Opslag en overuren-uurtarief", s2e:"Overuren worden betaald met een percentage-opslag op het gewone uurtarief: het overuren-uurtarief is het uurtarief plus de opslag.",
-s3t:"Loon voor de overuren", s3e:"Het overuren-uurtarief vermenigvuldigd met de overuren geeft de totale maandvergoeding voor de overuren.",
-s4t:"Maandbrutoloon (premiegrondslag)", s4e:"Het maandbruto is de som van gewone uren en overuren: het is ook de basis voor de socialezekerheidspremies van de werknemer.",
+s1t:"Vergoeding ordinare uren", s1e:"De vergoeding voor ordinair werk is het uurtarief maal het totaal ordinare uren in de maand.",
+s2t:"Vergoeding feestdagwerk", s2e:"Feestdagwerk wordt betaald op het normale uurtarief, zonder toeslag: uurtarief × totaal feestdagenuren.",
+s3t:"Verhoogd uurtarief van de andere types", s3e:"Buitenshuis, nacht, feestdag- en ordinaire vervangingen worden betaald met de aangegeven percentuele toeslag: verhoogd uurtarief = uurtarief × (1 + toeslag / 100).",
+s4t:"Bruto maandvergoeding (bijdragende grondslag)", s4e:"Voor elk type is de vergoeding het totaal aantal uren maal het uurtarief (verhoogd waar van toepassing): de bruto maandvergoeding is de som van alle types en de grondslag van de werknemersbijdragen.",
 s5t:"Werknemerspremies", s5e:"Op het bruto wordt het belastingpercentage van de premies toegepast (9,19% voor standaardwerknemers, 5,84% voor de leerperiode); met het bedrijf in CIGS komt er 0,30% bij.",
 s6t:"Maandelijks belastbaar loon", s6e:"Het belastbare loon is het bruto minus de premies: het is de basis waarop IRPEF en toeslagbelastingen worden berekend.",
 s7t:"Jaarschijf van het inkomen (projectie)", s7e:"De IRPEF-schijven zijn jaarlijks: het maandelijks belastbare loon wordt over het jaar geprojecteerd door het te vermenigvuldigen met de maandbetalingen, daarna worden de jaarlijks aftrekbare kosten afgetrokken.",
 s8t:"Jaarlijkse brutobelasting (IRPEF)", s8e:"IRPEF-schijven 2026: 23% tot €28.000, 33% van €28.000 tot €50.000, 43% boven €50.000. Elke schijf belast alleen het inkomensdeel dat erbij hoort.",
 s9t:"Jaarlijkse werknemersaftrek", s9e:"De aftrek 2026: €1.955 tot €15.000 inkomen; tussen €15.000 en €28.000 daalt hij geleidelijk richting €1.910; tussen €28.000 en €50.000 daalt hij verder tot nul. Vanaf 65 jaar komen er €65 bij tussen €25.000 en €35.000 inkomen.",
-s10t:"Jaarlijkse verdere aftrek", s10e:"De Begrotingswet 2025 voegt €1.000 aftrek toe tot €32.000 inkomen; tussen €32.000 en €40.000 neemt hij geleidelijk af tot nul.",
+s10t:"Aanvullende jaarlijkse aftrek", s10e:"Zoals in het bestand «retribuzione netta»: 1.000 euro per jaar als het vakje actief is, ongeacht het inkomen, verdeeld over de dagen van de maand.",
 s11t:"Aftrekken over de maand verdeeld", s11e:"Zoals in het referentie-Excelbestand worden de jaarlijkse aftrekken naar rato van de dagen van de maand over 365 verdeeld, en worden aftrekken voor gezinsleden en andere maandelijkse aftrekken opgeteld.",
 s12t:"Bruto-IRPEF van de maand", s12e:"De geprojecteerde jaarlijkse brutobelasting wordt over de maand verdeeld naar verhouding van zijn dagen op 365: dat is de maandelijkse brutoinhouding, zoals in het bestand \"retribuzione netta\".", s12bt:"Netto-IRPEF van de maand (bruto − werknemersaftrek)", s12be:"Het is het verschil tussen de brutobelasting van de maand en de werknemersaftrek van de maand. Voor veel mensen is dit de \"echte inkomstenbelasting\": de aanvullende aftrek, aftrekken voor gezinsleden en de aanvullende regeling horen er niet bij, ze volgen in de volgende stap.",
 s13t:"Aanvullende regeling", s13e:"Bij lage inkomens verleent de Staat de aanvullende regeling: tot €1.200 per jaar wanneer de aftrekken de brutobelasting overtreffen; tot €15.000 inkomen komt hij volledig toe wanneer de brutobelasting de met €75 verminderde aftrek overtreft.",
@@ -906,7 +926,7 @@ f_in_alc:"Bruto-voorschot lopend jaar (incl. 1% toeslag)", f_in_saldo:"INAIL-sal
 log_hdr_pmn:"Loonstrook-/IRPEF-berekeningen", log_hdr_inail:"Berekeningen nette INAIL-termijn"
 };
 I18N.es = {
-btn_continue:"Continuar", btn_back:"Volver", btn_calc:"Calcular", btn_example:"Cargar ejemplo (archivo Excel \"total busta paga\")",
+btn_continue:"Continuar", btn_back:"Volver", btn_calc:"Calcular", btn_example:"Cargar ejemplo (archivo Excel \"retribuzione netta\")",
 btn_new:"Nuevo cálculo", btn_print:"Imprimir", btn_showall:"Mostrar de inmediato todos los pasos",
 btn_csvit:"Descargar CSV italiano", btn_csvstd:"Descargar CSV estándar", btn_golog:"Ir al registro",
 btn_clear:"Vaciar registro", btn_send:"Preparar correo", btn_copy:"Copiar texto", btn_close:"Cerrar", btn_save:"Guardar preferencias",
@@ -916,13 +936,13 @@ mode_lbl:"¿Qué quieres calcular?",
 opt_irpef:"Calcular el IRPEF neto", opt_dld:"Calcular las deducciones por trabajo dependiente", opt_pmn:"Calcular la paga neta",
 mode_hint:"Puedes cambiar el objetivo en cualquier momento: los datos permanecen en el formulario.",
 privacy:"Privacidad: el cálculo se realiza íntegramente en tu dispositivo. No se envía ningún dato por la red; las preferencias y el historial permanecen en tu navegador y puedes borrarlos en cualquier momento.",
-form_title:"Introduce tus datos", form_lead:"Datos imprescindibles para el cálculo. Los valores prellenados son solo un ejemplo: modifica todo lo que necesites.",
-sec_core:"Datos imprescindibles", sec_opt:"Datos opcionales",
+form_title:"Introduce tus datos", form_lead:"Guía paso a paso: primero año, mes, días del mes, mensualidades y retribución por hora; después el total de horas de cada tipo de trabajo, con el porcentaje de mayoración si se prevé. Los valores prellenados son un ejemplo: modifica todo lo que necesites.",
+sec_core:"Año, periodo y retribución", sec_tipi:"Horas por tipo de trabajo", sec_con:"Cotizaciones y recargos", sec_det:"Deducciones y opciones", core_hint:"Introduce en orden: año, mes, días del mes y mensualidades; después la retribución por hora. Los días del mes se completan solos al cambiar de mes o de año.", tipi_hint:"Indica el total de horas de cada tipo. El trabajo en festivos se paga a la retribución por hora estándar, sin mayoración; los demás tipos usan el porcentaje de mayoración indicado junto a las horas.",
 opt_lead:"Deja 0 o sin cambios si no te afecta: solo sirve para afinar el cálculo.",
-l_po:"Salario horario ordinario", u_po:"euros por hora (p. ej. 6,80)",
-l_ho:"Horas ordinarias trabajadas en el mes", u_ho:"horas (p. ej. 165)",
-l_ms:"Plus de horas extraordinarias", u_ms:"porcentaje sobre el salario horario (p. ej. 30)",
-l_hs:"Horas extraordinarias trabajadas", u_hs:"horas (0 si no hay)",
+l_po:"Retribución por hora", u_po:"euros por hora (ej. 12,00)",
+l_ho:"Trabajo ordinario — total horas", u_ho:"horas (ej. 165)",
+l_ay:"Año", u_ay:"rige los días de febrero y los encabezados (parámetros fiscales 2026)",
+l_hf:"Trabajo en festivos — total horas", u_hf:"horas: se pagan a la retribución por hora estándar, sin mayoración", l_hfu:"Trabajo fuera de sede — total horas", u_hfu:"horas", l_mfu:"Mayoración fuera de sede", u_mfu:"porcentaje sobre la retribución por hora (ej. 35)", l_hn:"Trabajo nocturno — total horas", u_hn:"horas", l_mn:"Mayoración nocturno", u_mn:"porcentaje sobre la retribución por hora", l_hsf:"Coberturas en festivos — total horas", u_hsf:"horas", l_msf:"Mayoración coberturas festivos", u_msf:"porcentaje sobre la retribución por hora", l_hso:"Coberturas ordinarias — total horas", u_hso:"horas", l_mso:"Mayoración coberturas ordinarias", u_mso:"porcentaje sobre la retribución por hora",
 l_mese:"Mes de la nómina", u_mese:"se usa para el título y para los días predeterminados",
 l_gg:"Días del mes", u_gg:"días (predeterminados: días de calendario del mes elegido; las deducciones anuales se reparten en proporción a los días sobre 365)",
 l_nm:"Pagas mensuales", u_nm:"12, 13 o 14 pagas",
@@ -937,22 +957,22 @@ tc_ind:"Contrato indefinido", tc_det:"Contrato de duración determinada",
 l_eta65:"Tengo 65 años o más", h_eta65:"la majoración de la deducción de 65 euros se aplica con rentas entre 25.000 y 35.000 euros",
 l_cigs:"Empresa en fondo de regulación de empleo (CIGS)", h_cigs:"se añade el tipo de cotización adicional del 0,30%",
 l_min:"Mínimo INPS sobre la base de cotización", h_min:"en la proyección anual la base se eleva a 58,13 € al día (solo relevante con salarios muy bajos; el archivo Excel no lo aplica)",
-l_dud:"Aplicar la deducción adicional (Ley de Presupuestos 2025)", h_dud:"1.000 euros anuales hasta 32.000 euros de renta, decreciente hasta 40.000 euros",
+l_dud:"Aplicar la deducción adicional (Ley de Presupuestos 2025)", h_dud:"1.000 euros anuales, fijos como en el archivo «retribuzione netta», repartidos entre los días del mes; desactívalos si no te corresponden",
 l_si:"Aplicar la suma integrativa (como en el archivo Excel)", h_si:"porcentaje del base imponible para rentas bajas: 7,1% hasta 8.500 €, 5,3% hasta 15.000 €, 4,8% hasta 20.000 €; es una hipótesis no legal, puedes desactivarla",
 l_sirate:"Porcentaje personalizado de la suma integrativa", u_sirate:"déjalo vacío para usar el porcentaje automático por tramo",
-err_required:"Rellena los campos indicados: salario horario, horas ordinarias, días del mes.",
+err_required:"Rellena los campos indicados: retribución por hora, horas ordinarias, días del mes.",
 err_generic:"Comprueba los valores introducidos: deben ser números mayores o iguales a cero.",
 res_meta:"{0} · Nómina del mes: {1} {2} · Cada paso muestra la fórmula y tus números.",
-s1t:"Salario de las horas ordinarias", s1e:"La retribución de las horas ordinarias se obtiene multiplicando el salario horario por las horas ordinarias trabajadas en el mes.",
-s2t:"Plus y salario horario de las horas extraordinarias", s2e:"Las horas extraordinarias se pagan con un plus en porcentaje sobre el salario horario ordinario: el salario horario de las extraordinarias es el salario horario más el plus.",
-s3t:"Salario de las horas extraordinarias", s3e:"Multiplicando el salario horario de las extraordinarias por las horas extraordinarias se obtiene la retribución total de las horas extraordinarias del mes.",
-s4t:"Salario bruto mensual (base de cotización)", s4e:"El salario bruto del mes es la suma de las horas ordinarias y de las extraordinarias: también es la base sobre la que se calculan las cotizaciones del trabajador.",
+s1t:"Pago de las horas ordinarias", s1e:"La retribución del trabajo ordinario se obtiene multiplicando la retribución por hora por el total de horas ordinarias del mes.",
+s2t:"Pago del trabajo en festivos", s2e:"El trabajo en festivos se paga a la retribución por hora estándar, sin mayoración: retribución por hora × total de horas festivas.",
+s3t:"Retribución por hora con mayoración de los demás tipos", s3e:"Fuera de sede, nocturno, coberturas en festivos y coberturas ordinarias se pagan con el porcentaje de mayoración indicado: retribución mayorada = retribución por hora × (1 + mayoración / 100).",
+s4t:"Pago bruto mensual (base de cotización)", s4e:"Para cada tipo, el pago es el total de horas multiplicado por la retribución por hora (mayorada si se prevé): el pago bruto del mes es la suma de todos los tipos y es la base de las cotizaciones del trabajador.",
 s5t:"Cotizaciones a cargo del trabajador", s5e:"Sobre el bruto se aplica el porcentaje de tributación contributiva (9,19% para empleados estándar, 5,84% para el aprendizaje); si la empresa está en CIGS se añade el 0,30%.",
 s6t:"Base imponible mensual", s6e:"La base imponible es el bruto menos las cotizaciones: es la base sobre la que se calculan el IRPEF y los adicionales.",
 s7t:"Tramo anual de renta (proyección)", s7e:"Los tramos del IRPEF son anuales: se proyecta el imponible mensual sobre el año multiplicándolo por las pagas, y después se restan los gastos deducibles anuales.",
 s8t:"IRPEF bruto anual", s8e:"Tramos IRPEF 2026: 23% hasta 28.000 €, 33% de 28.000 a 50.000 €, 43% más de 50.000 €. Cada tramo grava solo la parte de renta que le corresponde.",
 s9t:"Deducción anual por trabajo dependiente", s9e:"La deducción 2026: 1.955 € hasta 15.000 € de renta; entre 15.000 y 28.000 € baja progresivamente hacia 1.910 €; entre 28.000 y 50.000 € sigue bajando hasta cero. Con 65 años cumplidos se añaden 65 € entre 25.000 y 35.000 € de renta.",
-s10t:"Deducción adicional anual", s10e:"La Ley de Presupuestos 2025 añade 1.000 euros de deducción hasta 32.000 € de renta; entre 32.000 y 40.000 € decrece progresivamente hasta anularse.",
+s10t:"Deducción anual adicional", s10e:"Como en el archivo «retribuzione netta»: 1.000 euros anuales cuando la casilla está activa, con independencia de la renta, repartidos entre los días del mes.",
 s11t:"Deducciones repartidas en el mes", s11e:"Como en el archivo Excel de referencia, las deducciones anuales se reparten en el mes en proporción a los días del mes sobre 365, y se suman las deducciones por familiares y otras deducciones mensuales.",
 s12t:"IRPEF bruto del mes", s12e:"El IRPEF bruto anual proyectado se reparte en el mes en proporción a sus días sobre 365: es la retención bruta del mes, como en el archivo \"retribuzione netta\".", s12bt:"IRPEF neto del mes (bruto − deducciones del trabajo dependiente)", s12be:"Es la diferencia entre el IRPEF bruto del mes y las deducciones del trabajo dependiente del mes. Para muchas personas es el \"verdadero impuesto IRPEF\": la deducción adicional, las deducciones por familiares y el tratamiento integrativo no forman parte de ella, entran en el paso siguiente.",
 s13t:"Tratamiento integrativo", s13e:"Para rentas bajas el Estado reconoce el tratamiento integrativo: hasta 1.200 € anuales cuando las deducciones superan el impuesto bruto; hasta 15.000 € de renta se percibe íntegro cuando el impuesto bruto supera la deducción reducida en 75 €.",
@@ -1024,7 +1044,7 @@ f_in_alc:"Anticipo bruto año en curso (recargo 1% incluido)", f_in_saldo:"Saldo
 log_hdr_pmn:"Cálculos de nómina / IRPEF", log_hdr_inail:"Cálculos de la cuota INAIL neta"
 };
 I18N.pt = {
-btn_continue:"Continuar", btn_back:"Voltar", btn_calc:"Calcular", btn_example:"Carregar exemplo (ficheiro Excel \"total busta paga\")",
+btn_continue:"Continuar", btn_back:"Voltar", btn_calc:"Calcular", btn_example:"Carregar exemplo (ficheiro Excel \"retribuzione netta\")",
 btn_new:"Novo cálculo", btn_print:"Imprimir", btn_showall:"Mostrar de imediato todos os passos",
 btn_csvit:"Descarregar CSV italiano", btn_csvstd:"Descarregar CSV padrão", btn_golog:"Ir para o registo",
 btn_clear:"Limpar registo", btn_send:"Preparar e-mail", btn_copy:"Copiar texto", btn_close:"Fechar", btn_save:"Guardar preferências",
@@ -1034,13 +1054,13 @@ mode_lbl:"O que queres calcular?",
 opt_irpef:"Calcular o IRPEF líquido", opt_dld:"Calcular as deduções por trabalho dependente", opt_pmn:"Calcular a paga líquida",
 mode_hint:"Podes mudar o objetivo a qualquer momento: os dados permanecem no formulário.",
 privacy:"Privacidade: o cálculo acontece inteiramente no teu dispositivo. Nenhum dado é enviado pela rede; as preferências e o histórico ficam no navegador e podes apagá-los a qualquer momento.",
-form_title:"Introduz os teus dados", form_lead:"Dados indispensáveis para o cálculo. Os valores pré-preenchidos são apenas um exemplo: modifica tudo o que precisares.",
-sec_core:"Dados indispensáveis", sec_opt:"Dados facultativos",
+form_title:"Introduz os teus dados", form_lead:"Guia passo a passo: primeiro ano, mês, dias do mês, mensalidades e retribuição por hora; depois o total de horas de cada tipo de trabalho, com a percentagem de acréscimo se prevista. Os valores pré-preenchidos são um exemplo: altere tudo o que precisar.",
+sec_core:"Ano, período e retribuição", sec_tipi:"Horas por tipo de trabalho", sec_con:"Contribuições e acréscimos", sec_det:"Deduções e opções", core_hint:"Introduza por ordem: ano, mês, dias do mês e mensalidades; depois a retribuição por hora. Os dias do mês preenchem-se automaticamente ao mudar de mês ou de ano.", tipi_hint:"Indique o total de horas de cada tipo. O trabalho em feriados é pago à retribuição por hora padrão, sem acréscimo; os outros tipos usam a percentagem de acréscimo indicada junto às horas.",
 opt_lead:"Deixa 0 ou inalterado se não te disser respeito: serve apenas para refinar o cálculo.",
-l_po:"Salário horário ordinário", u_po:"euros por hora (p. ex. 6,80)",
-l_ho:"Horas ordinárias trabalhadas no mês", u_ho:"horas (p. ex. 165)",
-l_ms:"Acréscimo de horas extraordinárias", u_ms:"percentagem sobre o salário horário (p. ex. 30)",
-l_hs:"Horas extraordinárias trabalhadas", u_hs:"horas (0 se não houver)",
+l_po:"Retribuição por hora", u_po:"euros por hora (ex. 12,00)",
+l_ho:"Trabalho ordinário — total horas", u_ho:"horas (ex. 165)",
+l_ay:"Ano", u_ay:"rege os dias de fevereiro e os cabeçalhos (parâmetros fiscais 2026)",
+l_hf:"Trabalho em feriados — total horas", u_hf:"horas: pagas à retribuição por hora padrão, sem acréscimo", l_hfu:"Trabalho fora da sede — total horas", u_hfu:"horas", l_mfu:"Acréscimo fora da sede", u_mfu:"percentagem da retribuição por hora (ex. 35)", l_hn:"Trabalho noturno — total horas", u_hn:"horas", l_mn:"Acréscimo noturno", u_mn:"percentagem da retribuição por hora", l_hsf:"Substituições em feriados — total horas", u_hsf:"horas", l_msf:"Acréscimo substituições feriados", u_msf:"percentagem da retribuição por hora", l_hso:"Substituições ordinárias — total horas", u_hso:"horas", l_mso:"Acréscimo substituições ordinárias", u_mso:"percentagem da retribuição por hora",
 l_mese:"Mês do recibo de vencimento", u_mese:"usado para o título e para os dias predefinidos",
 l_gg:"Dias do mês", u_gg:"dias (predefinidos: dias do calendário do mês escolhido; as deduções anuais repartem-se em proporção aos dias sobre 365)",
 l_nm:"Prestações mensais", u_nm:"12, 13 ou 14 prestações",
@@ -1055,22 +1075,22 @@ tc_ind:"Contrato sem termo", tc_det:"Contrato a termo",
 l_eta65:"Tenho 65 anos ou mais", h_eta65:"o acréscimo de dedução de 65 euros aplica-se com rendimento entre 25.000 e 35.000 euros",
 l_cigs:"Empresa em fundo de compensação salarial (CIGS)", h_cigs:"acrescenta-se a taxa contributiva de 0,30%",
 l_min:"Mínimo INPS na base contributiva", h_min:"na projeção anual a base é elevada a 58,13 € por dia (relevante apenas para salários muito baixos; o ficheiro Excel não o aplica)",
-l_dud:"Aplicar a dedução adicional (Lei do Orçamento 2025)", h_dud:"1.000 euros anuais até 32.000 euros de rendimento, decrescente até 40.000 euros",
+l_dud:"Aplicar a dedução adicional (Lei do Orçamento 2025)", h_dud:"1.000 euros anuais, fixos como no ficheiro «retribuzione netta», repartidos pelos dias do mês; desative-os se não lhe pertencerem",
 l_si:"Aplicar a soma integrativa (como no ficheiro Excel)", h_si:"percentagem do rendimento tributável para rendimentos baixos: 7,1% até 8.500 €, 5,3% até 15.000 €, 4,8% até 20.000 €; é uma hipótese não legal, podes desativá-la",
 l_sirate:"Percentagem personalizada da soma integrativa", u_sirate:"deixa vazio para usar a percentagem automática por escalão",
-err_required:"Preenche os campos indicados: salário horário, horas ordinárias, dias do mês.",
+err_required:"Preencha os campos indicados: retribuição por hora, horas ordinárias, dias do mês.",
 err_generic:"Verifica os valores introduzidos: devem ser números maiores ou iguais a zero.",
 res_meta:"{0} · Recibo do mês: {1} {2} · Cada passo mostra a fórmula e os teus números.",
-s1t:"Salário das horas ordinárias", s1e:"A retribuição das horas ordinárias obtém-se multiplicando o salário horário pelas horas ordinárias trabalhadas no mês.",
-s2t:"Acréscimo e salário horário das horas extraordinárias", s2e:"As horas extraordinárias pagam-se com um acréscimo em percentagem sobre o salário horário ordinário: o salário horário das extraordinárias é o salário horário mais o acréscimo.",
-s3t:"Salário das horas extraordinárias", s3e:"Multiplicando o salário horário das extraordinárias pelas horas extraordinárias obtém-se a retribuição total das horas extraordinárias do mês.",
-s4t:"Salário bruto mensal (base de incidência)", s4e:"O salário bruto do mês é a soma das horas ordinárias e das extraordinárias: é também a base sobre a qual se calculam as contribuições do trabalhador.",
+s1t:"Pagamento das horas ordinárias", s1e:"A retribuição do trabalho ordinário obtém-se multiplicando a retribuição por hora pelo total de horas ordinárias do mês.",
+s2t:"Pagamento do trabalho em feriados", s2e:"O trabalho em feriados é pago à retribuição por hora padrão, sem acréscimo: retribuição por hora × total de horas de feriados.",
+s3t:"Retribuição por hora com acréscimo dos outros tipos", s3e:"Fora da sede, noturno, substituições em feriados e substituições ordinárias são pagos com a percentagem de acréscimo indicada: retribuição com acréscimo = retribuição por hora × (1 + acréscimo / 100).",
+s4t:"Pagamento bruto mensal (base de contribuição)", s4e:"Para cada tipo, o pagamento é o total de horas multiplicado pela retribuição por hora (com acréscimo se previsto): o pagamento bruto do mês é a soma de todos os tipos e é a base das contribuições do trabalhador.",
 s5t:"Contribuições a cargo do trabalhador", s5e:"Sobre o bruto aplica-se a percentagem de tributação contributiva (9,19% para empregados padrão, 5,84% para a aprendizagem); com a empresa em CIGS acresce 0,30%.",
 s6t:"Rendimento tributável mensal", s6e:"O rendimento tributável é o bruto menos as contribuições: é a base sobre a qual se calculam o IRPEF e os adicionais.",
 s7t:"Escalão anual de rendimento (projeção)", s7e:"Os escalões do IRPEF são anuais: projeta-se o tributável mensual sobre o ano multiplicando-o pelas prestações, depois subtraem-se os encargos dedutíveis anuais.",
 s8t:"IRPEF bruto anual", s8e:"Escalões IRPEF 2026: 23% até 28.000 €, 33% de 28.000 a 50.000 €, 43% acima de 50.000 €. Cada escalão tributa apenas a parte do rendimento que lhe pertence.",
 s9t:"Dedução anual por trabalho dependente", s9e:"A dedução 2026: 1.955 € até 15.000 € de rendimento; entre 15.000 e 28.000 € desce progressivamente para 1.910 €; entre 28.000 e 50.000 € continua a descer até zero. Com 65 anos completos acrescem 65 € entre 25.000 e 35.000 € de rendimento.",
-s10t:"Dedução adicional anual", s10e:"A Lei do Orçamento 2025 acrescenta 1.000 euros de dedução até 32.000 € de rendimento; entre 32.000 e 40.000 € decresce progressivamente até se anular.",
+s10t:"Dedução anual adicional", s10e:"Como no ficheiro «retribuzione netta»: 1.000 euros anuais quando a caixa está ativa, independentemente do rendimento, repartidos pelos dias do mês.",
 s11t:"Deduções repartidas pelo mês", s11e:"Como no ficheiro Excel de referência, as deduções anuais repartem-se pelo mês em proporção aos dias do mês sobre 365, e somam-se as deduções por familiares e outras deduções mensais.",
 s12t:"IRPEF bruto do mês", s12e:"O IRPEF bruto anual projetado reparte-se pelo mês em proporção aos seus dias em 365: é a retenção bruta do mês, como no ficheiro \"retribuzione netta\".", s12bt:"IRPEF líquido do mês (bruto − deduções do trabalho dependente)", s12be:"É a diferença entre o IRPEF bruto do mês e as deduções do trabalho dependente do mês. Para muitas pessoas é o \"verdadeiro imposto IRPEF\": a dedução adicional, as deduções por familiares e o tratamento integrativo não fazem parte dele, entram no passo seguinte.",
 s13t:"Tratamento integrativo", s13e:"Para rendimentos baixos o Estado reconhece o tratamento integrativo: até 1.200 € anuais quando as deduções superam o imposto bruto; até 15.000 € de rendimento é devido na íntegra quando o imposto bruto supera a dedução reduzida de 75 €.",
@@ -1142,7 +1162,7 @@ f_in_alc:"Antecipação bruta ano corrente (acréscimo de 1% incluído)", f_in_s
 log_hdr_pmn:"Cálculos de folha salarial / IRPEF", log_hdr_inail:"Cálculos da prestação INAIL líquida"
 };
 I18N.cs = {
-btn_continue:"Pokračovat", btn_back:"Zpět", btn_calc:"Vypočítat", btn_example:"Načíst příklad (soubor Excel \"total busta paga\")",
+btn_continue:"Pokračovat", btn_back:"Zpět", btn_calc:"Vypočítat", btn_example:"Načíst příklad (soubor Excel \"retribuzione netta\")",
 btn_new:"Nový výpočet", btn_print:"Tisk", btn_showall:"Zobrazit hned všechny kroky",
 btn_csvit:"Stáhnout italské CSV", btn_csvstd:"Stáhnout standardní CSV", btn_golog:"Přejít na rejstřík",
 btn_clear:"Vymazat rejstřík", btn_send:"Připravit e-mail", btn_copy:"Kopírovat text", btn_close:"Zavřít", btn_save:"Uložit předvolby",
@@ -1152,13 +1172,13 @@ mode_lbl:"Co chcete spočítat?",
 opt_irpef:"Vypočítat čistou daň IRPEF", opt_dld:"Vypočítat odpočty ze závislé práce", opt_pmn:"Vypočítat čistou mzdu",
 mode_hint:"Cíl můžete kdykoli změnit: údaje zůstávají ve formuláři.",
 privacy:"Soukromí: výpočet probíhá zcela na vašem zařízení. Žádná data se neposílají po síti; předvolby a historie zůstávají ve vašem prohlížeči a můžete je kdykoli smazat.",
-form_title:"Zadejte své údaje", form_lead:"Nezbytné údaje pro výpočet. Předvyplněné hodnoty jsou jen příklad: upravte vše, co potřebujete.",
-sec_core:"Nezbytné údaje", sec_opt:"Nepovinné údaje",
+form_title:"Zadejte své údaje", form_lead:"Vedení krok za krokem: nejprve rok, měsíc, dny měsíce, počet platů a hodinová mzda; poté celkový počet hodin pro každý typ práce, s procentuelní přirážkou, pokud je předvídána. Předvyplněné hodnoty jsou příklad: změňte vše, co potřebujete.",
+sec_core:"Rok, období a mzda", sec_tipi:"Hodiny podle typu práce", sec_con:"Pojištění a přirážky", sec_det:"Odpočty a volby", core_hint:"Zadávejte v pořadí: rok, měsíc, dny měsíce a počet platů; poté hodinovou mzdu. Dny měsíce se vyplní samy při změně měsíce nebo roku.", tipi_hint:"Uveďte celkový počet hodin každého typu. Práce ve svátky je placena hodinovou mzdou standardně, bez přirážky; ostatní typy používají procentuelní přirážku uvedenou vedle hodin.",
 opt_lead:"Nechte 0 nebo beze změny, pokud se vás netýká: slouží jen k upřesnění výpočtu.",
-l_po:"Obyčejná hodinová mzda", u_po:"euro za hodinu (např. 6,80)",
-l_ho:"Obyčejné odpracované hodiny v měsíci", u_ho:"hodin (např. 165)",
-l_ms:"Příplatek za přesčas", u_ms:"procento z hodinové mzdy (např. 30)",
-l_hs:"Odpracované hodiny přesčas", u_hs:"hodin (0, pokud žádné)",
+l_po:"Hodinová mzda", u_po:"eura za hodinu (např. 12,00)",
+l_ho:"Ordinární práce — celkem hodin", u_ho:"hodiny (např. 165)",
+l_ay:"Rok", u_ay:"určuje dny února a nadpisy (daňové parametry 2026)",
+l_hf:"Práce ve svátky — celkem hodin", u_hf:"hodiny: placeny standardní hodinovou mzdou, bez přirážky", l_hfu:"Práce mimo středisko — celkem hodin", u_hfu:"hodiny", l_mfu:"Přirážka mimo středisko", u_mfu:"procento hodinové mzdy (např. 35)", l_hn:"Noční práce — celkem hodin", u_hn:"hodiny", l_mn:"Přirážka noční práce", u_mn:"procento hodinové mzdy", l_hsf:"Zastupování ve svátky — celkem hodin", u_hsf:"hodiny", l_msf:"Přirážka zastupování ve svátky", u_msf:"procento hodinové mzdy", l_hso:"Ordinární zastupování — celkem hodin", u_hso:"hodiny", l_mso:"Přirážka ordinárního zastupování", u_mso:"procento hodinové mzdy",
 l_mese:"Měsíc výplatní pásky", u_mese:"používá se pro nadpis a výchozí dny",
 l_gg:"Dny v měsíci", u_gg:"dní (výchozí: kalendářní dny zvoleného měsíce; roční odpočty se rozdělí poměrem dnů na 365)",
 l_nm:"Počet výplat", u_nm:"12, 13 nebo 14 výplat",
@@ -1173,22 +1193,22 @@ tc_ind:"Smlouva na dobu neurčitou", tc_det:"Smlouva na dobu určitou",
 l_eta65:"Je mi 65 let a více", h_eta65:"navýšení odpočtu o 65 euro náleží při příjmu mezi 25.000 a 35.000 euro",
 l_cigs:"Podnik v sociálním fondu (CIGS)", h_cigs:"přičte se dodatečná odvodová sazba 0,30 %",
 l_min:"Minimální částka INPS na odvodovém základu", h_min:"v roční projekci se základ zvýší na 58,13 € denně (relevantní jen při velmi nízkých mzdách; soubor Excel jej nepoužívá)",
-l_dud:"Použít další odpočet (rozpočtový zákon 2025)", h_dud:"1.000 euro ročně do 32.000 euro příjmu, klesající až do 40.000 euro",
+l_dud:"Použít další odpočet (rozpočtový zákon 2025)", h_dud:"1.000 eur ročně, pevně jako v souboru «retribuzione netta», rozdělené po dnech měsíce; vypněte, pokud se vás netýká",
 l_si:"Použít doplňkovou částku (jako v souboru Excel)", h_si:"procento z daňového základu u nízkých příjmů: 7,1 % do 8.500 €, 5,3 % do 15.000 €, 4,8 % do 20.000 €; jde o nejistý předpoklad, můžete jej vypnout",
 l_sirate:"Vlastní procento doplňkové částky", u_sirate:"nechte prázdné pro automatické procento podle pásma",
-err_required:"Vyplňte označené pole: hodinová mzda, obyčejné hodiny, dny v měsíci.",
+err_required:"Vyplňte označená pole: hodinová mzda, ordinární hodiny, dny měsíce.",
 err_generic:"Zkontrolujte zadané hodnoty: musí to být čísla větší nebo rovná nule.",
 res_meta:"{0} · Výplatní páska za měsíc: {1} {2} · Každý krok ukazuje vzorec a vaše čísla.",
-s1t:"Mzda za obyčejné hodiny", s1e:"Odměna za obyčejné hodiny se získá vynásobením hodinové mzdy počtem obyčejných hodin odpracovaných v měsíci.",
-s2t:"Příplatek a hodinová mzda za přesčas", s2e:"Hodiny přesčas se platí s příplatkem v procentech z obyčejné hodinové mzdy: hodinová mzda za přesčas je hodinová mzda plus příplatek.",
-s3t:"Mzda za hodiny přesčas", s3e:"Vynásobením hodinové mzdy za přesčas počtem hodin přesčas získáte celkovou měsíční odměnu za hodiny přesčas.",
-s4t:"Hrubá měsíční mzda (základ odvodů)", s4e:"Hrubá mzda měsíce je součet obyčejných hodin a hodin přesčas: je to také základ, z něhož se počítají odvody pracovníka.",
+s1t:"Výplata ordinárních hodin", s1e:"Výdělek ordinární práce je hodinová mzda vynásobená celkovým počtem ordinárních hodin v měsíci.",
+s2t:"Výplata práce ve svátky", s2e:"Práce ve svátky je placena standardní hodinovou mzdou, bez přirážky: hodinová mzda × celkový počet hodin svátků.",
+s3t:"Zvýšená hodinová mzda ostatních typů", s3e:"Mimo středisko, noční, sváteční a ordinární zastupování jsou placeny uvedenou procentuelní přirážkou: zvýšená hodinová mzda = hodinová mzda × (1 + přirážka / 100).",
+s4t:"Hrubá měsíční mzda (základ pojistného)", s4e:"Pro každý typ je výplata celkový počet hodin vynásobený hodinovou mzdou (se přirážkou, pokud je předvídána): hrubá měsíční mzda je součtem všech typů a je základem pojistného zaměstnance.",
 s5t:"Odvody na vrub pracovníka", s5e:"Na hrubou mzdu se aplikuje procento odvodového zdanění (9,19 % pro běžné zaměstnance, 5,84 % pro odbornou přípravu); je-li podnik v CIGS, přičte se 0,30 %.",
 s6t:"Měsíční daňový základ", s6e:"Daňový základ je hrubá mzda bez odvodů: je to základ, z něhož se počítá IRPEF a přirážky.",
 s7t:"Roční pásmo příjmu (projekce)", s7e:"Pásma IRPEF jsou roční: měsíční daňový základ se promítne na rok vynásobením počtem výplat, poté se odečtou ročně odečitatelné náklady.",
 s8t:"Roční daň IRPEF hrubá", s8e:"Pásma IRPEF 2026: 23 % do 28.000 €, 33 % od 28.000 do 50.000 €, 43 % nad 50.000 €. Každé pásmo zdaní jen tu část příjmu, která do něj spadá.",
 s9t:"Roční odpočet ze závislé práce", s9e:"Odpočet 2026: 1.955 € do 15.000 € příjmu; mezi 15.000 a 28.000 € postupně klesá směrem k 1.910 €; mezi 28.000 a 50.000 € klesá dál až na nulu. Po 65. roce se přidává 65 € při příjmu mezi 25.000 a 35.000 €.",
-s10t:"Roční další odpočet", s10e:"Rozpočtový zákon 2025 přidává 1.000 euro odpočtu do 32.000 € příjmu; mezi 32.000 a 40.000 € postupně klesá až na nulu.",
+s10t:"Další roční odpočet", s10e:"Jako v souboru «retribuzione netta»: 1.000 eur ročně, když je políčko aktivní, bez ohledu na příjem, rozdělené po dnech měsíce.",
 s11t:"Odpočty rozdělené na měsíc", s11e:"Jako v referenčním souboru Excel se roční odpočty rozdělí na měsíc poměrem dnů měsíce na 365 a přičtou se odpočty na vyživované osoby a další měsíční odpočty.",
 s12t:"Hrubá IRPEF měsíce", s12e:"Promítnutá roční hrubá daň se na měsíc rozdělí podle poměru jeho dnů k 365: to je měsíční hrubá srážka, jako v souboru \"retribuzione netta\".", s12bt:"Čistá IRPEF měsíce (hrubá − odpočty ze závislé práce)", s12be:"Je to rozdíl mezi hrubou daní měsíce a odpočty ze závislé práce za měsíc. Pro mnoho lidí je to \"skutečná daň IRPEF\": další odpočet, odpočty na vyživované a doplňkové plnění do ní nepatří, přicházejí v dalším kroku.",
 s13t:"Doplňkové plnění", s13e:"U nízkých příjmů stát uznává doplňkové plnění: až 1.200 € ročně, když odpočty převyšují hrubou daň; do 15.000 € příjmu náleží plně, když hrubá daň převyšuje odpočet snížený o 75 €.",
@@ -1283,15 +1303,14 @@ function irpefLorda(rc){
 function detrazioneAnnua(rc, tc, eta65){
   let dld = 0;
   if (rc <= P.ti_lo) dld = (tc === "det" ? P.dld_det : P.dld_max15);
-  else if (rc <= P.sc1) dld = P.dld_base + P.dld_a * trunc4((P.sc1 - rc)/P.dld_div1);
-  else if (rc <= P.sc2) dld = P.dld_base * trunc4((P.sc2 - rc)/P.dld_div2);
+  else if (rc <= P.sc1) dld = P.dld_base + P.dld_a * (P.sc1 - rc)/P.dld_div1;
+  else if (rc <= P.sc2) dld = P.dld_base * (P.sc2 - rc)/P.dld_div2;
   const dld_65 = (eta65 && rc > P.dld65_lo && rc <= P.dld65_hi) ? P.dld65 : 0;
   return { dld: Math.max(0, dld), dld_65: dld_65 };
 }
 function ulterioreDetrazione(rc){
-  if (rc <= P.dud_lo) return P.dud_full;
-  if (rc <= P.dud_hi) return P.dud_full * Math.max(0, (P.dud_hi - rc)/(P.dud_hi - P.dud_lo));
-  return 0;
+  /* detrazione ulteriore FISSA di 1.000 € come nel file «retribuzione netta» (v2.3.0): si applica quando attiva, a ogni livello di reddito */
+  return P.dud_full;
 }
 function trattamentoIntegrativo(rc, il, dt, dld, qg){
   if (rc <= P.ti_lo) return (il > dld - P.ti_rid*qg) ? P.ti_max*qg : 0;
@@ -1309,7 +1328,9 @@ function scaglioneBounds(rc){
 }
 /* ---------- Motore: calcolo mensile in busta + proiezione annua (v2.2.0) ---------- */
 function computeAll(inp, F){
-  const po = inp.po, ho = inp.ho, ms = inp.ms || 0, hs = inp.hs || 0;
+  const po = inp.po, ho = inp.ho || 0, hf = inp.hf || 0;
+  const hfu = inp.hfu || 0, mfu = inp.mfu || 0, hn = inp.hn || 0, mn = inp.mn || 0;
+  const hsf = inp.hsf || 0, msf = inp.msf || 0, hso = inp.hso || 0, mso = inp.mso || 0;
   const nm = inp.nm, ac = inp.ac, gg = inp.gg, g = P.giorni_anno, qg = 1;
   const od = inp.od || 0, dfa = inp.dfa || 0, don = inp.don || 0;
   const apr = inp.apr || 0, apc = inp.apc || 0;
@@ -1317,12 +1338,14 @@ function computeAll(inp, F){
   const dudOn = !!inp.dudOn, siOn = !!inp.siOn;
   const M = F.m, N = F.n, PC = F.p;
 
-  /* --- livello mensile (come nel file Excel "total busta paga") --- */
+  /* --- livello mensile (come nel file Excel "retribuzione netta": 6 tipologie di lavoro) --- */
   const rol = po * ho;
-  const magg_h = po * ms / 100;
-  const psh = po + magg_h;
-  const ris = psh * hs;
-  const pl = rol + ris;
+  const pfe = po * hf;
+  const mfu_h = po * mfu / 100, pfu_h = po + mfu_h, rfu = pfu_h * hfu;
+  const mnt_h = po * mn / 100, pnt_h = po + mnt_h, rnt = pnt_h * hn;
+  const msf_h = po * msf / 100, psf_h = po + msf_h, rsf = psf_h * hsf;
+  const mso_h = po * mso / 100, pso_h = po + mso_h, rso = pso_h * hso;
+  const pl = rol + pfe + rfu + rnt + rsf + rso;
   const cp_m = pl * ac/100 + (cig ? pl * P.cigs_add/100 : 0);
   const if_m = pl - cp_m;
 
@@ -1374,13 +1397,21 @@ function computeAll(inp, F){
   const steps = [];
   steps.push({ tk:"s1t", ek:"s1e", v: rol, lines:[
     L("rol = po × ho", `${M(po)} × ${N(ho)} = ${M(rol)}`) ]});
-  steps.push({ tk:"s2t", ek:"s2e", v: psh, lines:[
-    L("magg_h = po × ms / 100", `${M(po)} × ${PC(ms)} / 100 = ${M(magg_h)}`),
-    L("psh = po × (1 + ms/100)", `${M(po)} × (1 + ${PC(ms)}/100) = ${M(psh)}`) ]});
-  steps.push({ tk:"s3t", ek:"s3e", v: ris, lines:[
-    L("ris = psh × hs", `${M(psh)} × ${N(hs)} = ${M(ris)}`) ]});
+  steps.push({ tk:"s2t", ek:"s2e", v: pfe, lines:[
+    L("pfe = po × hf", `${M(po)} × ${N(hf)} = ${M(pfe)}`) ]});
+  const oraLines = [];
+  if (mfu > 0 || hfu > 0) oraLines.push(L("p_h_fu = po × (1 + mfu / 100)", `${M(po)} × (1 + ${PC(mfu)}/100) = ${M(pfu_h)}`));
+  if (mn > 0 || hn > 0) oraLines.push(L("p_h_n = po × (1 + mn / 100)", `${M(po)} × (1 + ${PC(mn)}/100) = ${M(pnt_h)}`));
+  if (msf > 0 || hsf > 0) oraLines.push(L("p_h_sf = po × (1 + msf / 100)", `${M(po)} × (1 + ${PC(msf)}/100) = ${M(psf_h)}`));
+  if (mso > 0 || hso > 0) oraLines.push(L("p_h_so = po × (1 + mso / 100)", `${M(po)} × (1 + ${PC(mso)}/100) = ${M(pso_h)}`));
+  if (!oraLines.length) oraLines.push(L("p_h = po", `= ${M(po)}`));
+  steps.push({ tk:"s3t", ek:"s3e", v: pfu_h + pnt_h + psf_h + pso_h, lines: oraLines });
   steps.push({ tk:"s4t", ek:"s4e", v: pl, lines:[
-    L("pl = rol + ris", `${M(rol)} + ${M(ris)} = ${M(pl)}`) ]});
+    L("rfu = p_h_fu × hfu", `${M(pfu_h)} × ${N(hfu)} = ${M(rfu)}`),
+    L("rnt = p_h_n × hn", `${M(pnt_h)} × ${N(hn)} = ${M(rnt)}`),
+    L("rsf = p_h_sf × hsf", `${M(psf_h)} × ${N(hsf)} = ${M(rsf)}`),
+    L("rso = p_h_so × hso", `${M(pso_h)} × ${N(hso)} = ${M(rso)}`),
+    L("pl = rol + pfe + rfu + rnt + rsf + rso", `${M(rol)} + ${M(pfe)} + ${M(rfu)} + ${M(rnt)} + ${M(rsf)} + ${M(rso)} = ${M(pl)}`) ]});
   const cpLines = [ L("cp_m = pl × ac / 100" + (cig ? " + pl × 0.30 / 100" : ""), `${M(pl)} × ${PC(ac)} / 100${cig ? ` + ${M(pl)} × ${PC(P.cigs_add)} / 100` : ""} = ${M(cp_m)}`) ];
   steps.push({ tk:"s5t", ek:"s5e", v: cp_m, lines: cpLines });
   steps.push({ tk:"s6t", ek:"s6e", v: if_m, lines:[
@@ -1396,18 +1427,15 @@ function computeAll(inp, F){
   steps.push({ tk:"s8t", ek:"s8e", v: irpef_lorda, lines: ilLines });
   let dldSym, dldNum;
   if (rc <= P.ti_lo) { dldSym = tc === "det" ? `dld = ${P.dld_det} € (tempo determinato)` : `dld = ${P.dld_max15} €`; dldNum = `= ${M(dld)}`; }
-  else if (rc <= P.sc1) { dldSym = "dld = 1.910 + 1.190 × (28.000 − rc) / 13.000"; dldNum = `1.910 + 1.190 × ${N(trunc4((P.sc1-rc)/P.dld_div1))} = ${M(dld)}`; }
-  else if (rc <= P.sc2) { dldSym = "dld = 1.910 × (50.000 − rc) / 22.000"; dldNum = `1.910 × ${N(trunc4((P.sc2-rc)/P.dld_div2))} = ${M(dld)}`; }
+  else if (rc <= P.sc1) { dldSym = "dld = 1.910 + 1.190 × (28.000 − rc) / 13.000"; dldNum = `1.910 + 1.190 × ${N((P.sc1-rc)/P.dld_div1)} = ${M(dld)}`; }
+  else if (rc <= P.sc2) { dldSym = "dld = 1.910 × (50.000 − rc) / 22.000"; dldNum = `1.910 × ${N((P.sc2-rc)/P.dld_div2)} = ${M(dld)}`; }
   else { dldSym = "dld = 0 (rc > 50.000)"; dldNum = `= ${M(0)}`; }
   const dldLines = [ L(dldSym, dldNum) ];
   if (dld_65 > 0) dldLines.push(L("dld_65 = 65 € (età ≥ 65, 25.000 < rc ≤ 35.000)", `= ${M(dld_65)}`));
   steps.push({ tk:"s9t", ek:"s9e", v: dld, lines: dldLines });
   const dudLines = [];
-  if (dudOn) {
-    if (rc <= P.dud_lo) dudLines.push(L("dud = 1.000 € (rc ≤ 32.000)", `= ${M(dud)}`));
-    else if (rc <= P.dud_hi) dudLines.push(L("dud = 1.000 × (40.000 − rc) / 8.000", `1.000 × ${N((P.dud_hi-rc)/(P.dud_hi-P.dud_lo))} = ${M(dud)}`));
-    else dudLines.push(L("dud = 0 (rc > 40.000)", `= ${M(0)}`));
-  } else dudLines.push(L("dud = 0", `= ${M(0)}`));
+  if (dudOn) dudLines.push(L("dud = 1.000 € (fissa, file «retribuzione netta»)", `= ${M(dud)}`));
+  else dudLines.push(L("dud = 0", `= ${M(0)}`));
   steps.push({ tk:"s10t", ek:"s10e", v: dud, lines: dudLines });
   steps.push({ tk:"s11t", ek:"s11e", v: dt_m, lines:[
     L("dld_m = dld × gg / 365", `${M(dld)} × ${N(gg)} / 365 = ${M(dld_m)}`),
@@ -1439,7 +1467,7 @@ function computeAll(inp, F){
     L("rna = pmn × nm", `${M(pmn)} × ${N(nm)} = ${M(rna)}`),
     L("incidenza_pct = (cp + irpef_netta + addiz.) / ra × 100", `= ${PC(incidenza_pct)} %`) ]});
 
-  return { rol, magg_h, psh, ris, pl, cp_m, if_m, ra, base, cp, ecc, od_a, rc, ra_min, ra_max,
+  return { rol, pfe, pfu_h, rfu, pnt_h, rnt, psf_h, rsf, pso_h, rso, pl, cp_m, if_m, ra, base, cp, ecc, od_a, rc, ra_min, ra_max,
     irpef_lorda, dld, dld_65, dud, dt, ti, irpef_netta, in_dl, dld_m, dld65_m, dud_m, dfam_m, dt_m, il_m, ti_m,
     in_dl_m, in_m, rn_m, asi, si_m, adr_m, adc_m, pmn, rna, pmn_avg, rml, si_a, adr_a, adc_a, incidenza_pct, steps, gg, nm };
 }
@@ -1525,8 +1553,8 @@ function applyLang(l){
   $("langSel").value = l;
   const set = (id, k) => { const e = $(id); if (e) e.textContent = T(k); };
   set("t_home","home_h1"); set("t_home_lead","home_lead"); set("t_mode_lbl","mode_lbl"); set("t_mode_hint","mode_hint"); set("goForm","btn_continue"); set("t_privacy","privacy");
-  set("t_form_title","form_title"); set("t_form_lead", mode === "inail" ? "form_lead_inail" : "form_lead"); set("t_sec_core","sec_core"); set("t_sec_opt","sec_opt"); set("t_opt_lead","opt_lead");
-  [["l_po","l_po"],["u_po","u_po"],["l_ho","l_ho"],["u_ho","u_ho"],["l_ms","l_ms"],["u_ms","u_ms"],["l_hs","l_hs"],["u_hs","u_hs"],["l_mese","l_mese"],["u_mese","u_mese"],["l_gg","l_gg"],["u_gg","u_gg"],["l_nm","l_nm"],["u_nm","u_nm"],["l_ac","l_ac"],["u_ac","u_ac"],["acStd","ac_std"],["acApp","ac_app"],
+  set("t_form_title","form_title"); set("t_form_lead", mode === "inail" ? "form_lead_inail" : "form_lead"); set("t_sec_core","sec_core"); set("t_core_hint","core_hint"); set("t_sec_tipi","sec_tipi"); set("t_tipi_hint","tipi_hint"); set("t_sec_con","sec_con"); set("t_sec_det","sec_det"); set("t_opt_lead","opt_lead");
+  [["l_ay","l_ay"],["u_ay","u_ay"],["l_po","l_po"],["u_po","u_po"],["l_ho","l_ho"],["u_ho","u_ho"],["l_hf","l_hf"],["u_hf","u_hf"],["l_hfu","l_hfu"],["u_hfu","u_hfu"],["l_mfu","l_mfu"],["u_mfu","u_mfu"],["l_hn","l_hn"],["u_hn","u_hn"],["l_mn","l_mn"],["u_mn","u_mn"],["l_hsf","l_hsf"],["u_hsf","u_hsf"],["l_msf","l_msf"],["u_msf","u_msf"],["l_hso","l_hso"],["u_hso","u_hso"],["l_mso","l_mso"],["u_mso","u_mso"],["l_mese","l_mese"],["u_mese","u_mese"],["l_gg","l_gg"],["u_gg","u_gg"],["l_nm","l_nm"],["u_nm","u_nm"],["l_ac","l_ac"],["u_ac","u_ac"],["acStd","ac_std"],["acApp","ac_app"],
    ["l_od","l_od"],["u_od","u_od"],["l_dfa","l_dfa"],["u_dfa","u_dfa"],["l_don","l_don"],["u_don","u_don"],["l_apr","l_apr"],["u_apr","u_apr"],["l_apc","l_apc"],["u_apc","u_apc"],
    ["l_eta65","l_eta65"],["h_eta65","h_eta65"],["l_cigs","l_cigs"],["h_cigs","h_cigs"],["l_min","l_min"],["h_min","h_min"],["l_dud","l_dud"],["h_dud","h_dud"],["l_si","l_si"],["h_si","h_si"],["l_sirate","l_sirate"],["u_sirate","u_sirate"],
    ["goCalc","btn_calc"],["goExample", mode === "inail" ? "btn_example_inail" : "btn_example"],["backHome","btn_back"],["showAll","btn_showall"],["newCalc","btn_new"],["printBtn","btn_print"],["csvIt","btn_csvit"],["csvStd","btn_csvstd"],["goLog","btn_golog"],
@@ -1573,7 +1601,9 @@ function readForm(){
     irprec: parseNum($("irprec").value)
   };
   return {
-    po: parseNum($("po").value), ho: parseNum($("ho").value), ms: parseNum($("ms").value), hs: parseNum($("hs").value),
+    ay: parseNum($("ay").value), po: parseNum($("po").value), ho: parseNum($("ho").value), hf: parseNum($("hf").value),
+    hfu: parseNum($("hfu").value), mfu: parseNum($("mfu").value), hn: parseNum($("hn").value), mn: parseNum($("mn").value),
+    hsf: parseNum($("hsf").value), msf: parseNum($("msf").value), hso: parseNum($("hso").value), mso: parseNum($("mso").value),
     mese: parseInt($("mese").value, 10), gg: parseNum($("gg").value), nm: parseInt($("nm").value, 10), ac: parseNum($("ac").value),
     od: parseNum($("od").value), dfa: parseNum($("dfa").value), don: parseNum($("don").value),
     apr: parseNum($("apr").value), apc: parseNum($("apc").value), tc: $("tc").value,
@@ -1590,7 +1620,8 @@ function validate(inp){
     return null;
   }
   if (!(inp.po > 0) || !(inp.ho > 0) || !(inp.gg >= 1 && inp.gg <= 31)) return T("err_required");
-  if (inp.po < 0 || inp.hs < 0 || inp.ms < 0 || inp.ac < 0 || inp.od < 0 || inp.dfa < 0 || inp.don < 0) return T("err_generic");
+  if (inp.po < 0 || inp.hf < 0 || inp.hfu < 0 || inp.mfu < 0 || inp.hn < 0 || inp.mn < 0 ||
+      inp.hsf < 0 || inp.msf < 0 || inp.hso < 0 || inp.mso < 0 || inp.ac < 0 || inp.od < 0 || inp.dfa < 0 || inp.don < 0) return T("err_generic");
   return null;
 }
 function fillExample(){
@@ -1603,10 +1634,13 @@ function fillExample(){
     $("errForm").style.display = "none";
     return;
   }
-  $("po").value = "6.80"; $("ho").value = "165"; $("ms").value = "30"; $("hs").value = "25";
-  $("mese").value = "4"; $("gg").value = "28"; $("nm").value = "14"; $("ac").value = "5.84";
+  $("ay").value = "2026"; $("po").value = "12.00"; $("ho").value = "165"; $("hf").value = "16";
+  $("hfu").value = "16"; $("mfu").value = "35"; $("hn").value = "8"; $("mn").value = "35";
+  $("hsf").value = "16"; $("msf").value = "35"; $("hso").value = "32"; $("mso").value = "35";
+  $("mese").value = "0"; $("gg").value = "31"; $("nm").value = "13"; $("ac").value = "9.19";
   $("od").value = "0"; $("dfa").value = "0"; $("don").value = "0"; $("apr").value = "0"; $("apc").value = "0";
-  $("tc").value = "ind"; $("eta65").checked = false; $("cigs").checked = false; $("dudOn").checked = false; $("siOn").checked = true; $("siRate").value = "";
+  $("tc").value = "ind"; $("eta65").checked = false; $("cigs").checked = false; $("minOn").checked = false;
+  $("dudOn").checked = true; $("siOn").checked = false; $("siRate").value = "";
   $("errForm").style.display = "none";
 }
 
@@ -1619,7 +1653,7 @@ function renderResults(){
   const mn = mode === "inail" ? "" : cap(monthName(lang, lastInputs.mese));
   $("resMeta").textContent = mode === "inail"
     ? T("res_meta_inail").replace("{0}", chipText()).replace("{1}", lastInputs.ianns).replace("{2}", lastInputs.iannc)
-    : T("res_meta").replace("{0}", chipText()).replace("{1}", mn).replace("{2}", P.anno);
+    : T("res_meta").replace("{0}", chipText()).replace("{1}", mn).replace("{2}", lastInputs.ay);
   const stepsBox = $("steps"); stepsBox.innerHTML = "";
   res.steps.forEach((st, i) => {
     const d = document.createElement("div"); d.className = "step";
@@ -1638,7 +1672,7 @@ function row(label, val){ return `<tr><td>${label}</td><td>${val}</td></tr>`; }
 function renderFinal(res, mn){
   const c = $("finalCard");
   if (mode === "irpef") {
-    c.innerHTML = `<h2>${T("rest_irpef")} — ${mn} ${P.anno}</h2>
+    c.innerHTML = `<h2>${T("rest_irpef")} — ${mn} ${lastInputs.ay}</h2>
       <div class="big">${formatters(lang).m(res.in_dl_m)}</div>
       <table>${row(T("f_il"), formatters(lang).m(res.il_m))}${row(T("f_dldm"), formatters(lang).m(res.dld_m))}
       ${res.dld65_m > 0 ? row(T("f_dld65m"), formatters(lang).m(res.dld65_m)) : ""}
@@ -1646,7 +1680,7 @@ function renderFinal(res, mn){
       ${row(T("f_dfam"), formatters(lang).m(res.dfam_m))}
       ${row(T("f_tim"), formatters(lang).m(res.ti_m))}${row(T("f_inm"), formatters(lang).m(res.in_m))}${row(T("f_netann"), formatters(lang).m(res.irpef_netta))}</table>`;
   } else if (mode === "dld") {
-    c.innerHTML = `<h2>${T("rest_dld")} — ${mn} ${P.anno}</h2>
+    c.innerHTML = `<h2>${T("rest_dld")} — ${mn} ${lastInputs.ay}</h2>
       <div class="big">${formatters(lang).m(res.dld_m + res.dld65_m)}</div>
       <table>${row(T("f_dldm"), formatters(lang).m(res.dld_m))}${res.dld65_m > 0 ? row(T("f_dld65m"), formatters(lang).m(res.dld65_m)) : ""}
       ${row(T("f_dld"), formatters(lang).m(res.dld))}${res.dld_65 > 0 ? row(T("f_dld65"), formatters(lang).m(res.dld_65)) : ""}
@@ -1660,7 +1694,7 @@ function renderFinal(res, mn){
       ${row(T("f_in_premio"), formatters(lang).m(res.premio_s))}
       ${row(T("f_in_rprec"), formatters(lang).m(res.rata_prec))}</table>`;
   } else {
-    c.innerHTML = `<h2>${T("rest_pmn")} — ${mn} ${P.anno}</h2>
+    c.innerHTML = `<h2>${T("rest_pmn")} — ${mn} ${lastInputs.ay}</h2>
       <div class="big">${formatters(lang).m(res.pmn)}</div>
       <table>${row(T("f_pl"), formatters(lang).m(res.pl))}${row(T("f_cp"), formatters(lang).m(res.cp_m))}
       ${row(T("f_ifm"), formatters(lang).m(res.if_m))}${row(T("f_il"), formatters(lang).m(res.il_m))}
@@ -1686,13 +1720,13 @@ function renderAnnual(res){
 }
 $("showAll").addEventListener("click", () => document.querySelectorAll("#steps .step").forEach(d => d.classList.add("vis")));
 
-/* ---------- Registro (39 colonne) e CSV ---------- */
-const REG_COLS = ["id","data_ora","lingua","anno","versione","modo","po","ho","hs","ms","ra","nm","tc","ac","cig","g","gg","od","dfa","don","apr","apc","base","cp","rc","irpef_lorda","dld","dld_65","dud","dt","ti","adr","adc","si","irpef_netta","in_dl","rna","pmn","incidenza_pct",
+/* ---------- Registro (65 colonne) e CSV ---------- */
+const REG_COLS = ["id","data_ora","lingua","anno","versione","modo","po","ho","hf","hfu","mfu","hn","mn","hsf","msf","hso","mso","ra","nm","tc","ac","cig","g","gg","od","dfa","don","apr","apc","base","cp","rc","irpef_lorda","dld","dld_65","dud","dt","ti","adr","adc","si","irpef_netta","in_dl","rna","pmn","incidenza_pct",
   "anno_s","anno_c","retr1","retr2","retr3","retr4","ts1","ts2","ts3","ts4","tc1","tc2","tc3","tc4","rata_prec","premio_s","saldo_s","anticipo_c","rata_netta"];
 function buildRecord(){
   const i = lastInputs, r = lastRes, d = new Date();
   const rec = {};
-  rec.id = d.getTime(); rec.data_ora = d.toISOString(); rec.lingua = lang; rec.anno = P.anno; rec.versione = APP.versione; rec.modo = mode;
+  rec.id = d.getTime(); rec.data_ora = d.toISOString(); rec.lingua = lang; rec.anno = i.ay; rec.versione = APP.versione; rec.modo = mode;
   if (mode === "inail") {
     rec.anno_s = i.ianns; rec.anno_c = i.iannc; rec.retr1 = i.ir1; rec.retr2 = i.ir2; rec.retr3 = i.ir3; rec.retr4 = i.ir4;
     rec.ts1 = i.its1; rec.ts2 = i.its2; rec.ts3 = i.its3; rec.ts4 = i.its4;
@@ -1701,7 +1735,8 @@ function buildRecord(){
     rec.anticipo_c = r.anticipo_lordo_c; rec.rata_netta = r.rata_netta;
     return rec;
   }
-  rec.po = i.po; rec.ho = i.ho; rec.hs = i.hs; rec.ms = i.ms; rec.ra = r.ra; rec.nm = i.nm; rec.tc = i.tc; rec.ac = i.ac;
+  rec.po = i.po; rec.ho = i.ho; rec.hf = i.hf; rec.hfu = i.hfu; rec.mfu = i.mfu; rec.hn = i.hn; rec.mn = i.mn;
+  rec.hsf = i.hsf; rec.msf = i.msf; rec.hso = i.hso; rec.mso = i.mso; rec.ra = r.ra; rec.nm = i.nm; rec.tc = i.tc; rec.ac = i.ac;
   rec.cig = i.cigs ? 1 : 0; rec.g = P.giorni_anno; rec.gg = i.gg; rec.od = i.od; rec.dfa = i.dfa; rec.don = i.don;
   rec.apr = i.apr; rec.apc = i.apc; rec.base = r.base; rec.cp = r.cp; rec.rc = r.rc; rec.irpef_lorda = r.irpef_lorda;
   rec.dld = r.dld; rec.dld_65 = r.dld_65; rec.dud = r.dud; rec.dt = r.dt; rec.ti = r.ti;
@@ -1810,7 +1845,9 @@ $("backTop3").addEventListener("click", () => showPage("page-home"));
 $("goExample").addEventListener("click", fillExample);
 $("acStd").addEventListener("click", () => { $("ac").value = "9.19"; });
 $("acApp").addEventListener("click", () => { $("ac").value = "5.84"; });
-$("mese").addEventListener("change", () => { $("gg").value = new Date(2026, parseInt($("mese").value, 10) + 1, 0).getDate(); });
+function giorniMese(){ return new Date(parseInt($("ay").value, 10) || 2026, parseInt($("mese").value, 10) + 1, 0).getDate(); }
+$("mese").addEventListener("change", () => { $("gg").value = giorniMese(); });
+$("ay").addEventListener("change", () => { $("gg").value = giorniMese(); });
 $("goCalc").addEventListener("click", () => {
   const inp = readForm();
   const err = validate(inp);
@@ -1850,7 +1887,7 @@ const SOURCES = [
   try { saved = c && c.p1 ? localStorage.getItem("cpn_lang") : null; } catch(e){}
   if (saved && I18N[saved]) lang = saved;
   $("mese").value = new Date().getMonth();
-  $("gg").value = new Date(2026, parseInt($("mese").value, 10) + 1, 0).getDate();
+  $("gg").value = giorniMese();
   $("ianns").value = P.anno;
   $("iannc").value = P.anno + 1;
   applyLang(lang);
