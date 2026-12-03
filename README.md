@@ -1,6 +1,6 @@
 # 🧮 Calcolo della Paga Netta e della Rata INAIL · 2026
 
-**Versione 2.3.0 · parametri fiscali 2026 · file HTML unico · 8 lingue · creato da Adeo Patapo (AI powered by Z.ai GLM-5.4)**
+**Versione 2.3.1 · parametri fiscali 2026 · file HTML unico · 8 lingue · creato da Adeo Patapo (AI powered by Z.ai GLM-5.4)**
 
 Applicazione web che calcola la **paga mensile netta** di un lavoratore dipendente italiano,
 l'**IRPEF netta** e le **detrazioni da lavoro dipendente**, mostrando **a ogni passaggio la formula
@@ -16,7 +16,12 @@ il dispositivo**, nessuna chiamata di rete, nessuna dipendenza da installare.
 
 - **Menu a tendina iniziale** — alla apertura l'app chiede «Che cosa vuoi calcolare?»:
   IRPEF netta · detrazioni da lavoro dipendente · paga netta · rata INAIL netta anticipata anno corrente
-- **🆕 v2.3.0 — modulo guidato con sei tipologie di lavoro**: l'inserimento segue l'ordine di lavoro —
+- **🆕 v2.3.1 — IRPEF lorda mensile e addizionali come nel file aggiornato**: la trattenuta lorda del mese è
+  il **23% dell'imponibile fiscale del mese** (cella B40 del file «retribuzione netta»), mentre l'IRPEF annua
+  per scaglioni resta per la proiezione annua; **addizionali regionale e comunale come importi fissi mensili
+  in euro** (es. 14 € + 3 €, celle B53/B54); esempio predefinito aggiornato al file di maggio (7,50 €/h,
+  «Tassa fisc percentuale» 5,84%, somma integrativa 4,8%) con coincidenza al centesimo (**1.322,34 €**)
+- **v2.3.0 — modulo guidato con sei tipologie di lavoro**: l'inserimento segue l'ordine di lavoro —
   anno, mese, giorni del mese (automatici da mese e anno), mensilità (12/13/14) e retribuzione oraria —
   poi il **totale delle ore per sei tipologie**: ordinario · festivi (senza maggiorazione) · fuori sede ·
   notturno · supplenze festive · supplenze ordinarie, ciascuna con la **maggiorazione in percentuale**
@@ -88,20 +93,23 @@ dell'1%, saldo con la rata anticipata, anticipo con i tassi dell'anno corrente e
 | Trattamento integrativo | fino a 1.200 € annui (regole a due casi fino a 28.000 €) |
 | Minimale INPS giornaliero (opzionale) | 58,13 € |
 | Massimale contributivo annuo | 122.295 € |
-| Aliquota contributiva del lavoratore | 9,19% standard · 5,84% apprendistato · +0,30% con CIGS |
+| Aliquota contributiva del lavoratore | 9,19% standard · 5,84% apprendistato · +0,30% con CIGS (input «Tassa fisc percentuale» nel file) |
+| IRPEF lorda mensile | **23% dell'imponibile fiscale del mese** (cella B40 del file aggiornato); annua per scaglioni per la proiezione annua |
+| Addizionali regionali/comunali | **importi fissi del mese in euro** (celle B53/B54 del file aggiornato, es. 14 € + 3 €) |
 
 Fonti: Agenzia delle Entrate; Legge di Bilancio 2026; L. 207/2024; INPS, circolari n. 6 e n. 8 del 2026.
 Elenco completo con collegamenti nella documentazione (capitolo 7).
 
 ## ✅ Verifiche
 
-Il motore di calcolo è verificato con uno script automatico: **93 asserzioni su 93 superate**.
+Il motore di calcolo è verificato con uno script automatico: **95 asserzioni su 95 superate**.
 
-- **File Excel «retribuzione netta.xlsx» aggiornato** (gennaio 2026, v2.3.0, sei tipologie): tutte le
-  voci del lordo, contributi, detrazioni, IRPEF lorda per scaglioni e **retr. netta + integr. 2.327,84 €**
-  identici al centesimo all'Excel (cella B51); IRPEF netta mensile (lorda − detrazioni) **788,69 €**
-- **Caso con una sola tipologia maggiorata** (fuori sede 25 ore al 30%, aprile): il total busta paga con
-  la ripartizione sui giorni è **1.231,72 €**
+- **File Excel «retribuzione netta.xlsx» aggiornato** (maggio 2026, v2.3.1, sei tipologie): tutte le voci del
+  lordo, contributi, detrazioni, **IRPEF lorda mensile 307,80 € (= 23% dell'imponibile fiscale, cella B40)**,
+  somma integrativa 64,24 € (4,8%), addizionali 17,00 € e **retr. netta + integr. 1.322,34 €** identici al
+  centesimo all'Excel (cella B56)
+- **Caso con una sola tipologia maggiorata** (fuori sede 25 ore al 30%, aprile): il total busta paga è
+  **1.253,24 €** con l'IRPEF lorda mensile al 23% (v2.3.1)
 - **Esempio guidato della specifica** (30.000 € in 13 mensilità, over 65):
   IRPEF netta annua (lorda − detrazioni) **4.221,60 €** · IRPEF dovuta **3.221,60 €** ·
   reddito netto annuo **24.021,40 €** · paga mensile media **1.847,80 €**
@@ -118,7 +126,7 @@ Il motore di calcolo è verificato con uno script automatico: **93 asserzioni su
 node test/test_engine.js
 ```
 
-Lo script estrae il motore di calcolo da `index.html` ed esegue le 93 asserzioni (caso del file
+Lo script estrae il motore di calcolo da `index.html` ed esegue le 95 asserzioni (caso del file
 «retribuzione netta» aggiornato, tipologia maggiorata singola, esempio della specifica, bordi degli
 scaglioni, trattamento integrativo, minimale INPS, rata INAIL, assenza di valori anomali).
 
@@ -138,7 +146,7 @@ calcolo-paga-netta/
 ├── index.html                                    # l'applicazione (file unico, nessuna dipendenza)
 ├── README.md                                     # questo documento
 ├── docs/
-│   ├── Documentazione_Calcolo_Paga_Netta_v2.3.0.pdf   # documentazione completa del progetto (19 pagine)
+│   ├── Documentazione_Calcolo_Paga_Netta_v2.3.1.pdf   # documentazione completa del progetto (19 pagine)
 │   └── specifica_v1.0.0.pdf                      # specifica originale del progetto
 └── test/
     └── test_engine.js                            # verifica automatica del motore (93 asserzioni)
@@ -165,4 +173,4 @@ Osservazioni, errori e proposte: **adeohere@gmail.com** (modulo dedicato dentro 
 
 ---
 
-*created by Adeo Patapo AI powered by Z.ai GLM-5.4 · specifica v1.0.0 realizzata in v2.0.0 · aggiornata in v2.3.0*
+*created by Adeo Patapo AI powered by Z.ai GLM-5.4 · specifica v1.0.0 realizzata in v2.0.0 · aggiornata in v2.3.1*

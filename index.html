@@ -180,8 +180,8 @@ li{margin-bottom:5px}
         <button class="btn btn-s btn-mini" type="button" id="acStd"></button>
         <button class="btn btn-s btn-mini" type="button" id="acApp"></button>
       </div>
-      <div class="field"><label for="apr" id="l_apr"></label><input type="number" id="apr" min="0" max="100" step="0.01" value="0"><span class="unit" id="u_apr"></span></div>
-      <div class="field"><label for="apc" id="l_apc"></label><input type="number" id="apc" min="0" max="100" step="0.01" value="0"><span class="unit" id="u_apc"></span></div>
+      <div class="field"><label for="apr" id="l_apr"></label><input type="number" id="apr" min="0" step="0.01" value="0"><span class="unit" id="u_apr"></span></div>
+      <div class="field"><label for="apc" id="l_apc"></label><input type="number" id="apc" min="0" step="0.01" value="0"><span class="unit" id="u_apc"></span></div>
     </div>
     <h2 id="t_sec_det" style="margin-top:18px"></h2>
     <p class="lead" id="t_opt_lead"></p>
@@ -361,8 +361,8 @@ ac_std:"9,19% standard", ac_app:"5,84% apprendistato",
 l_od:"Oneri deducibili (mensili)", u_od:"es. contributi a fondi pensione o assicurazioni, euro nel mese",
 l_dfa:"Detrazioni per familiari a carico (mensili)", u_dfa:"euro nel mese",
 l_don:"Altre detrazioni (mensili)", u_don:"es. spese mediche, canoni, euro nel mese",
-l_apr:"Addizionale regionale", u_apr:"percentuale della tua regione (indicativo)",
-l_apc:"Addizionale comunale", u_apc:"percentuale del tuo comune (indicativo)",
+l_apr:"Addizionale regionale", u_apr:"importo fisso nel mese in euro (es. 14)",
+l_apc:"Addizionale comunale", u_apc:"importo fisso nel mese in euro (es. 3)",
 tc_ind:"Contratto indeterminato", tc_det:"Contratto a tempo determinato",
 l_eta65:"Ho compiuto 65 anni", h_eta65:"spetta la maggiorazione della detrazione di 65 euro con reddito tra 25.000 e 35.000 euro",
 l_cigs:"Azienda in CIGS / CIG", h_cigs:"si aggiunge l'aliquota contributiva dello 0,30%",
@@ -384,10 +384,10 @@ s8t:"IRPEF lorda annua", s8e:"Scaglioni IRPEF 2026: 23% fino a 28.000 €, 33% d
 s9t:"Detrazione annua da lavoro dipendente", s9e:"La detrazione 2026: 1.955 € fino a 15.000 € di reddito; tra 15.000 e 28.000 € scende progressivamente verso 1.910 €; tra 28.000 e 50.000 € continua a scendere fino a zero. Con 65 anni compiuti si aggiungono 65 € tra 25.000 e 35.000 € di reddito.",
 s10t:"Ulteriore detrazione annua", s10e:"Come nel file «retribuzione netta»: 1.000 euro annui quando la casella è attiva, indipendentemente dal reddito, ripartiti sui giorni del mese.",
 s11t:"Detrazioni ripartite sul mese", s11e:"Come nel file Excel di riferimento, le detrazioni annuali si ripartiscono sul mese in proporzione ai giorni del mese su 365, e si sommano alle detrazioni per familiari e ad altre detrazioni mensili.",
-s12t:"IRPEF lorda del mese", s12e:"L'IRPEF lorda annua proiettata si ripartisce sul mese in proporzione ai suoi giorni su 365: è la trattenuta lorda del mese, come nel file \"retribuzione netta\".", s12bt:"IRPEF netta del mese (lorda − detrazioni da lavoro dipendente)", s12be:"È la differenza tra l'IRPEF lorda del mese e le detrazioni da lavoro dipendente del mese. Per molte persone è la «vera imposta IRPEF»: qui non entrano l'ulteriore detrazione, le detrazioni per familiari e il trattamento integrativo, che fanno parte del passaggio seguente.",
+s12t:"IRPEF lorda del mese", s12e:"Come nel file «retribuzione netta» aggiornato del committente (cella B40), la trattenuta lorda del mese è il 23% dell'imponibile fiscale del mese. L'IRPEF lorda annua per scaglioni resta calcolata per la proiezione annua.", s12bt:"IRPEF netta del mese (lorda − detrazioni da lavoro dipendente)", s12be:"È la differenza tra l'IRPEF lorda del mese e le detrazioni da lavoro dipendente del mese. Per molte persone è la «vera imposta IRPEF»: qui non entrano l'ulteriore detrazione, le detrazioni per familiari e il trattamento integrativo, che fanno parte del passaggio seguente.",
 s13t:"Trattamento integrativo", s13e:"Per i redditi bassi lo Stato riconosce il trattamento integrativo: fino a 1.200 € annui se le detrazioni superano l'imposta lorda; fino a 15.000 € di reddito spetta pienamente quando l'imposta lorda supera la detrazione ridotta di 75 €.",
 s14t:"IRPEF dovuta del mese", s14e:"L'IRPEF dovuta del mese è l'IRPEF netta (lorda − detrazioni) diminuita dell'ulteriore detrazione, delle detrazioni per familiari e dell'eventuale trattamento integrativo; la trattenuta non può essere negativa.",
-s15t:"Addizionali regionali e comunali", s15e:"Le addizionali si applicano all'imponibile fiscale con le aliquote della tua regione e del tuo comune: il risultato è indicativo, perché regioni e comuni applicano deduzioni proprie.",
+s15t:"Addizionali regionali e comunali", s15e:"Le addizionali regionale e comunale sono importi fissi del mese in euro, come nel file aggiornato (nell'esempio 14 € regionale e 3 € comunale): si sottraggono dal netto.",
 s16t:"Somma integrativa", s16e:"Come nel file Excel: una percentuale dell'imponibile fiscale (7,1% fino a 8.500 €, 5,3% fino a 15.000 €, 4,8% fino a 20.000 € di scaglione). È un'ipotesi prudenziale non prevista dalla legge: puoi cambiarla o disattivarla.",
 s17t:"Netto di busta del mese", s17e:"Il netto in busta è l'imponibile fiscale meno l'IRPEF dovuta, più la somma integrativa e meno le addizionali: è il \"total busta paga\" del file Excel.",
 s18t:"Proiezione annua", s18e:"Moltiplicando il netto mensile per le mensilità si stima il reddito netto annuo; l'incidenza indica quanti centesimi per euro lordo vanno in contributi e imposte.",
@@ -479,8 +479,8 @@ ac_std:"9.19% standard", ac_app:"5.84% apprenticeship",
 l_od:"Deductible expenses (monthly)", u_od:"e.g. pension fund or insurance contributions, euros per month",
 l_dfa:"Deductions for dependent family members (monthly)", u_dfa:"euros per month",
 l_don:"Other deductions (monthly)", u_don:"e.g. medical expenses, fees, euros per month",
-l_apr:"Regional surtax", u_apr:"percentage of your region (indicative)",
-l_apc:"Municipal surtax", u_apc:"percentage of your municipality (indicative)",
+l_apr:"Regional surtax", u_apr:"fixed monthly amount in euro (e.g. 14)",
+l_apc:"Municipal surtax", u_apc:"fixed monthly amount in euro (e.g. 3)",
 tc_ind:"Open-ended contract", tc_det:"Fixed-term contract",
 l_eta65:"I am 65 or older", h_eta65:"the 65-euro extra deduction applies with income between 25,000 and 35,000 euros",
 l_cigs:"Company under wage supplementation fund (CIGS)", h_cigs:"the extra 0.30% contribution rate is added",
@@ -502,10 +502,10 @@ s8t:"Annual gross income tax", s8e:"2026 income-tax brackets: 23% up to €28,00
 s9t:"Annual employee deduction", s9e:"The 2026 deduction: €1,955 up to €15,000 of income; from €15,000 to €28,000 it falls progressively towards €1,910; from €28,000 to €50,000 it keeps falling to zero. From age 65 an extra €65 applies between €25,000 and €35,000 of income.",
 s10t:"Further annual deduction", s10e:"As in the \"retribuzione netta\" file: 1,000 euro per year when the box is active, regardless of income, spread over the days of the month.",
 s11t:"Deductions spread over the month", s11e:"As in the reference Excel file, annual deductions are spread over the month pro rata to the days of the month over 365, and monthly family and other deductions are added.",
-s12t:"Monthly gross income tax", s12e:"The projected annual gross tax is spread over the month in proportion to its days out of 365: that is the monthly gross withholding, as in the \"retribuzione netta\" file.", s12bt:"Monthly net income tax (gross − employment deductions)", s12be:"It is the difference between the monthly gross tax and the monthly employee deductions. For many people it is the \"real income tax\": the further deduction, family deductions and the supplementary treatment are not part of it, they come in the next step.",
+s12t:"Monthly gross income tax", s12e:"As in the updated \"retribuzione netta\" file (cell B40), the monthly withholding is 23% of the monthly taxable base. The annual IRPEF by brackets is still calculated for the yearly projection.", s12bt:"Monthly net income tax (gross − employment deductions)", s12be:"It is the difference between the monthly gross tax and the monthly employee deductions. For many people it is the \"real income tax\": the further deduction, family deductions and the supplementary treatment are not part of it, they come in the next step.",
 s13t:"Supplementary treatment", s13e:"For low incomes the State grants the supplementary treatment: up to €1,200 a year when the deductions exceed the gross tax; up to €15,000 of income it is due in full when the gross tax exceeds the deduction reduced by €75.",
 s14t:"Monthly tax due", s14e:"The monthly tax due is the net tax (gross − deductions) minus the further deduction, family deductions and any supplementary treatment; the withholding cannot be negative.",
-s15t:"Regional and municipal surtaxes", s15e:"Surtaxes apply to taxable pay at the rates of your region and municipality: the result is indicative, because regions and municipalities apply their own deductions.",
+s15t:"Regional and municipal surtaxes", s15e:"Regional and municipal surtaxes are fixed monthly amounts in euro, as in the updated file (in the example 14 € regional and 3 € municipal): they are subtracted from the net pay.",
 s16t:"Supplementary sum", s16e:"As in the Excel file: a percentage of taxable pay (7.1% up to €8,500, 5.3% up to €15,000, 4.8% up to €20,000 of income). It is a prudent hypothesis not provided by law: you can change or switch it off.",
 s17t:"Monthly take-home pay", s17e:"Take-home pay is taxable pay minus the tax due, plus the supplementary sum and minus the surtaxes: it is the \"total payslip\" of the Excel file.",
 s18t:"Annual projection", s18e:"Multiplying the monthly net by the monthly payments estimates the annual net income; the incidence shows how many cents per gross euro go to contributions and taxes.",
@@ -597,8 +597,8 @@ ac_std:"9,19 % standard", ac_app:"5,84 % apprentissage",
 l_od:"Charges déductibles (mensuelles)", u_od:"ex. cotisations retraite ou assurances, euros par mois",
 l_dfa:"Déductions pour personnes à charge (mensuelles)", u_dfa:"euros par mois",
 l_don:"Autres déductions (mensuelles)", u_don:"ex. frais médicaux, abonnements, euros par mois",
-l_apr:"Contribution régionale additionnelle", u_apr:"pourcentage de votre région (indicatif)",
-l_apc:"Contribution communale additionnelle", u_apc:"pourcentage de votre commune (indicatif)",
+l_apr:"Contribution régionale additionnelle", u_apr:"montant fixe mensuel en euros (ex. 14)",
+l_apc:"Contribution communale additionnelle", u_apc:"montant fixe mensuel en euros (ex. 3)",
 tc_ind:"Contrat à durée indéterminée", tc_det:"Contrat à durée déterminée",
 l_eta65:"J'ai 65 ans ou plus", h_eta65:"la majoration de déduction de 65 euros s'applique avec un revenu entre 25 000 et 35 000 euros",
 l_cigs:"Entreprise en chômage technique (CIGS)", h_cigs:"le taux de cotisation supplémentaire de 0,30 % s'ajoute",
@@ -620,10 +620,10 @@ s8t:"IRPEF brute annuelle", s8e:"Tranches IRPEF 2026 : 23 % jusqu'à 28 000 €,
 s9t:"Déduction annuelle pour travail salarié", s9e:"La déduction 2026 : 1 955 € jusqu'à 15 000 € de revenu ; entre 15 000 et 28 000 € elle descend progressivement vers 1 910 € ; entre 28 000 et 50 000 € elle continue de descendre jusqu'à zéro. À partir de 65 ans s'ajoutent 65 € entre 25 000 et 35 000 € de revenu.",
 s10t:"Déduction annuelle supplémentaire", s10e:"Comme dans le fichier « retribuzione netta » : 1 000 euros par an lorsque la case est active, quel que soit le revenu, répartis sur les jours du mois.",
 s11t:"Déductions réparties sur le mois", s11e:"Comme dans le fichier Excel de référence, les déductions annuelles sont réparties sur le mois au prorata des jours du mois sur 365, et s'ajoutent les déductions pour personnes à charge et autres déductions mensuelles.",
-s12t:"IRPEF brute du mois", s12e:"L'IRPEF brute annuelle projetée se répartit sur le mois au prorata de ses jours sur 365 : c'est la retenue brute du mois, comme dans le fichier « retribuzione netta ».", s12bt:"IRPEF nette du mois (brute − déductions du travail salarié)", s12be:"C'est la différence entre l'IRPEF brute du mois et les déductions pour travail salarié du mois. Pour beaucoup de personnes c'est le « vrai impôt IRPEF » : la déduction supplémentaire, les déductions pour personnes à charge et le traitement intégratif n'en font pas partie, ils interviennent à l'étape suivante.",
+s12t:"IRPEF brute du mois", s12e:"Comme dans le fichier « retribuzione netta » mis à jour (cellule B40), la retenue mensuelle brute est de 23 % de l'assiette imposable mensuelle. L'IRPEF brute annuelle par tranches reste calculée pour la projection annuelle.", s12bt:"IRPEF nette du mois (brute − déductions du travail salarié)", s12be:"C'est la différence entre l'IRPEF brute du mois et les déductions pour travail salarié du mois. Pour beaucoup de personnes c'est le « vrai impôt IRPEF » : la déduction supplémentaire, les déductions pour personnes à charge et le traitement intégratif n'en font pas partie, ils interviennent à l'étape suivante.",
 s13t:"Traitement intégratif", s13e:"Pour les bas revenus l'État accorde le traitement intégratif : jusqu'à 1 200 € par an lorsque les déductions dépassent l'impôt brut ; jusqu'à 15 000 € de revenu, il est dû en entier lorsque l'impôt brut dépasse la déduction réduite de 75 €.",
 s14t:"IRPEF due du mois", s14e:"L'IRPEF due du mois est l'IRPEF nette (brute − déductions) diminuée de la déduction supplémentaire, des déductions pour personnes à charge et de l'éventuel traitement intégratif ; la retenue ne peut pas être négative.",
-s15t:"Contributions régionales et communales", s15e:"Les contributions additionnelles s'appliquent au revenu imposable aux taux de votre région et de votre commune : le résultat est indicatif, car régions et communes appliquent leurs propres déductions.",
+s15t:"Contributions régionales et communales", s15e:"Les taxes additionnelles régionale et communale sont des montants fixes mensuels en euros, comme dans le fichier mis à jour (dans l'exemple 14 € régionale et 3 € communale) : elles sont déduites du net.",
 s16t:"Somme intégrative", s16e:"Comme dans le fichier Excel : un pourcentage du revenu imposable (7,1 % jusqu'à 8 500 €, 5,3 % jusqu'à 15 000 €, 4,8 % jusqu'à 20 000 € de tranche). C'est une hypothèse prudente non prévue par la loi : vous pouvez la modifier ou la désactiver.",
 s17t:"Net du mois", s17e:"Le net en bulletin est l'imposable moins l'IRPEF due, plus la somme intégrative et moins les contributions additionnelles : c'est le « total bulletin de paie » du fichier Excel.",
 s18t:"Projection annuelle", s18e:"En multipliant le net mensuel par les mensualités on estime le revenu net annuel ; l'incidence indique combien de centimes par euro brut vont aux cotisations et aux impôts.",
@@ -715,8 +715,8 @@ ac_std:"9,19 % Standard", ac_app:"5,84 % Ausbildungszeit",
 l_od:"Abzugsfähige Aufwendungen (monatlich)", u_od:"z. B. Beiträge zu Pensionskassen oder Versicherungen, Euro pro Monat",
 l_dfa:"Abzüge für unterhaltsberechtigte Angehörige (monatlich)", u_dfa:"Euro pro Monat",
 l_don:"Sonstige Abzüge (monatlich)", u_don:"z. B. medizinische Kosten, Gebühren, Euro pro Monat",
-l_apr:"Regionale Zuschlagssteuer", u_apr:"Prozentsatz Ihrer Region (indikativ)",
-l_apc:"Kommunale Zuschlagssteuer", u_apc:"Prozentsatz Ihrer Gemeinde (indikativ)",
+l_apr:"Regionale Zuschlagssteuer", u_apr:"fester Monatsbetrag in Euro (z. B. 14)",
+l_apc:"Kommunale Zuschlagssteuer", u_apc:"fester Monatsbetrag in Euro (z. B. 3)",
 tc_ind:"Unbefristeter Vertrag", tc_det:"Befristeter Vertrag",
 l_eta65:"Ich bin 65 Jahre oder älter", h_eta65:"der Abzugsbonus von 65 Euro gilt bei Einkommen zwischen 25.000 und 35.000 Euro",
 l_cigs:"Betrieb in Kurzarbeitsfonds (CIGS)", h_cigs:"der zusätzliche Beitragssatz von 0,30 % wird addiert",
@@ -738,10 +738,10 @@ s8t:"Jährliche Bruttoeinkommensteuer", s8e:"IRPEF-Zonen 2026: 23 % bis 28.000 �
 s9t:"Jährlicher Arbeitnehmerabzug", s9e:"Der Abzug 2026: 1.955 € bis 15.000 € Einkommen; zwischen 15.000 und 28.000 € sinkt er progressiv Richtung 1.910 €; zwischen 28.000 und 50.000 € sinkt er weiter bis null. Ab 65 Jahren kommen 65 € hinzu, zwischen 25.000 und 35.000 € Einkommen.",
 s10t:"Weitere Jahresabzüge", s10e:"Wie in der Datei «retribuzione netta»: 1.000 Euro pro Jahr, wenn das Kontrollkästchen aktiv ist, unabhängig vom Einkommen, auf die Tage des Monats verteilt.",
 s11t:"Abzüge, auf den Monat verteilt", s11e:"Wie in der Referenz-Excel-Datei werden die Jahresabzüge anteilig nach den Tagen des Monats auf 365 verteilt; dazu kommen Abzüge für Angehörige und andere monatliche Abzüge.",
-s12t:"Brutto-IRPEF des Monats", s12e:"Die projizierte jährliche Bruttosteuer wird auf den Monat im Verhältnis seiner Tage zu 365 verteilt: das ist der monatliche Bruttoabzug, wie in der Datei \"retribuzione netta\".", s12bt:"Netto-IRPEF des Monats (brutto − Arbeitnehmerabzüge)", s12be:"Sie ist die Differenz zwischen der Bruttosteuer des Monats und den Arbeitnehmerabzügen des Monats. Für viele Menschen ist sie die \"echte Einkommensteuer\": der weitere Abzug, Abzüge für Angehörige und die ergänzende Leistung gehören nicht dazu, sie folgen im nächsten Schritt.",
+s12t:"Brutto-IRPEF des Monats", s12e:"Wie in der aktualisierten Datei «retribuzione netta» (Zelle B40) ist die monatliche Bruttoabgabe 23 % der monatlichen steuerpflichtigen Basis. Die jährliche IRPEF nach Tarifstufen bleibt für die Jahresprojektion berechnet.", s12bt:"Netto-IRPEF des Monats (brutto − Arbeitnehmerabzüge)", s12be:"Sie ist die Differenz zwischen der Bruttosteuer des Monats und den Arbeitnehmerabzügen des Monats. Für viele Menschen ist sie die \"echte Einkommensteuer\": der weitere Abzug, Abzüge für Angehörige und die ergänzende Leistung gehören nicht dazu, sie folgen im nächsten Schritt.",
 s13t:"Ergänzende Leistung", s13e:"Bei niedrigen Einkommen gewährt der Staat die ergänzende Leistung: bis zu 1.200 € pro Jahr, wenn die Abzüge die Bruttosteuer übersteigen; bis 15.000 € Einkommen steht sie in voller Höhe zu, wenn die Bruttosteuer den um 75 € verminderten Abzug übersteigt.",
 s14t:"Fällige IRPEF des Monats", s14e:"Die monatlich fällige Steuer ist die Nettosteuer (brutto − Abzüge) minus weiterer Abzug, Abzüge für Angehörige und ggf. ergänzende Leistung; der Abzug kann nicht negativ sein.",
-s15t:"Regionale und kommunale Zuschlagssteuern", s15e:"Die Zuschlagssteuern werden mit den Sätzen Ihrer Region und Gemeinde auf das steuerpflichtige Einkommen angewendet: das Ergebnis ist indikativ, denn Regionen und Gemeinden wenden eigene Abzüge an.",
+s15t:"Regionale und kommunale Zuschlagssteuern", s15e:"Die regionalen und kommunalen Zusatzsteuern sind feste Monatsbeträge in Euro, wie in der aktualisierten Datei (im Beispiel 14 € regional und 3 € kommunal): sie werden vom Netto abgezogen.",
 s16t:"Ergänzungssumme", s16e:"Wie in der Excel-Datei: ein Prozentsatz des steuerpflichtigen Einkommens (7,1 % bis 8.500 €, 5,3 % bis 15.000 €, 4,8 % bis 20.000 € der Zone). Es ist eine vorsichtige, gesetzlich nicht vorgesehene Annahme: Sie können sie ändern oder ausschalten.",
 s17t:"Monatliches Nettogehalt", s17e:"Das Nettogehalt ist das steuerpflichtige Einkommen minus der fälligen Steuer, plus Ergänzungssumme minus Zuschlagssteuern: es ist das \"Gesamt-Payslip\" der Excel-Datei.",
 s18t:"Jahresprojektion", s18e:"Multipliziert man den Monatsnettolohn mit der Monatszahl, ergibt sich das geschätzte jährliche Nettoeinkommen; die Quote zeigt, wie viele Cent je Brutto-Euro in Beiträge und Steuern fließen.",
@@ -833,8 +833,8 @@ ac_std:"9,19% standaard", ac_app:"5,84% leerperiode",
 l_od:"Aftrekbare kosten (maandelijks)", u_od:"bv. pensioenfonds- of verzekeringspremies, euro per maand",
 l_dfa:"Aftrekken voor ten laste komende gezinsleden (maandelijks)", u_dfa:"euro per maand",
 l_don:"Andere aftrekken (maandelijks)", u_don:"bv. medische kosten, vergoedingen, euro per maand",
-l_apr:"Regionale toeslagbelasting", u_apr:"percentage van uw regio (indicatief)",
-l_apc:"Gemeentelijke toeslagbelasting", u_apc:"percentage van uw gemeente (indicatief)",
+l_apr:"Regionale toeslagbelasting", u_apr:"vast maandelijks bedrag in euro (bijv. 14)",
+l_apc:"Gemeentelijke toeslagbelasting", u_apc:"vast maandelijks bedrag in euro (bijv. 3)",
 tc_ind:"Contract voor onbepaalde tijd", tc_det:"Contract voor bepaalde tijd",
 l_eta65:"Ik ben 65 jaar of ouder", h_eta65:"de extra aftrek van 65 euro geldt bij inkomen tussen 25.000 en 35.000 euro",
 l_cigs:"Bedrijf in looncompensatiefonds (CIGS)", h_cigs:"het extra premiestarief van 0,30% wordt toegevoegd",
@@ -856,10 +856,10 @@ s8t:"Jaarlijkse brutobelasting (IRPEF)", s8e:"IRPEF-schijven 2026: 23% tot €28
 s9t:"Jaarlijkse werknemersaftrek", s9e:"De aftrek 2026: €1.955 tot €15.000 inkomen; tussen €15.000 en €28.000 daalt hij geleidelijk richting €1.910; tussen €28.000 en €50.000 daalt hij verder tot nul. Vanaf 65 jaar komen er €65 bij tussen €25.000 en €35.000 inkomen.",
 s10t:"Aanvullende jaarlijkse aftrek", s10e:"Zoals in het bestand «retribuzione netta»: 1.000 euro per jaar als het vakje actief is, ongeacht het inkomen, verdeeld over de dagen van de maand.",
 s11t:"Aftrekken over de maand verdeeld", s11e:"Zoals in het referentie-Excelbestand worden de jaarlijkse aftrekken naar rato van de dagen van de maand over 365 verdeeld, en worden aftrekken voor gezinsleden en andere maandelijkse aftrekken opgeteld.",
-s12t:"Bruto-IRPEF van de maand", s12e:"De geprojecteerde jaarlijkse brutobelasting wordt over de maand verdeeld naar verhouding van zijn dagen op 365: dat is de maandelijkse brutoinhouding, zoals in het bestand \"retribuzione netta\".", s12bt:"Netto-IRPEF van de maand (bruto − werknemersaftrek)", s12be:"Het is het verschil tussen de brutobelasting van de maand en de werknemersaftrek van de maand. Voor veel mensen is dit de \"echte inkomstenbelasting\": de aanvullende aftrek, aftrekken voor gezinsleden en de aanvullende regeling horen er niet bij, ze volgen in de volgende stap.",
+s12t:"Bruto-IRPEF van de maand", s12e:"Zoals in het bijgewerkte bestand «retribuzione netta» (cel B40) is de bruto maandinhouding 23% van de maandelijks belastbare grondslag. De jaarlijkse IRPEF per schijven blijft berekend voor de jaarprojectie.", s12bt:"Netto-IRPEF van de maand (bruto − werknemersaftrek)", s12be:"Het is het verschil tussen de brutobelasting van de maand en de werknemersaftrek van de maand. Voor veel mensen is dit de \"echte inkomstenbelasting\": de aanvullende aftrek, aftrekken voor gezinsleden en de aanvullende regeling horen er niet bij, ze volgen in de volgende stap.",
 s13t:"Aanvullende regeling", s13e:"Bij lage inkomens verleent de Staat de aanvullende regeling: tot €1.200 per jaar wanneer de aftrekken de brutobelasting overtreffen; tot €15.000 inkomen komt hij volledig toe wanneer de brutobelasting de met €75 verminderde aftrek overtreft.",
 s14t:"Verschuldigde IRPEF van de maand", s14e:"De maandelijkse verschuldigde belasting is de nettobelasting (bruto − aftrekken) minus de aanvullende aftrek, aftrekken voor gezinsleden en eventueel de aanvullende regeling; de inhouding kan niet negatief zijn.",
-s15t:"Regionale en gemeentelijke toeslagen", s15e:"De toeslagen worden toegepast op het belastbaar loon met de tarieven van uw regio en gemeente: het resultaat is indicatief, want regio's en gemeenten hanteren eigen aftrekken.",
+s15t:"Regionale en gemeentelijke toeslagen", s15e:"De regionale en gemeentelijke toeslagen zijn vaste maandbedragen in euro, zoals in het bijgewerkte bestand (in het voorbeeld 14 € regionaal en 3 € gemeentelijk): ze worden ingehouden op het netto.",
 s16t:"Aanvullende som", s16e:"Zoals in het Excel-bestand: een percentage van het belastbaar loon (7,1% tot €8.500, 5,3% tot €15.000, 4,8% tot €20.000 schijf). Het is een voorzichtige, niet-wettelijke aanname: u kunt het wijzigen of uitschakelen.",
 s17t:"Maandnettoloon", s17e:"Het netto op het loonstrookje is het belastbaar loon minus de verschuldigde belasting, plus de aanvullende som en minus de toeslagen: het is het \"totaal loonstrookje\" van het Excel-bestand.",
 s18t:"Jaarprojectie", s18e:"Het maandnetto vermenigvuldigd met de maandbetalingen schat het jaarlijkse netto-inkomen; de incidentie toont hoeveel cent per bruto-euro naar premies en belastingen gaat.",
@@ -951,8 +951,8 @@ ac_std:"9,19% estándar", ac_app:"5,84% aprendizaje",
 l_od:"Gastos deducibles (mensuales)", u_od:"p. ej. aportaciones a planes de pensiones o seguros, euros al mes",
 l_dfa:"Deducciones por familiares a cargo (mensuales)", u_dfa:"euros al mes",
 l_don:"Otras deducciones (mensuales)", u_don:"p. ej. gastos médicos, cánones, euros al mes",
-l_apr:"Adicional regional", u_apr:"porcentaje de tu región (indicativo)",
-l_apc:"Adicional municipal", u_apc:"porcentaje de tu municipio (indicativo)",
+l_apr:"Adicional regional", u_apr:"importe fijo mensual en euros (ej. 14)",
+l_apc:"Adicional municipal", u_apc:"importe fijo mensual en euros (ej. 3)",
 tc_ind:"Contrato indefinido", tc_det:"Contrato de duración determinada",
 l_eta65:"Tengo 65 años o más", h_eta65:"la majoración de la deducción de 65 euros se aplica con rentas entre 25.000 y 35.000 euros",
 l_cigs:"Empresa en fondo de regulación de empleo (CIGS)", h_cigs:"se añade el tipo de cotización adicional del 0,30%",
@@ -974,10 +974,10 @@ s8t:"IRPEF bruto anual", s8e:"Tramos IRPEF 2026: 23% hasta 28.000 €, 33% de 28
 s9t:"Deducción anual por trabajo dependiente", s9e:"La deducción 2026: 1.955 € hasta 15.000 € de renta; entre 15.000 y 28.000 € baja progresivamente hacia 1.910 €; entre 28.000 y 50.000 € sigue bajando hasta cero. Con 65 años cumplidos se añaden 65 € entre 25.000 y 35.000 € de renta.",
 s10t:"Deducción anual adicional", s10e:"Como en el archivo «retribuzione netta»: 1.000 euros anuales cuando la casilla está activa, con independencia de la renta, repartidos entre los días del mes.",
 s11t:"Deducciones repartidas en el mes", s11e:"Como en el archivo Excel de referencia, las deducciones anuales se reparten en el mes en proporción a los días del mes sobre 365, y se suman las deducciones por familiares y otras deducciones mensuales.",
-s12t:"IRPEF bruto del mes", s12e:"El IRPEF bruto anual proyectado se reparte en el mes en proporción a sus días sobre 365: es la retención bruta del mes, como en el archivo \"retribuzione netta\".", s12bt:"IRPEF neto del mes (bruto − deducciones del trabajo dependiente)", s12be:"Es la diferencia entre el IRPEF bruto del mes y las deducciones del trabajo dependiente del mes. Para muchas personas es el \"verdadero impuesto IRPEF\": la deducción adicional, las deducciones por familiares y el tratamiento integrativo no forman parte de ella, entran en el paso siguiente.",
+s12t:"IRPEF bruto del mes", s12e:"Como en el archivo «retribuzione netta» actualizado (celda B40), la retención bruta del mes es el 23% de la base imponible mensual. La IRPEF bruta anual por tramos sigue calculándose para la proyección anual.", s12bt:"IRPEF neto del mes (bruto − deducciones del trabajo dependiente)", s12be:"Es la diferencia entre el IRPEF bruto del mes y las deducciones del trabajo dependiente del mes. Para muchas personas es el \"verdadero impuesto IRPEF\": la deducción adicional, las deducciones por familiares y el tratamiento integrativo no forman parte de ella, entran en el paso siguiente.",
 s13t:"Tratamiento integrativo", s13e:"Para rentas bajas el Estado reconoce el tratamiento integrativo: hasta 1.200 € anuales cuando las deducciones superan el impuesto bruto; hasta 15.000 € de renta se percibe íntegro cuando el impuesto bruto supera la deducción reducida en 75 €.",
 s14t:"IRPEF debida del mes", s14e:"El IRPEF debida del mes es el IRPEF neto (bruto − deducciones) disminuido de la deducción adicional, las deducciones por familiares y el eventual tratamiento integrativo; la retención no puede ser negativa.",
-s15t:"Adicionales regional y municipal", s15e:"Los adicionales se aplican sobre el base imponible con los tipos de tu región y de tu municipio: el resultado es indicativo, porque regiones y municipios aplican sus propias deducciones.",
+s15t:"Adicionales regional y municipal", s15e:"Los recargos regional y comunal son importes fijos mensuales en euros, como en el archivo actualizado (en el ejemplo 14 € regional y 3 € comunal): se restan del neto.",
 s16t:"Suma integrativa", s16e:"Como en el archivo Excel: un porcentaje del base imponible (7,1% hasta 8.500 €, 5,3% hasta 15.000 €, 4,8% hasta 20.000 € de tramo). Es una hipótesis prudente no prevista por la ley: puedes cambiarla o desactivarla.",
 s17t:"Neto de nómina del mes", s17e:"El neto en nómina es el base imponible menos el IRPEF debida, más la suma integrativa y menos los adicionales: es el \"total nómina\" del archivo Excel.",
 s18t:"Proyección anual", s18e:"Multiplicando el neto mensual por las pagas se estima la renta neta anual; la incidencia indica cuántos céntimos por euro bruto van a cotizaciones e impuestos.",
@@ -1069,8 +1069,8 @@ ac_std:"9,19% padrão", ac_app:"5,84% aprendizagem",
 l_od:"Encargos dedutíveis (mensais)", u_od:"p. ex. contribuições para fundos de pensões ou seguros, euros por mês",
 l_dfa:"Deduções por familiares a cargo (mensais)", u_dfa:"euros por mês",
 l_don:"Outras deduções (mensais)", u_don:"p. ex. despesas médicas, cánones, euros por mês",
-l_apr:"Adicional regional", u_apr:"percentagem da tua região (indicativo)",
-l_apc:"Adicional municipal", u_apc:"percentagem do teu município (indicativo)",
+l_apr:"Adicional regional", u_apr:"montante fixo mensal em euros (ex. 14)",
+l_apc:"Adicional municipal", u_apc:"montante fixo mensal em euros (ex. 3)",
 tc_ind:"Contrato sem termo", tc_det:"Contrato a termo",
 l_eta65:"Tenho 65 anos ou mais", h_eta65:"o acréscimo de dedução de 65 euros aplica-se com rendimento entre 25.000 e 35.000 euros",
 l_cigs:"Empresa em fundo de compensação salarial (CIGS)", h_cigs:"acrescenta-se a taxa contributiva de 0,30%",
@@ -1092,10 +1092,10 @@ s8t:"IRPEF bruto anual", s8e:"Escalões IRPEF 2026: 23% até 28.000 €, 33% de 
 s9t:"Dedução anual por trabalho dependente", s9e:"A dedução 2026: 1.955 € até 15.000 € de rendimento; entre 15.000 e 28.000 € desce progressivamente para 1.910 €; entre 28.000 e 50.000 € continua a descer até zero. Com 65 anos completos acrescem 65 € entre 25.000 e 35.000 € de rendimento.",
 s10t:"Dedução anual adicional", s10e:"Como no ficheiro «retribuzione netta»: 1.000 euros anuais quando a caixa está ativa, independentemente do rendimento, repartidos pelos dias do mês.",
 s11t:"Deduções repartidas pelo mês", s11e:"Como no ficheiro Excel de referência, as deduções anuais repartem-se pelo mês em proporção aos dias do mês sobre 365, e somam-se as deduções por familiares e outras deduções mensais.",
-s12t:"IRPEF bruto do mês", s12e:"O IRPEF bruto anual projetado reparte-se pelo mês em proporção aos seus dias em 365: é a retenção bruta do mês, como no ficheiro \"retribuzione netta\".", s12bt:"IRPEF líquido do mês (bruto − deduções do trabalho dependente)", s12be:"É a diferença entre o IRPEF bruto do mês e as deduções do trabalho dependente do mês. Para muitas pessoas é o \"verdadeiro imposto IRPEF\": a dedução adicional, as deduções por familiares e o tratamento integrativo não fazem parte dele, entram no passo seguinte.",
+s12t:"IRPEF bruto do mês", s12e:"Como no ficheiro «retribuzione netta» atualizado (célula B40), a retenção bruta do mês é de 23% da base tributável mensal. A IRPEF bruta anual por escalões continua a ser calculada para a projeção anual.", s12bt:"IRPEF líquido do mês (bruto − deduções do trabalho dependente)", s12be:"É a diferença entre o IRPEF bruto do mês e as deduções do trabalho dependente do mês. Para muitas pessoas é o \"verdadeiro imposto IRPEF\": a dedução adicional, as deduções por familiares e o tratamento integrativo não fazem parte dele, entram no passo seguinte.",
 s13t:"Tratamento integrativo", s13e:"Para rendimentos baixos o Estado reconhece o tratamento integrativo: até 1.200 € anuais quando as deduções superam o imposto bruto; até 15.000 € de rendimento é devido na íntegra quando o imposto bruto supera a dedução reduzida de 75 €.",
 s14t:"IRPEF devido do mês", s14e:"O IRPEF devido do mês é o IRPEF líquido (bruto − deduções) diminuído da dedução adicional, das deduções por familiares e do eventual tratamento integrativo; a retenção não pode ser negativa.",
-s15t:"Adicionais regional e municipal", s15e:"Os adicionais aplicam-se ao rendimento tributável com as taxas da tua região e do teu município: o resultado é indicativo, porque regiões e municípios aplicam deduções próprias.",
+s15t:"Adicionais regional e municipal", s15e:"Os acréscimos regional e municipal são montantes fixos mensais em euros, como no ficheiro atualizado (no exemplo 14 € regional e 3 € municipal): são deduzidos do líquido.",
 s16t:"Soma integrativa", s16e:"Como no ficheiro Excel: uma percentagem do rendimento tributável (7,1% até 8.500 €, 5,3% até 15.000 €, 4,8% até 20.000 € de escalão). É uma hipótese prudente não prevista por lei: podes alterá-la ou desativá-la.",
 s17t:"Líquido do mês", s17e:"O líquido do recibo é o rendimento tributável menos o IRPEF devido, mais a soma integrativa e menos os adicionais: é o \"total do recibo\" do ficheiro Excel.",
 s18t:"Projeção anual", s18e:"Multiplicando o líquido mensal pelas prestações estima-se o rendimento líquido anual; a incidência indica quantos cêntimos por euro bruto vão para contribuições e impostos.",
@@ -1187,8 +1187,8 @@ ac_std:"9,19 % běžné", ac_app:"5,84 % odborná příprava",
 l_od:"Odečitatelné náklady (měsíčně)", u_od:"např. příspěvky na penzijní připojištění nebo pojištění, euro za měsíc",
 l_dfa:"Odpočty na vyživované osoby (měsíčně)", u_dfa:"euro za měsíc",
 l_don:"Jiné odpočty (měsíčně)", u_don:"např. zdravotní výdaje, poplatky, euro za měsíc",
-l_apr:"Regionální přirážka", u_apr:"procento vaší regiony (orientační)",
-l_apc:"Komunální přirážka", u_apc:"procento vaší obce (orientační)",
+l_apr:"Regionální přirážka", u_apr:"pevná měsíční částka v eurech (např. 14)",
+l_apc:"Komunální přirážka", u_apc:"pevná měsíční částka v eurech (např. 3)",
 tc_ind:"Smlouva na dobu neurčitou", tc_det:"Smlouva na dobu určitou",
 l_eta65:"Je mi 65 let a více", h_eta65:"navýšení odpočtu o 65 euro náleží při příjmu mezi 25.000 a 35.000 euro",
 l_cigs:"Podnik v sociálním fondu (CIGS)", h_cigs:"přičte se dodatečná odvodová sazba 0,30 %",
@@ -1210,10 +1210,10 @@ s8t:"Roční daň IRPEF hrubá", s8e:"Pásma IRPEF 2026: 23 % do 28.000 €, 33 
 s9t:"Roční odpočet ze závislé práce", s9e:"Odpočet 2026: 1.955 € do 15.000 € příjmu; mezi 15.000 a 28.000 € postupně klesá směrem k 1.910 €; mezi 28.000 a 50.000 € klesá dál až na nulu. Po 65. roce se přidává 65 € při příjmu mezi 25.000 a 35.000 €.",
 s10t:"Další roční odpočet", s10e:"Jako v souboru «retribuzione netta»: 1.000 eur ročně, když je políčko aktivní, bez ohledu na příjem, rozdělené po dnech měsíce.",
 s11t:"Odpočty rozdělené na měsíc", s11e:"Jako v referenčním souboru Excel se roční odpočty rozdělí na měsíc poměrem dnů měsíce na 365 a přičtou se odpočty na vyživované osoby a další měsíční odpočty.",
-s12t:"Hrubá IRPEF měsíce", s12e:"Promítnutá roční hrubá daň se na měsíc rozdělí podle poměru jeho dnů k 365: to je měsíční hrubá srážka, jako v souboru \"retribuzione netta\".", s12bt:"Čistá IRPEF měsíce (hrubá − odpočty ze závislé práce)", s12be:"Je to rozdíl mezi hrubou daní měsíce a odpočty ze závislé práce za měsíc. Pro mnoho lidí je to \"skutečná daň IRPEF\": další odpočet, odpočty na vyživované a doplňkové plnění do ní nepatří, přicházejí v dalším kroku.",
+s12t:"Hrubá IRPEF měsíce", s12e:"Jako v aktualizovaném souboru «retribuzione netta» (buňka B40) je hrubá měsíční srážka 23% měsíční zdanitelné základny. Roční IRPEF podle pásem zůstává vypočtena pro roční projekci.", s12bt:"Čistá IRPEF měsíce (hrubá − odpočty ze závislé práce)", s12be:"Je to rozdíl mezi hrubou daní měsíce a odpočty ze závislé práce za měsíc. Pro mnoho lidí je to \"skutečná daň IRPEF\": další odpočet, odpočty na vyživované a doplňkové plnění do ní nepatří, přicházejí v dalším kroku.",
 s13t:"Doplňkové plnění", s13e:"U nízkých příjmů stát uznává doplňkové plnění: až 1.200 € ročně, když odpočty převyšují hrubou daň; do 15.000 € příjmu náleží plně, když hrubá daň převyšuje odpočet snížený o 75 €.",
 s14t:"Daň k zaplacení za měsíc", s14e:"Měsíční daň k zaplacení je čistá daň (hrubá − odpočty) snížená o další odpočet, odpočty na vyživované a případné doplňkové plnění; srážka nemůže být záporná.",
-s15t:"Regionální a komunální přirážky", s15e:"Přirážky se aplikují na daňový základ sazbami vaší regiony a obce: výsledek je orientační, protože regiony a obce používají vlastní odpočty.",
+s15t:"Regionální a komunální přirážky", s15e:"Regionální a komunální přirážky jsou pevné měsíční částky v eurech, jako v aktualizovaném souboru (v příkladu 14 € regionální a 3 € komunální): jsou odečteny od čistého.",
 s16t:"Doplňková částka", s16e:"Jako v souboru Excel: procento z daňového základu (7,1 % do 8.500 €, 5,3 % do 15.000 €, 4,8 % do 20.000 € pásma). Jde o opatrný předpoklad, který zákon nestanoví: můžete jej změnit nebo vypnout.",
 s17t:"Čistá mzda měsíce", s17e:"Čistá mzda na pásce je daňový základ minus daň k zaplacení, plus doplňková částka a minus přirážky: je to \"celková výplatní páska\" ze souboru Excel.",
 s18t:"Roční projekce", s18e:"Vynásobením měsíční čisté mzdy počtem výplat se odhaduje roční čistý příjem; míra ukazuje, kolik centů z každého hrubého eura jde na odvody a daně.",
@@ -1366,13 +1366,13 @@ function computeAll(inp, F){
   const ti = trattamentoIntegrativo(rc, irpef_lorda, dt, dld, qg);
   const irpef_netta = Math.max(0, irpef_lorda - dt - ti);
 
-  /* --- ripartizione mensile (lorda, detrazioni e trattamento integrativo prorotati sui giorni del mese su 365, come nel file "retribuzione netta") --- */
+  /* --- ripartizione mensile (detrazioni e trattamento integrativo prorotati sui giorni del mese su 365; IRPEF lorda del mese = imponibile fiscale × 23%, come nel file "retribuzione netta" aggiornato) --- */
   const dld_m = dld * gg / g;
   const dud_m = dud * gg / g;
   const dld65_m = dld_65 * gg / g;
   const dfam_m = dfa + don;
   const dt_m = dld_m + dld65_m + dud_m + dfam_m;
-  const il_m = irpef_lorda * gg / g;
+  const il_m = if_m * P.al1;
   const ti_m = ti * gg / g;
   /* IRPEF netta (la "vera imposta" per molte persone): solo lorda − detrazioni da lavoro dipendente */
   const in_dl = Math.max(0, irpef_lorda - dld - dld_65);
@@ -1381,7 +1381,7 @@ function computeAll(inp, F){
   const rn_m = if_m - in_m;
   const asi = siOn ? (inp.siRate > 0 ? inp.siRate : siTier(rc)) : 0;
   const si_m = if_m * asi/100;
-  const adr_m = if_m * apr/100, adc_m = if_m * apc/100;
+  const adr_m = apr, adc_m = apc;
   const pmn = rn_m + si_m - adr_m - adc_m;
 
   /* --- proiezione annua di sintesi (formula annua della specifica) --- */
@@ -1442,7 +1442,7 @@ function computeAll(inp, F){
     ...(dld65_m > 0 ? [L("dld65_m = dld_65 × gg / 365", `${M(dld_65)} × ${N(gg)} / 365 = ${M(dld65_m)}`)] : []),
     L("dt_m = dld_m + dld65_m + dud_m + dfa + don", `${M(dld_m)} + ${M(dld65_m)} + ${M(dud_m)} + ${M(dfam_m)} = ${M(dt_m)}`) ]});
   steps.push({ tk:"s12t", ek:"s12e", v: il_m, lines:[
-    L("il_m = irpef_lorda × gg / 365", `${M(irpef_lorda)} × ${N(gg)} / 365 = ${M(il_m)}`) ]});
+    L("il_m = if_m × 23 %", `${M(if_m)} × ${PC(P.al1*100)} % = ${M(il_m)}`) ]});
   steps.push({ tk:"s12bt", ek:"s12be", v: in_dl_m, lines:
     dld65_m > 0
       ? [ L("in_dl_m = max(0, il_m − dld_m − dld65_m)", `${M(il_m)} − ${M(dld_m)} − ${M(dld65_m)} = ${M(in_dl_m)}`) ]
@@ -1456,8 +1456,8 @@ function computeAll(inp, F){
   steps.push({ tk:"s14t", ek:"s14e", v: in_m, lines:[
     L("irpef_dovuta_m = max(0, in_dl_m − dud_m − dfam_m − ti_m)", `${M(in_dl_m)} − ${M(dud_m)} − ${M(dfam_m)} − ${M(ti_m)} = ${M(in_m)}`) ]});
   steps.push({ tk:"s15t", ek:"s15e", v: adr_m + adc_m, lines:[
-    L("adr_m = if_m × apr / 100", `${M(if_m)} × ${PC(apr)} / 100 = ${M(adr_m)}`),
-    L("adc_m = if_m × apc / 100", `${M(if_m)} × ${PC(apc)} / 100 = ${M(adc_m)}`) ]});
+    L("adr_m = apr (importo del mese)", `= ${M(adr_m)}`),
+    L("adc_m = apc (importo del mese)", `= ${M(adc_m)}`) ]});
   steps.push({ tk:"s16t", ek:"s16e", v: si_m, lines:[
     L("si_m = if_m × asi / 100", `${M(if_m)} × ${PC(asi)} / 100 = ${M(si_m)}`) ]});
   steps.push({ tk:"s17t", ek:"s17e", v: pmn, lines:[
@@ -1634,13 +1634,13 @@ function fillExample(){
     $("errForm").style.display = "none";
     return;
   }
-  $("ay").value = "2026"; $("po").value = "12.00"; $("ho").value = "165"; $("hf").value = "16";
-  $("hfu").value = "16"; $("mfu").value = "35"; $("hn").value = "8"; $("mn").value = "35";
-  $("hsf").value = "16"; $("msf").value = "35"; $("hso").value = "32"; $("mso").value = "35";
-  $("mese").value = "0"; $("gg").value = "31"; $("nm").value = "13"; $("ac").value = "9.19";
-  $("od").value = "0"; $("dfa").value = "0"; $("don").value = "0"; $("apr").value = "0"; $("apc").value = "0";
+  $("ay").value = "2026"; $("po").value = "7.50"; $("ho").value = "168"; $("hf").value = "8";
+  $("hfu").value = "0"; $("mfu").value = "35"; $("hn").value = "0"; $("mn").value = "35";
+  $("hsf").value = "0"; $("msf").value = "35"; $("hso").value = "10"; $("mso").value = "35";
+  $("mese").value = "4"; $("gg").value = "31"; $("nm").value = "13"; $("ac").value = "5.84";
+  $("od").value = "0"; $("dfa").value = "0"; $("don").value = "0"; $("apr").value = "14"; $("apc").value = "3";
   $("tc").value = "ind"; $("eta65").checked = false; $("cigs").checked = false; $("minOn").checked = false;
-  $("dudOn").checked = true; $("siOn").checked = false; $("siRate").value = "";
+  $("dudOn").checked = false; $("siOn").checked = true; $("siRate").value = "4.8";
   $("errForm").style.display = "none";
 }
 
